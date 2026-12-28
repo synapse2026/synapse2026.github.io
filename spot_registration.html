@@ -3200,8 +3200,8 @@
                                                        value="Prayukthi" id="c_prayukthi"
                                                        data-is-team="true"
                                                        data-min-members="2"
-                                                       data-max-members="4"
-                                                       data-team-rule="Min 2 to Max 4 Students" 
+                                                       data-max-members="5"
+                                                       data-team-rule="Min 2 to Max 5 Students" 
                                                        data-slot="day1_1045" 
                                                        data-slot-label="Day 1 • 10:45 AM" 
                                                        data-event-id="prayukthi"
@@ -3211,7 +3211,7 @@
                                                 <div class="event-card-body flex-grow-1">
                                                     <div class="d-flex justify-content-between align-items-center mb-1">
                                                         <span class="event-title">Prayukthi</span>
-                                                        <span class="event-category-pill cat-badge-team">TEAM (UP TO 4)</span>
+                                                        <span class="event-category-pill cat-badge-team">TEAM (UP TO 5)</span>
                                                     </div>
                                                     <span class="event-desc mb-2">The Project Demo Contest</span>
                                                     <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
@@ -3421,8 +3421,8 @@
                                                        value="QuBiX" id="c_qubix"
                                                        data-is-team="true"
                                                        data-min-members="2"
-                                                       data-max-members="4"
-                                                       data-team-rule="Min 2 to Max 4 Students" 
+                                                       data-max-members="5"
+                                                       data-team-rule="Min 2 to Max 5 Students" 
                                                        data-slot="day2_1000" 
                                                        data-slot-label="Day 2 • 10:00 AM" 
                                                        data-event-id="qubix"
@@ -3432,7 +3432,7 @@
                                                 <div class="event-card-body flex-grow-1">
                                                     <div class="d-flex justify-content-between align-items-center mb-1">
                                                         <span class="event-title">QuBiX</span>
-                                                        <span class="event-category-pill cat-badge-team">SCHOOL TEAMS (UP TO 4)</span>
+                                                        <span class="event-category-pill cat-badge-team">SCHOOL TEAMS (UP TO 5)</span>
                                                     </div>
                                                     <span class="event-desc mb-2">Project Contest for School Students • <strong class="text-neon-green">FREE ENTRY (₹0)</strong></span>
                                                     <div class="d-flex flex-wrap justify-content-between align-items-center event-meta-row">
@@ -4247,10 +4247,10 @@
         // ==========================================================================
 
         const TEAM_EVENTS_CONFIG = {
-            'Prayukthi': { min: 2, max: 4, label: 'Prayukthi • Project Demo Contest', rule: 'Min 2 to Max 4 Students', isSchoolQuiz: false },
+            'Prayukthi': { min: 2, max: 5, label: 'Prayukthi • Project Demo Contest', rule: 'Min 2 to Max 5 Students', isSchoolQuiz: false },
             'Sci-Nova': { min: 2, max: 2, label: 'Sci-Nova • Science Quiz for School Students', rule: 'Exactly 2 Participants (School Quiz)', isSchoolQuiz: true },
             'Prompt 2 Play': { min: 1, max: 2, label: 'Prompt 2 Play • Game Design Using AI', rule: 'Individual or Pair (Max 2 Students)', isSchoolQuiz: false },
-            'QuBiX': { min: 2, max: 4, label: 'QuBiX • School Project Contest', rule: 'Min 2 to Max 4 Students', isSchoolQuiz: false },
+            'QuBiX': { min: 2, max: 5, label: 'QuBiX • School Project Contest', rule: 'Min 2 to Max 5 Students', isSchoolQuiz: false },
             'TechnoBots': { min: 2, max: 4, label: 'TechnoBots • School Robo Demo Contest', rule: 'Min 2 to Max 4 Students', isSchoolQuiz: false },
             'Idea Spark': { min: 2, max: 4, label: 'Idea Spark • Startup Ideathon', rule: 'Min 2 to Max 4 Students', isSchoolQuiz: false },
             'CirQstorm': { min: 2, max: 2, label: 'CirQstorm • Circuit Making Contest', rule: 'Teams of 2 (Exactly 2 Participants)', isSchoolQuiz: false },
@@ -4537,8 +4537,8 @@
                 if (sizePill) sizePill.textContent = 'Max 2 Students';
             } else {
                 if (ruleHdr) ruleHdr.innerHTML = '<i class="fas fa-users text-info me-1"></i> TEAM EVENT SPECIFICATION';
-                if (ruleTxt) ruleTxt.innerHTML = 'Team size: <strong>Minimum 2 students and Maximum 4 students</strong>. Only the Team Leader registers for the team.';
-                if (sizePill) sizePill.textContent = 'Min 2 • Max 4';
+                if (ruleTxt) ruleTxt.innerHTML = `Team size: <strong>Minimum ${minMembers} students and Maximum ${maxMembers} students</strong>. Only the Team Leader registers for the team.`;
+                if (sizePill) sizePill.textContent = `Min ${minMembers} • Max ${maxMembers}`;
             }
 
             // Member 1 (Leader): Pre-fill prominent leader display with "1. NAME"
