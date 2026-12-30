@@ -22,7 +22,7 @@
     .flip-card { position: relative; width: 55px; height: 85px; background: #111; border-radius: 6px; font-family: 'Orbitron'; font-size: 3.5rem; font-weight: 900; color: #fff; text-align: center; line-height: 85px; border: 1px solid #444; }
     .am-pm { font-size: 1.4rem; margin-left: 10px; color: var(--poster-blue); font-weight: bold; }
 
-    .stats-overlay { position: absolute; top: 25px; right: 25px; z-index: 50; display: flex; gap: 15px; }
+    .stats-overlay { position: absolute; top: 25px; right: 25px; z-index: 10; display: flex; gap: 15px; pointer-events: auto; }
     .stat-card { background: var(--glass); border: 2px solid var(--poster-pink); padding: 12px 25px; border-radius: 12px; backdrop-filter: blur(8px); min-width: 140px; text-align: center; }
     .stat-val { font-family: 'Orbitron'; font-size: 3rem; color: #fff; text-shadow: 0 0 15px var(--poster-pink); line-height: 1;}
 
@@ -75,6 +75,196 @@
     .winner-rank-tag { font-family: 'Orbitron'; font-size: 2rem; color: var(--gold); margin-bottom: 15px; }
     .winner-name-hero { font-family: 'Orbitron'; font-size: 5.5rem; color: #fff; text-transform: uppercase; line-height: 1; margin-bottom: 10px; }
     .winner-college-tag { font-family: 'Share Tech Mono'; font-size: 3.5rem; color: #aaa; }
+
+    /* --- EYE-CATCHING 3D FLOATING DATE HUD (RIGHT-MOST MIDDLE TV PORTION) --- */
+    #slide-schedule.slide.active {
+        z-index: 40 !important;
+        pointer-events: none;
+    }
+
+    #slide-schedule #timeline-scroll-container,
+    #slide-schedule .schedule-card,
+    #slide-schedule .schedule-date-hud,
+    #slide-schedule .stage-title {
+        pointer-events: auto;
+    }
+
+    .schedule-date-hud {
+        position: absolute;
+        right: 40px;
+        top: 280px;
+        width: 320px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        z-index: 45;
+        pointer-events: auto;
+    }
+
+    .date-hud-box {
+        position: relative;
+        background: rgba(6, 14, 26, 0.88);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 2px solid rgba(255, 255, 255, 0.12);
+        border-radius: 18px;
+        padding: 20px 24px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+        cursor: pointer;
+        overflow: hidden;
+        transition: all 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+        opacity: 0.42;
+        transform: scale(0.95);
+    }
+
+    .date-hud-box.active {
+        opacity: 1 !important;
+        transform: scale(1.04) translateX(-6px) !important;
+    }
+
+    /* Day 1 Active Theme (Cyan Glow) */
+    .date-hud-box.day-1.active {
+        border-color: #00f0ff;
+        background: radial-gradient(circle at 80% 20%, rgba(0, 240, 255, 0.18) 0%, transparent 70%),
+                    linear-gradient(145deg, rgba(8, 22, 44, 0.95), rgba(4, 10, 24, 0.98));
+        box-shadow: 0 0 35px rgba(0, 240, 255, 0.40), inset 0 0 22px rgba(0, 240, 255, 0.15);
+    }
+
+    .date-hud-box.day-1.active .date-hud-day-text {
+        color: #ffffff;
+        text-shadow: 0 0 24px rgba(0, 240, 255, 0.9), 0 0 48px rgba(0, 240, 255, 0.5);
+    }
+
+    .date-hud-box.day-1.active .date-hud-badge {
+        background: rgba(0, 240, 255, 0.20);
+        color: #00f0ff;
+        border: 1px solid rgba(0, 240, 255, 0.6);
+        box-shadow: 0 0 12px rgba(0, 240, 255, 0.4);
+    }
+
+    .date-hud-box.day-1.active .date-hud-laser {
+        background: linear-gradient(90deg, transparent, #00f0ff, #ffffff, #00f0ff, transparent);
+        opacity: 1;
+    }
+
+    /* Day 2 Active Theme (Mint/Green Glow) */
+    .date-hud-box.day-2.active {
+        border-color: #00ff88;
+        background: radial-gradient(circle at 80% 20%, rgba(0, 255, 136, 0.18) 0%, transparent 70%),
+                    linear-gradient(145deg, rgba(6, 32, 28, 0.95), rgba(4, 18, 18, 0.98));
+        box-shadow: 0 0 35px rgba(0, 255, 136, 0.40), inset 0 0 22px rgba(0, 255, 136, 0.15);
+    }
+
+    .date-hud-box.day-2.active .date-hud-day-text {
+        color: #ffffff;
+        text-shadow: 0 0 24px rgba(0, 255, 136, 0.9), 0 0 48px rgba(0, 255, 136, 0.5);
+    }
+
+    .date-hud-box.day-2.active .date-hud-badge {
+        background: rgba(0, 255, 136, 0.20);
+        color: #00ff88;
+        border: 1px solid rgba(0, 255, 136, 0.6);
+        box-shadow: 0 0 12px rgba(0, 255, 136, 0.4);
+    }
+
+    .date-hud-box.day-2.active .date-hud-laser {
+        background: linear-gradient(90deg, transparent, #00ff88, #ffffff, #00ff88, transparent);
+        opacity: 1;
+    }
+
+    /* Box Internals */
+    .date-hud-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+    }
+
+    .date-hud-badge {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        padding: 3px 10px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #94a3b8;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        transition: all 0.3s ease;
+    }
+
+    .date-hud-status {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #cbd5e1;
+    }
+
+    .hud-live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+    .hud-live-dot.cyan {
+        background-color: #00f0ff;
+        box-shadow: 0 0 10px #00f0ff, 0 0 18px #00f0ff;
+        animation: hudBlink 1.2s ease-in-out infinite;
+    }
+
+    .hud-live-dot.green {
+        background-color: #00ff88;
+        box-shadow: 0 0 10px #00ff88, 0 0 18px #00ff88;
+        animation: hudBlink 1.2s ease-in-out infinite;
+    }
+
+    .hud-dot.dim {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: #64748b;
+        display: inline-block;
+    }
+
+    @keyframes hudBlink {
+        0%, 100% { opacity: 0.35; transform: scale(0.85); }
+        50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    .date-hud-day-text {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2.2rem;
+        font-weight: 900;
+        color: #e2e8f0;
+        line-height: 1.15;
+        letter-spacing: 2px;
+        margin-bottom: 4px;
+        transition: all 0.3s ease;
+    }
+
+    .date-hud-subtext {
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 0.92rem;
+        font-weight: 600;
+        letter-spacing: 0.6px;
+        color: #94a3b8;
+    }
+
+    .date-hud-laser {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        box-shadow: 0 0 12px currentColor;
+    }
 
     /* ==========================================================================
        3D ROTATING EVENT TREE (CENTRAL GLOWING POLE + 3D ORBIT + LASER BRANCHES)
@@ -1359,6 +1549,29 @@
 
         <div class="slide" id="slide-schedule">
             <div class="stage-title">EVENT TIMELINE</div>
+
+            <!-- Eye-Catching Floating Date HUD on Rightmost Middle TV Area -->
+            <div class="schedule-date-hud" id="scheduleDateHud">
+                <div class="date-hud-box day-1 active" id="dateHudDay1" onclick="scrollToScheduleDay('day-1')">
+                    <div class="date-hud-header">
+                        <span class="date-hud-badge">PHASE 01</span>
+                        <span class="date-hud-status"><span class="hud-live-dot cyan"></span> ACTIVE STAGE</span>
+                    </div>
+                    <div class="date-hud-day-text">28th JAN</div>
+                    <div class="date-hud-subtext">TECHNOVA INAUGURAL • 8 EVENTS</div>
+                    <div class="date-hud-laser"></div>
+                </div>
+
+                <div class="date-hud-box day-2" id="dateHudDay2" onclick="scrollToScheduleDay('day-2')">
+                    <div class="date-hud-header">
+                        <span class="date-hud-badge">PHASE 02</span>
+                        <span class="date-hud-status"><span class="hud-dot dim"></span> UPCOMING</span>
+                    </div>
+                    <div class="date-hud-day-text">29th JAN</div>
+                    <div class="date-hud-subtext">FINALS & VALEDICTORY • 9 EVENTS</div>
+                    <div class="date-hud-laser"></div>
+                </div>
+            </div>
             <div id="timeline-scroll-container">
 
                 <div class="timeline" id="hud-timeline" data-active-day="day-1">
@@ -2043,14 +2256,70 @@ setInterval(syncVolumeWithSpotify, 5000);
         }());
     }
 
+    function updateScheduleDateHud(container) {
+        if (!container) return;
+        const day1Box = document.getElementById('dateHudDay1');
+        const day2Box = document.getElementById('dateHudDay2');
+        if (!day1Box || !day2Box) return;
+
+        const firstDay2 = document.querySelector('#hud-timeline .timeline-item[data-day="day-2"]');
+        if (!firstDay2) return;
+
+        // When the first Day 2 event is near or past the upper middle of the scroll container
+        const day2Top = firstDay2.offsetTop;
+        const currentViewportMiddle = container.scrollTop + (container.clientHeight * 0.40);
+
+        if (currentViewportMiddle >= day2Top) {
+            if (!day2Box.classList.contains('active')) {
+                day1Box.classList.remove('active');
+                day2Box.classList.add('active');
+                const s1 = day1Box.querySelector('.date-hud-status');
+                const s2 = day2Box.querySelector('.date-hud-status');
+                if (s1) s1.innerHTML = '<span class="hud-dot dim"></span> COMPLETED';
+                if (s2) s2.innerHTML = '<span class="hud-live-dot green"></span> ACTIVE STAGE';
+                const timeline = document.getElementById('hud-timeline');
+                if (timeline) timeline.setAttribute('data-active-day', 'day-2');
+            }
+        } else {
+            if (!day1Box.classList.contains('active')) {
+                day2Box.classList.remove('active');
+                day1Box.classList.add('active');
+                const s1 = day1Box.querySelector('.date-hud-status');
+                const s2 = day2Box.querySelector('.date-hud-status');
+                if (s1) s1.innerHTML = '<span class="hud-live-dot cyan"></span> ACTIVE STAGE';
+                if (s2) s2.innerHTML = '<span class="hud-dot dim"></span> UPCOMING';
+                const timeline = document.getElementById('hud-timeline');
+                if (timeline) timeline.setAttribute('data-active-day', 'day-1');
+            }
+        }
+    }
+
+    function scrollToScheduleDay(dayId) {
+        const container = document.getElementById('timeline-scroll-container');
+        if (!container) return;
+        if (dayId === 'day-1') {
+            scrollPos = -30;
+            container.scrollTop = 0;
+        } else if (dayId === 'day-2') {
+            const firstDay2 = document.querySelector('#hud-timeline .timeline-item[data-day="day-2"]');
+            if (firstDay2) {
+                scrollPos = Math.max(0, firstDay2.offsetTop - 60);
+                container.scrollTop = scrollPos;
+            }
+        }
+        updateScheduleDateHud(container);
+    }
+
     function smoothScroll() {
         const container = document.getElementById('timeline-scroll-container');
         if (slides[currentSlide] === 'slide-schedule' && container) {
             scrollPos += 1.5;
             container.scrollTop = scrollPos;
+            updateScheduleDateHud(container);
             const maxScroll = container.scrollHeight - container.offsetHeight;
             if (scrollPos >= maxScroll + 50) { 
-                scrollPos = -50; 
+                scrollPos = -50;
+                updateScheduleDateHud(container); 
             }
         }
         requestAnimationFrame(smoothScroll);
