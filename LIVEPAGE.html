@@ -76,28 +76,76 @@
     .winner-name-hero { font-family: 'Orbitron'; font-size: 5.5rem; color: #fff; text-transform: uppercase; line-height: 1; margin-bottom: 10px; }
     .winner-college-tag { font-family: 'Share Tech Mono'; font-size: 3.5rem; color: #aaa; }
 
-    /* --- EYE-CATCHING 3D FLOATING DATE HUD (RIGHT-MOST MIDDLE TV PORTION) --- */
+    /* --- EYE-CATCHING 3D FLOATING DATE HUD & 3D FOREGROUND ELEVATION ABOVE ALL (HEADER & COLLEGE TITLE) --- */
+    body:has(#slide-schedule.active) .dashboard,
+    body.schedule-active .dashboard {
+        z-index: 100 !important;
+        overflow: visible !important;
+    }
+
+    body:has(#slide-schedule.active) .stage,
+    body.schedule-active .stage {
+        overflow: visible !important;
+    }
+
+    .college-header {
+        z-index: 10 !important;
+    }
+
+    .header {
+        z-index: 15 !important;
+    }
+
+    .stats-overlay {
+        z-index: 12 !important;
+    }
+
+    #slide-schedule .stage-title {
+        top: 270px !important;
+        z-index: 12 !important;
+        pointer-events: auto;
+    }
+
     #slide-schedule.slide.active {
-        z-index: 40 !important;
+        z-index: 500 !important;
+        overflow: visible !important;
+        top: -240px !important;
+        height: calc(100% + 240px) !important;
         pointer-events: none;
     }
 
-    #slide-schedule #timeline-scroll-container,
-    #slide-schedule .schedule-card,
-    #slide-schedule .schedule-date-hud,
-    #slide-schedule .stage-title {
+    #slide-schedule #timeline-scroll-container {
+        margin-top: 0 !important;
+        padding-top: 240px !important;
+        height: calc(100vh - 180px) !important;
+        overflow-y: scroll !important;
         pointer-events: auto;
+    }
+
+    .timeline-item {
+        z-index: 600 !important;
+    }
+
+    .schedule-card {
+        z-index: 650 !important;
+        pointer-events: auto;
+    }
+
+    .schedule-card:hover,
+    .timeline-item.is-paused .schedule-card,
+    .timeline-item.is-hovered .schedule-card {
+        z-index: 700 !important;
     }
 
     .schedule-date-hud {
         position: absolute;
         right: 40px;
-        top: 280px;
+        top: 310px !important;
         width: 320px;
         display: flex;
         flex-direction: column;
         gap: 20px;
-        z-index: 45;
+        z-index: 450 !important;
         pointer-events: auto;
     }
 
@@ -2552,6 +2600,7 @@ const slides = [
     document.getElementById(slides[currentSlide]).classList.remove('active');
     currentSlide = (currentSlide + 1) % slides.length;
     document.getElementById(slides[currentSlide]).classList.add('active');
+    document.body.classList.toggle('schedule-active', slides[currentSlide] === 'slide-schedule');
 
     if(slides[currentSlide] === 'slide-music') updateMusicPoll();
     if(slides[currentSlide] === 'slide-schedule') { scrollPos = -50; }
