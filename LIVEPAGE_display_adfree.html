@@ -363,48 +363,26 @@
 
 
     /* --- EYE-CATCHING 3D FLOATING DATE HUD & 3D FOREGROUND ELEVATION ABOVE ALL (HEADER & COLLEGE TITLE) --- */
-    body:has(#slide-schedule.active) .dashboard,
-    body.schedule-active .dashboard {
-        z-index: 100 !important;
-        overflow: visible !important;
-    }
-
-    body:has(#slide-schedule.active) .stage,
-    body.schedule-active .stage {
-        overflow: visible !important;
-    }
-
-    .college-header {
-        z-index: 10 !important;
-    }
-
-    .header {
-        z-index: 15 !important;
-    }
-
-    .stats-overlay {
-        z-index: 12 !important;
-    }
-
-    #slide-schedule .stage-title {
-        top: 270px !important;
-        z-index: 12 !important;
-        pointer-events: auto;
+    /* Clean Stage Bounds & Stats Overlay Control for Cyber Deck */
+    body:has(#slide-schedule.active) .stats-overlay,
+    body.schedule-active .stats-overlay {
+        opacity: 0 !important;
+        pointer-events: none !important;
+        transition: opacity 0.4s ease;
     }
 
     #slide-schedule.slide.active {
-        z-index: 500 !important;
-        overflow: visible !important;
-        top: -240px !important;
-        height: calc(100% + 240px) !important;
-        pointer-events: none;
+        z-index: 50 !important;
+        overflow: hidden !important;
+        top: 0 !important;
+        height: 100% !important;
+        pointer-events: auto;
     }
 
-    #slide-schedule #timeline-scroll-container {
-        margin-top: 0 !important;
-        padding-top: 240px !important;
-        height: calc(100vh - 180px) !important;
-        overflow-y: scroll !important;
+    #slide-schedule .stage-title {
+        top: 25px !important;
+        left: 30px !important;
+        z-index: 12 !important;
         pointer-events: auto;
     }
 
@@ -426,12 +404,13 @@
     .schedule-date-hud {
         position: absolute;
         right: 40px;
-        top: 310px !important;
-        width: 320px;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        width: 310px;
         display: flex;
         flex-direction: column;
         gap: 20px;
-        z-index: 450 !important;
+        z-index: 100 !important;
         pointer-events: auto;
     }
 
@@ -2334,6 +2313,685 @@
 
 
 
+<style id="cyber-deck-styles">
+    /* ==========================================================================
+       3D HOLOGRAPHIC CYLINDRICAL ARC / CYBER DECK CAROUSEL
+       ========================================================================== */
+    #slide-schedule {
+        position: absolute;
+        inset: 0;
+        padding: 30px;
+        overflow: hidden;
+    }
+
+    #slide-schedule .stage-title {
+        position: absolute;
+        top: 25px;
+        left: 30px;
+        z-index: 20;
+    }
+
+    /* Floating Date HUD on right side of stage */
+    .schedule-date-hud {
+        position: absolute;
+        right: 40px;
+        top: 140px;
+        width: 310px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        z-index: 25;
+        pointer-events: auto;
+    }
+
+    .date-hud-box {
+        position: relative;
+        background: rgba(6, 14, 26, 0.88);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 2px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        padding: 16px 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        cursor: pointer;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        opacity: 0.45;
+        transform: scale(0.95);
+    }
+
+    .date-hud-box.active {
+        opacity: 1 !important;
+        transform: scale(1.03) translateX(-4px) !important;
+    }
+
+    .date-hud-box.day-1.active {
+        border-color: #00f0ff;
+        background: radial-gradient(circle at 80% 20%, rgba(0, 240, 255, 0.18) 0%, transparent 70%),
+                    linear-gradient(145deg, rgba(8, 22, 44, 0.95), rgba(4, 10, 24, 0.98));
+        box-shadow: 0 0 30px rgba(0, 240, 255, 0.40), inset 0 0 18px rgba(0, 240, 255, 0.15);
+    }
+
+    .date-hud-box.day-1.active .date-hud-day-text {
+        color: #ffffff;
+        text-shadow: 0 0 20px rgba(0, 240, 255, 0.9);
+    }
+
+    .date-hud-box.day-1.active .date-hud-badge {
+        background: rgba(0, 240, 255, 0.20);
+        color: #00f0ff;
+        border: 1px solid rgba(0, 240, 255, 0.6);
+        box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+    }
+
+    .date-hud-box.day-1.active .date-hud-laser {
+        background: linear-gradient(90deg, transparent, #00f0ff, #ffffff, #00f0ff, transparent);
+        opacity: 1;
+    }
+
+    .date-hud-box.day-2.active {
+        border-color: #00ff88;
+        background: radial-gradient(circle at 80% 20%, rgba(0, 255, 136, 0.18) 0%, transparent 70%),
+                    linear-gradient(145deg, rgba(6, 32, 28, 0.95), rgba(4, 18, 18, 0.98));
+        box-shadow: 0 0 30px rgba(0, 255, 136, 0.40), inset 0 0 18px rgba(0, 255, 136, 0.15);
+    }
+
+    .date-hud-box.day-2.active .date-hud-day-text {
+        color: #ffffff;
+        text-shadow: 0 0 20px rgba(0, 255, 136, 0.9);
+    }
+
+    .date-hud-box.day-2.active .date-hud-badge {
+        background: rgba(0, 255, 136, 0.20);
+        color: #00ff88;
+        border: 1px solid rgba(0, 255, 136, 0.6);
+        box-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+    }
+
+    .date-hud-box.day-2.active .date-hud-laser {
+        background: linear-gradient(90deg, transparent, #00ff88, #ffffff, #00ff88, transparent);
+        opacity: 1;
+    }
+
+    .date-hud-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 6px;
+    }
+
+    .date-hud-badge {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.70rem;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        padding: 3px 8px;
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #94a3b8;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .date-hud-status {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: #cbd5e1;
+    }
+
+    .hud-live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+    .hud-live-dot.cyan {
+        background-color: #00f0ff;
+        box-shadow: 0 0 10px #00f0ff;
+        animation: hudBlink 1.2s ease-in-out infinite;
+    }
+
+    .hud-live-dot.green {
+        background-color: #00ff88;
+        box-shadow: 0 0 10px #00ff88;
+        animation: hudBlink 1.2s ease-in-out infinite;
+    }
+
+    .hud-dot.dim {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: #64748b;
+        display: inline-block;
+    }
+
+    .date-hud-day-text {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.9rem;
+        font-weight: 900;
+        color: #e2e8f0;
+        line-height: 1.15;
+        letter-spacing: 2px;
+        margin-bottom: 2px;
+    }
+
+    .date-hud-subtext {
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 0.88rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        color: #94a3b8;
+    }
+
+    .date-hud-laser {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    /* --- CYBER DECK MAIN WRAPPER --- */
+    .cyber-deck-wrapper {
+        position: relative;
+        width: 100%;
+        height: calc(100% - 20px);
+        margin: 0 auto;
+        margin-left: -50px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        perspective: 1200px;
+        transform-style: preserve-3d;
+        overflow: hidden;
+    }
+
+    /* Holographic Pedestal */
+    .cyber-deck-pedestal {
+        position: absolute;
+        bottom: 50px;
+        left: 50%;
+        transform: translateX(-50%) rotateX(72deg);
+        width: 950px;
+        height: 260px;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at center, rgba(0, 240, 255, 0.16) 0%, rgba(0, 240, 255, 0.03) 55%, transparent 75%);
+        border: 2px solid rgba(0, 240, 255, 0.3);
+        box-shadow: 0 0 50px rgba(0, 240, 255, 0.3), inset 0 0 30px rgba(0, 240, 255, 0.18);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .pedestal-ring {
+        position: absolute;
+        inset: 25px;
+        border-radius: 50%;
+        border: 1px dashed rgba(0, 240, 255, 0.4);
+        animation: pedSpin 24s linear infinite;
+    }
+
+    .pedestal-ring.r2 {
+        inset: 55px;
+        border: 1px solid rgba(0, 255, 136, 0.3);
+        animation: pedSpinRev 18s linear infinite;
+    }
+
+    .pedestal-core {
+        position: absolute;
+        inset: 85px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(0, 240, 255, 0.25) 0%, transparent 70%);
+        filter: blur(8px);
+    }
+
+    @keyframes pedSpin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    @keyframes pedSpinRev {
+        0% { transform: rotate(360deg); }
+        100% { transform: rotate(0deg); }
+    }
+
+    /* Deck Stage */
+    .cyber-deck-stage {
+        position: relative;
+        width: 340px;
+        height: 410px;
+        transform-style: preserve-3d;
+        z-index: 10;
+        margin-top: -30px;
+    }
+
+    /* Cyber Deck Card */
+    .cyber-deck-card {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 340px;
+        height: 410px;
+        border-radius: 20px;
+        cursor: pointer;
+        user-select: none;
+        transform-style: preserve-3d;
+        transition: transform 0.65s cubic-bezier(0.2, 0.85, 0.25, 1),
+                    opacity 0.65s ease,
+                    filter 0.65s ease;
+        will-change: transform, opacity;
+    }
+
+    .cyber-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 20px;
+        background: rgba(8, 18, 32, 0.90);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 2px solid rgba(255, 255, 255, 0.12);
+        padding: 24px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+        transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .cyber-card-inner::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+        pointer-events: none;
+    }
+
+    .cyber-card-laser-top {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        opacity: 0.8;
+    }
+
+    .cyber-card-laser-bottom {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        opacity: 0.8;
+    }
+
+    /* Card Header */
+    .cyber-card-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        z-index: 2;
+    }
+
+    .cyber-card-icon-badge {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        flex-shrink: 0;
+        transition: all 0.3s ease;
+    }
+
+    .cyber-card-icon-badge svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .cyber-header-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .cyber-day-tag {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        display: inline-block;
+        width: fit-content;
+    }
+
+    .cyber-day-tag.day-1 {
+        background: rgba(0, 240, 255, 0.15);
+        color: #00f0ff;
+        border: 1px solid rgba(0, 240, 255, 0.4);
+    }
+
+    .cyber-day-tag.day-2 {
+        background: rgba(0, 255, 136, 0.15);
+        color: #00ff88;
+        border: 1px solid rgba(0, 255, 136, 0.4);
+    }
+
+    .cyber-time-tag {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #e2e8f0;
+        letter-spacing: 0.5px;
+    }
+
+    /* Card Body */
+    .cyber-card-body {
+        margin: 14px 0;
+        z-index: 2;
+    }
+
+    .cyber-card-title {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.6rem;
+        font-weight: 900;
+        color: #ffffff;
+        line-height: 1.2;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .cyber-card-tagline {
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #cbd5e1;
+        line-height: 1.3;
+        margin-bottom: 12px;
+    }
+
+    .cyber-card-venue {
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #94a3b8;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .cyber-card-venue .venue-icon {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+    }
+
+    /* Card Footer */
+    .cyber-card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.10);
+        z-index: 2;
+    }
+
+    .cyber-card-status {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.65rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #94a3b8;
+    }
+
+    .cyber-live-pulse {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        display: inline-block;
+        background-color: #00f0ff;
+        box-shadow: 0 0 8px #00f0ff;
+        animation: hudBlink 1.2s infinite ease-in-out;
+    }
+
+    .cyber-explore-btn {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+        padding: 6px 14px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #e2e8f0;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .cyber-explore-btn:hover {
+        background: rgba(0, 240, 255, 0.25);
+        color: #00f0ff;
+        border-color: #00f0ff;
+        box-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+    }
+
+    /* --- THEMES (Cyan, Emerald, Gold, Purple, Rose, Blue) --- */
+    .cyber-deck-card[data-theme="cyan"] .cyber-card-icon-badge {
+        color: #00f0ff;
+        border-color: rgba(0, 240, 255, 0.4);
+        background: rgba(0, 240, 255, 0.12);
+        box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
+    }
+    .cyber-deck-card[data-theme="cyan"] .cyber-card-laser-top,
+    .cyber-deck-card[data-theme="cyan"] .cyber-card-laser-bottom {
+        background: linear-gradient(90deg, transparent, #00f0ff, transparent);
+    }
+    .cyber-deck-card[data-theme="cyan"].is-active .cyber-card-inner {
+        border-color: #00f0ff;
+        box-shadow: 0 0 35px rgba(0, 240, 255, 0.45), inset 0 0 20px rgba(0, 240, 255, 0.12);
+    }
+    .cyber-deck-card[data-theme="cyan"].is-active .cyber-card-title {
+        color: #ffffff;
+        text-shadow: 0 0 18px rgba(0, 240, 255, 0.8);
+    }
+
+    .cyber-deck-card[data-theme="emerald"] .cyber-card-icon-badge {
+        color: #00ff88;
+        border-color: rgba(0, 255, 136, 0.4);
+        background: rgba(0, 255, 136, 0.12);
+        box-shadow: 0 0 14px rgba(0, 255, 136, 0.25);
+    }
+    .cyber-deck-card[data-theme="emerald"] .cyber-card-laser-top,
+    .cyber-deck-card[data-theme="emerald"] .cyber-card-laser-bottom {
+        background: linear-gradient(90deg, transparent, #00ff88, transparent);
+    }
+    .cyber-deck-card[data-theme="emerald"].is-active .cyber-card-inner {
+        border-color: #00ff88;
+        box-shadow: 0 0 35px rgba(0, 255, 136, 0.45), inset 0 0 20px rgba(0, 255, 136, 0.12);
+    }
+    .cyber-deck-card[data-theme="emerald"].is-active .cyber-card-title {
+        color: #ffffff;
+        text-shadow: 0 0 18px rgba(0, 255, 136, 0.8);
+    }
+
+    .cyber-deck-card[data-theme="gold"] .cyber-card-icon-badge {
+        color: #ffc32d;
+        border-color: rgba(255, 195, 45, 0.4);
+        background: rgba(255, 195, 45, 0.12);
+        box-shadow: 0 0 14px rgba(255, 195, 45, 0.25);
+    }
+    .cyber-deck-card[data-theme="gold"] .cyber-card-laser-top,
+    .cyber-deck-card[data-theme="gold"] .cyber-card-laser-bottom {
+        background: linear-gradient(90deg, transparent, #ffc32d, transparent);
+    }
+    .cyber-deck-card[data-theme="gold"].is-active .cyber-card-inner {
+        border-color: #ffc32d;
+        box-shadow: 0 0 35px rgba(255, 195, 45, 0.45), inset 0 0 20px rgba(255, 195, 45, 0.12);
+    }
+    .cyber-deck-card[data-theme="gold"].is-active .cyber-card-title {
+        color: #ffffff;
+        text-shadow: 0 0 18px rgba(255, 195, 45, 0.8);
+    }
+
+    .cyber-deck-card[data-theme="purple"] .cyber-card-icon-badge {
+        color: #c36eff;
+        border-color: rgba(195, 110, 255, 0.4);
+        background: rgba(195, 110, 255, 0.12);
+        box-shadow: 0 0 14px rgba(195, 110, 255, 0.25);
+    }
+    .cyber-deck-card[data-theme="purple"] .cyber-card-laser-top,
+    .cyber-deck-card[data-theme="purple"] .cyber-card-laser-bottom {
+        background: linear-gradient(90deg, transparent, #c36eff, transparent);
+    }
+    .cyber-deck-card[data-theme="purple"].is-active .cyber-card-inner {
+        border-color: #c36eff;
+        box-shadow: 0 0 35px rgba(195, 110, 255, 0.45), inset 0 0 20px rgba(195, 110, 255, 0.12);
+    }
+    .cyber-deck-card[data-theme="purple"].is-active .cyber-card-title {
+        color: #ffffff;
+        text-shadow: 0 0 18px rgba(195, 110, 255, 0.8);
+    }
+
+    .cyber-deck-card[data-theme="rose"] .cyber-card-icon-badge {
+        color: #ff4b87;
+        border-color: rgba(255, 75, 135, 0.4);
+        background: rgba(255, 75, 135, 0.12);
+        box-shadow: 0 0 14px rgba(255, 75, 135, 0.25);
+    }
+    .cyber-deck-card[data-theme="rose"] .cyber-card-laser-top,
+    .cyber-deck-card[data-theme="rose"] .cyber-card-laser-bottom {
+        background: linear-gradient(90deg, transparent, #ff4b87, transparent);
+    }
+    .cyber-deck-card[data-theme="rose"].is-active .cyber-card-inner {
+        border-color: #ff4b87;
+        box-shadow: 0 0 35px rgba(255, 75, 135, 0.45), inset 0 0 20px rgba(255, 75, 135, 0.12);
+    }
+    .cyber-deck-card[data-theme="rose"].is-active .cyber-card-title {
+        color: #ffffff;
+        text-shadow: 0 0 18px rgba(255, 75, 135, 0.8);
+    }
+
+    .cyber-deck-card[data-theme="blue"] .cyber-card-icon-badge {
+        color: #41a5ff;
+        border-color: rgba(65, 165, 255, 0.4);
+        background: rgba(65, 165, 255, 0.12);
+        box-shadow: 0 0 14px rgba(65, 165, 255, 0.25);
+    }
+    .cyber-deck-card[data-theme="blue"] .cyber-card-laser-top,
+    .cyber-deck-card[data-theme="blue"] .cyber-card-laser-bottom {
+        background: linear-gradient(90deg, transparent, #41a5ff, transparent);
+    }
+    .cyber-deck-card[data-theme="blue"].is-active .cyber-card-inner {
+        border-color: #41a5ff;
+        box-shadow: 0 0 35px rgba(65, 165, 255, 0.45), inset 0 0 20px rgba(65, 165, 255, 0.12);
+    }
+    .cyber-deck-card[data-theme="blue"].is-active .cyber-card-title {
+        color: #ffffff;
+        text-shadow: 0 0 18px rgba(65, 165, 255, 0.8);
+    }
+
+    /* --- CONTROLLER BAR --- */
+    .cyber-deck-controls {
+        position: absolute;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background: rgba(6, 14, 26, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 30px;
+        padding: 8px 24px;
+        z-index: 30;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    }
+
+    .cyber-deck-btn {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #e2e8f0;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+        padding: 8px 18px;
+        border-radius: 20px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.3s ease;
+    }
+
+    .cyber-deck-btn:hover {
+        background: rgba(0, 240, 255, 0.2);
+        border-color: #00f0ff;
+        color: #00f0ff;
+        box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+    }
+
+    .cyber-deck-info {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        min-width: 240px;
+    }
+
+    .cyber-deck-counter {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.76rem;
+        font-weight: 800;
+        color: #00f0ff;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+    }
+
+    .cyber-deck-pills {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .deck-pill {
+        width: 10px;
+        height: 4px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.18);
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .deck-pill.active {
+        width: 22px;
+        background: #00f0ff;
+        box-shadow: 0 0 10px #00f0ff;
+    }
+
+    .deck-pill.day-2.active {
+        background: #00ff88;
+        box-shadow: 0 0 10px #00ff88;
+    }
+</style>
 </head>
 
 <body>
@@ -2482,7 +3140,7 @@
 
             <!-- Eye-Catching Floating Date HUD on Rightmost Middle TV Area -->
             <div class="schedule-date-hud" id="scheduleDateHud">
-                <div class="date-hud-box day-1 active" id="dateHudDay1" onclick="scrollToScheduleDay('day-1')">
+                <div class="date-hud-box day-1 active" id="dateHudDay1" onclick="jumpDeckToDay('day-1')">
                     <div class="date-hud-header">
                         <span class="date-hud-badge">PHASE 01</span>
                         <span class="date-hud-status"><span class="hud-live-dot cyan"></span> ACTIVE STAGE</span>
@@ -2492,7 +3150,7 @@
                     <div class="date-hud-laser"></div>
                 </div>
 
-                <div class="date-hud-box day-2" id="dateHudDay2" onclick="scrollToScheduleDay('day-2')">
+                <div class="date-hud-box day-2" id="dateHudDay2" onclick="jumpDeckToDay('day-2')">
                     <div class="date-hud-header">
                         <span class="date-hud-badge">PHASE 02</span>
                         <span class="date-hud-status"><span class="hud-dot dim"></span> UPCOMING</span>
@@ -2503,589 +3161,598 @@
                 </div>
             </div>
 
-            <div id="timeline-scroll-container">
+            <!-- 3D HOLOGRAPHIC CYBER DECK CAROUSEL -->
+            <div class="cyber-deck-wrapper" id="cyberDeckWrapper">
+                <!-- Glowing Holographic Floor Pedestal -->
+                <div class="cyber-deck-pedestal">
+                    <div class="pedestal-ring r1"></div>
+                    <div class="pedestal-ring r2"></div>
+                    <div class="pedestal-core"></div>
+                </div>
 
-                <div class="timeline" id="hud-timeline" data-active-day="day-1">
-<div class="timeline-item left" data-day="day-1" data-event-id="prayukthi" data-theme="cyan">
-                    <div class="timeline-branch"></div>
-                    <div class="schedule-card">
-                        <div class="schedule-card-face schedule-card-front">
-                            <div class="schedule-card-header">
-                                <div class="schedule-icon-badge">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c0-3.5 2.5-6 6-6a5 5 0 0 1 5-5c2.8 0 5 2.2 5 5 0 2.2-1.3 4.1-3.2 4.7L15 22H9l-.5-3.5"/><circle cx="15" cy="8" r="2"/><path d="M15 5v1m0 4v1m-3-3h1m4 0h1"/></svg>
-                                </div>
-                                <div class="schedule-header-meta">
-                                    <span class="schedule-day-badge day-1">DAY 1 • 28 JAN</span>
-                                    <span class="schedule-time">10:45 AM</span>
-                                </div>
+                <!-- 3D Arc Card Stage -->
+                <div class="cyber-deck-stage" id="cyberDeckStage">
+
+                <div class="cyber-deck-card" data-index="0" data-day="day-1" data-event-id="prayukthi" data-theme="cyan" onclick="setDeckActive(0)">
+                    <div class="cyber-card-inner">
+                        <div class="cyber-card-glow"></div>
+                        <div class="cyber-card-laser-top"></div>
+                        <div class="cyber-card-header">
+                            <div class="cyber-card-icon-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c0-3.5 2.5-6 6-6a5 5 0 0 1 5-5c2.8 0 5 2.2 5 5 0 2.2-1.3 4.1-3.2 4.7L15 22H9l-.5-3.5"/><circle cx="15" cy="8" r="2"/><path d="M15 5v1m0 4v1m-3-3h1m4 0h1"/></svg>
                             </div>
-                            <div class="schedule-title">Prayukthi</div>
-                            <div class="schedule-tagline">Project Demo Contest</div>
-                            <div class="schedule-venue">
+                            <div class="cyber-header-meta">
+                                <span class="cyber-day-tag day-1">DAY 1 • 28 JAN</span>
+                                <span class="cyber-time-tag">10:45 AM</span>
+                            </div>
+                        </div>
+                        <div class="cyber-card-body">
+                            <div class="cyber-card-title">Prayukthi</div>
+                            <div class="cyber-card-tagline">Project Demo Contest</div>
+                            <div class="cyber-card-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Central Space
                             </div>
-                            <a href="events.html?event=prayukthi" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
+                        <div class="cyber-card-footer">
+                            <div class="cyber-card-status">
+                                <span class="cyber-live-pulse"></span> STAGE READY
+                            </div>
+                            <a href="events.html?event=prayukthi" class="cyber-explore-btn" onclick="event.stopPropagation()">
+                                EXPLORE EVENT &rarr;
+                            </a>
+                        </div>
+                        <div class="cyber-card-laser-bottom"></div>
                     </div>
                 </div>
 
-                <div class="timeline-item right" data-day="day-1" data-event-id="pyquest" data-theme="emerald">
-                    <div class="timeline-branch"></div>
-                    <div class="schedule-card">
-                        <div class="schedule-card-face schedule-card-front">
-                            <div class="schedule-card-header">
-                                <div class="schedule-icon-badge">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4 0-5 1.5-5 3.5V8h5v1.5H6.5C4 9.5 2 11 2 13.5S3.5 18 6.5 18H8v-2.5c0-2 1.5-3.5 3.5-3.5H16c1.5 0 2.5-1 2.5-2.5V6.5C18.5 4.5 16.5 3 12 3z"/><path d="M12 21c4 0 5-1.5 5-3.5V16h-5v-1.5h5.5c2.5 0 4.5-1.5 4.5-4s-1.5-4.5-4.5-4.5H16v2.5c0 2-1.5 3.5-3.5 3.5H8c-1.5 0-2.5 1-2.5 2.5v3c0 2 2 3.5 6.5 3.5z"/><circle cx="9.5" cy="5.5" r="0.8" fill="currentColor"/><circle cx="14.5" cy="18.5" r="0.8" fill="currentColor"/></svg>
-                                </div>
-                                <div class="schedule-header-meta">
-                                    <span class="schedule-day-badge day-1">DAY 1 • 28 JAN</span>
-                                    <span class="schedule-time">10:45 AM</span>
-                                </div>
+                <div class="cyber-deck-card" data-index="1" data-day="day-1" data-event-id="pyquest" data-theme="emerald" onclick="setDeckActive(1)">
+                    <div class="cyber-card-inner">
+                        <div class="cyber-card-glow"></div>
+                        <div class="cyber-card-laser-top"></div>
+                        <div class="cyber-card-header">
+                            <div class="cyber-card-icon-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4 0-5 1.5-5 3.5V8h5v1.5H6.5C4 9.5 2 11 2 13.5S3.5 18 6.5 18H8v-2.5c0-2 1.5-3.5 3.5-3.5H16c1.5 0 2.5-1 2.5-2.5V6.5C18.5 4.5 16.5 3 12 3z"/><path d="M12 21c4 0 5-1.5 5-3.5V16h-5v-1.5h5.5c2.5 0 4.5-1.5 4.5-4s-1.5-4.5-4.5-4.5H16v2.5c0 2-1.5 3.5-3.5 3.5H8c-1.5 0-2.5 1-2.5 2.5v3c0 2 2 3.5 6.5 3.5z"/><circle cx="9.5" cy="5.5" r="0.8" fill="currentColor"/><circle cx="14.5" cy="18.5" r="0.8" fill="currentColor"/></svg>
                             </div>
-                            <div class="schedule-title">PyQuest</div>
-                            <div class="schedule-tagline">Python Coding Contest</div>
-                            <div class="schedule-venue">
+                            <div class="cyber-header-meta">
+                                <span class="cyber-day-tag day-1">DAY 1 • 28 JAN</span>
+                                <span class="cyber-time-tag">10:45 AM</span>
+                            </div>
+                        </div>
+                        <div class="cyber-card-body">
+                            <div class="cyber-card-title">PyQuest</div>
+                            <div class="cyber-card-tagline">Python Coding Contest</div>
+                            <div class="cyber-card-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Software Lab 1
                             </div>
-                            <a href="events.html?event=pyquest" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
+                        <div class="cyber-card-footer">
+                            <div class="cyber-card-status">
+                                <span class="cyber-live-pulse"></span> STAGE READY
+                            </div>
+                            <a href="events.html?event=pyquest" class="cyber-explore-btn" onclick="event.stopPropagation()">
+                                EXPLORE EVENT &rarr;
+                            </a>
+                        </div>
+                        <div class="cyber-card-laser-bottom"></div>
                     </div>
                 </div>
 
-                <div class="timeline-item left" data-day="day-1" data-event-id="execora" data-theme="gold">
-                    <div class="timeline-branch"></div>
-                    <div class="schedule-card">
-                        <div class="schedule-card-face schedule-card-front">
-                            <div class="schedule-card-header">
-                                <div class="schedule-icon-badge">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-2 4H10L8 3z"/><path d="M10 7l-2 8 4 6 4-6-2-8z"/></svg>
-                                </div>
-                                <div class="schedule-header-meta">
-                                    <span class="schedule-day-badge day-1">DAY 1 • 28 JAN</span>
-                                    <span class="schedule-time">10:45 AM</span>
-                                </div>
+                <div class="cyber-deck-card" data-index="2" data-day="day-1" data-event-id="execora" data-theme="gold" onclick="setDeckActive(2)">
+                    <div class="cyber-card-inner">
+                        <div class="cyber-card-glow"></div>
+                        <div class="cyber-card-laser-top"></div>
+                        <div class="cyber-card-header">
+                            <div class="cyber-card-icon-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-2 4H10L8 3z"/><path d="M10 7l-2 8 4 6 4-6-2-8z"/></svg>
                             </div>
-                            <div class="schedule-title">ExecORA</div>
-                            <div class="schedule-tagline">Best Manager (Prelims)</div>
-                            <div class="schedule-venue">
+                            <div class="cyber-header-meta">
+                                <span class="cyber-day-tag day-1">DAY 1 • 28 JAN</span>
+                                <span class="cyber-time-tag">10:45 AM</span>
+                            </div>
+                        </div>
+                        <div class="cyber-card-body">
+                            <div class="cyber-card-title">ExecORA</div>
+                            <div class="cyber-card-tagline">Best Manager (Prelims)</div>
+                            <div class="cyber-card-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Seminar Hall
                             </div>
-                            <a href="events.html?event=execora" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
+                        <div class="cyber-card-footer">
+                            <div class="cyber-card-status">
+                                <span class="cyber-live-pulse"></span> STAGE READY
+                            </div>
+                            <a href="events.html?event=execora" class="cyber-explore-btn" onclick="event.stopPropagation()">
+                                EXPLORE EVENT &rarr;
+                            </a>
+                        </div>
+                        <div class="cyber-card-laser-bottom"></div>
                     </div>
                 </div>
 
-                <div class="timeline-item right" data-day="day-1" data-event-id="techvista" data-theme="purple">
-                    <div class="timeline-branch"></div>
-                    <div class="schedule-card">
-                        <div class="schedule-card-face schedule-card-front">
-                            <div class="schedule-card-header">
-                                <div class="schedule-icon-badge">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="13" cy="12" r="1" fill="currentColor"/><circle cx="17" cy="12" r="1" fill="currentColor"/></svg>
-                                </div>
-                                <div class="schedule-header-meta">
-                                    <span class="schedule-day-badge day-1">DAY 1 • 28 JAN</span>
-                                    <span class="schedule-time">11:00 AM</span>
-                                </div>
+                <div class="cyber-deck-card" data-index="3" data-day="day-1" data-event-id="techvista" data-theme="purple" onclick="setDeckActive(3)">
+                    <div class="cyber-card-inner">
+                        <div class="cyber-card-glow"></div>
+                        <div class="cyber-card-laser-top"></div>
+                        <div class="cyber-card-header">
+                            <div class="cyber-card-icon-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="13" cy="12" r="1" fill="currentColor"/><circle cx="17" cy="12" r="1" fill="currentColor"/></svg>
                             </div>
-                            <div class="schedule-title">TechVista</div>
-                            <div class="schedule-tagline">Tech Talk for School Students</div>
-                            <div class="schedule-venue">
+                            <div class="cyber-header-meta">
+                                <span class="cyber-day-tag day-1">DAY 1 • 28 JAN</span>
+                                <span class="cyber-time-tag">11:00 AM</span>
+                            </div>
+                        </div>
+                        <div class="cyber-card-body">
+                            <div class="cyber-card-title">TechVista</div>
+                            <div class="cyber-card-tagline">Tech Talk for School Students</div>
+                            <div class="cyber-card-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Main Stage
                             </div>
-                            <a href="events.html?event=techvista" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
+                        <div class="cyber-card-footer">
+                            <div class="cyber-card-status">
+                                <span class="cyber-live-pulse"></span> STAGE READY
+                            </div>
+                            <a href="events.html?event=techvista" class="cyber-explore-btn" onclick="event.stopPropagation()">
+                                EXPLORE EVENT &rarr;
+                            </a>
+                        </div>
+                        <div class="cyber-card-laser-bottom"></div>
                     </div>
                 </div>
 
-                <div class="timeline-item left" data-day="day-1" data-event-id="sci-nova" data-theme="cyan">
-                    <div class="timeline-branch"></div>
-                    <div class="schedule-card">
-                        <div class="schedule-card-face schedule-card-front">
-                            <div class="schedule-card-header">
-                                <div class="schedule-icon-badge">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v5L4 18a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3L14 7V2"/><line x1="8.5" y1="2" x2="15.5" y2="2"/><path d="M7 16h10"/><circle cx="10" cy="13" r="1" fill="currentColor"/><circle cx="13" cy="11" r="0.8" fill="currentColor"/></svg>
-                                </div>
-                                <div class="schedule-header-meta">
-                                    <span class="schedule-day-badge day-1">DAY 1 • 28 JAN</span>
-                                    <span class="schedule-time">01:30 PM</span>
-                                </div>
+                <div class="cyber-deck-card" data-index="4" data-day="day-1" data-event-id="sci-nova" data-theme="cyan" onclick="setDeckActive(4)">
+                    <div class="cyber-card-inner">
+                        <div class="cyber-card-glow"></div>
+                        <div class="cyber-card-laser-top"></div>
+                        <div class="cyber-card-header">
+                            <div class="cyber-card-icon-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v5L4 18a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3L14 7V2"/><line x1="8.5" y1="2" x2="15.5" y2="2"/><path d="M7 16h10"/><circle cx="10" cy="13" r="1" fill="currentColor"/><circle cx="13" cy="11" r="0.8" fill="currentColor"/></svg>
                             </div>
-                            <div class="schedule-title">Sci-Nova</div>
-                            <div class="schedule-tagline">Science Quiz for School Students</div>
-                            <div class="schedule-venue">
+                            <div class="cyber-header-meta">
+                                <span class="cyber-day-tag day-1">DAY 1 • 28 JAN</span>
+                                <span class="cyber-time-tag">01:30 PM</span>
+                            </div>
+                        </div>
+                        <div class="cyber-card-body">
+                            <div class="cyber-card-title">Sci-Nova</div>
+                            <div class="cyber-card-tagline">Science Quiz for School Students</div>
+                            <div class="cyber-card-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Seminar Hall
                             </div>
-                            <a href="events.html?event=sci-nova" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
+                        <div class="cyber-card-footer">
+                            <div class="cyber-card-status">
+                                <span class="cyber-live-pulse"></span> STAGE READY
+                            </div>
+                            <a href="events.html?event=sci-nova" class="cyber-explore-btn" onclick="event.stopPropagation()">
+                                EXPLORE EVENT &rarr;
+                            </a>
+                        </div>
+                        <div class="cyber-card-laser-bottom"></div>
                     </div>
                 </div>
 
-                <div class="timeline-item right" data-day="day-1" data-event-id="prompt-2-play" data-theme="rose">
-                    <div class="timeline-branch"></div>
-                    <div class="schedule-card">
-                        <div class="schedule-card-face schedule-card-front">
-                            <div class="schedule-card-header">
-                                <div class="schedule-icon-badge">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4m-2-2v4"/><circle cx="15.5" cy="10.5" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/></svg>
-                                </div>
-                                <div class="schedule-header-meta">
-                                    <span class="schedule-day-badge day-1">DAY 1 • 28 JAN</span>
-                                    <span class="schedule-time">01:30 PM</span>
-                                </div>
+                <div class="cyber-deck-card" data-index="5" data-day="day-1" data-event-id="prompt-2-play" data-theme="rose" onclick="setDeckActive(5)">
+                    <div class="cyber-card-inner">
+                        <div class="cyber-card-glow"></div>
+                        <div class="cyber-card-laser-top"></div>
+                        <div class="cyber-card-header">
+                            <div class="cyber-card-icon-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4m-2-2v4"/><circle cx="15.5" cy="10.5" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/></svg>
                             </div>
-                            <div class="schedule-title">Prompt 2 Play</div>
-                            <div class="schedule-tagline">Game Design Using AI</div>
-                            <div class="schedule-venue">
+                            <div class="cyber-header-meta">
+                                <span class="cyber-day-tag day-1">DAY 1 • 28 JAN</span>
+                                <span class="cyber-time-tag">01:30 PM</span>
+                            </div>
+                        </div>
+                        <div class="cyber-card-body">
+                            <div class="cyber-card-title">Prompt 2 Play</div>
+                            <div class="cyber-card-tagline">Game Design Using AI</div>
+                            <div class="cyber-card-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Software Lab 2
                             </div>
-                            <a href="events.html?event=prompt-2-play" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
+                        <div class="cyber-card-footer">
+                            <div class="cyber-card-status">
+                                <span class="cyber-live-pulse"></span> STAGE READY
+                            </div>
+                            <a href="events.html?event=prompt-2-play" class="cyber-explore-btn" onclick="event.stopPropagation()">
+                                EXPLORE EVENT &rarr;
+                            </a>
+                        </div>
+                        <div class="cyber-card-laser-bottom"></div>
                     </div>
                 </div>
 
-                <div class="timeline-item left" data-day="day-1" data-event-id="mic-drop" data-theme="gold">
-                    <div class="timeline-branch"></div>
-                    <div class="schedule-card">
-                        <div class="schedule-card-face schedule-card-front">
-                            <div class="schedule-card-header">
-                                <div class="schedule-icon-badge">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 2 6.5 2 12c0 4.5 3 8.3 7 9.5V20c0-1.5 1.5-2.5 3-2.5s3 1 3 2.5v1.5c4-1.2 7-5 7-9.5 0-5.5-4.5-10-10-10z"/><circle cx="8.5" cy="10.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="10.5" r="1.5" fill="currentColor"/><path d="M8 14.5c1.2 1.8 2.8 2.5 4 2.5s2.8-.7 4-2.5"/></svg>
-                                </div>
-                                <div class="schedule-header-meta">
-                                    <span class="schedule-day-badge day-1">DAY 1 • 28 JAN</span>
-                                    <span class="schedule-time">01:30 PM</span>
-                                </div>
+                <div class="cyber-deck-card" data-index="6" data-day="day-1" data-event-id="mic-drop" data-theme="gold" onclick="setDeckActive(6)">
+                    <div class="cyber-card-inner">
+                        <div class="cyber-card-glow"></div>
+                        <div class="cyber-card-laser-top"></div>
+                        <div class="cyber-card-header">
+                            <div class="cyber-card-icon-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 2 6.5 2 12c0 4.5 3 8.3 7 9.5V20c0-1.5 1.5-2.5 3-2.5s3 1 3 2.5v1.5c4-1.2 7-5 7-9.5 0-5.5-4.5-10-10-10z"/><circle cx="8.5" cy="10.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="10.5" r="1.5" fill="currentColor"/><path d="M8 14.5c1.2 1.8 2.8 2.5 4 2.5s2.8-.7 4-2.5"/></svg>
                             </div>
-                            <div class="schedule-title">Mic Drop</div>
-                            <div class="schedule-tagline">Stand-Up Comedy Contest</div>
-                            <div class="schedule-venue">
+                            <div class="cyber-header-meta">
+                                <span class="cyber-day-tag day-1">DAY 1 • 28 JAN</span>
+                                <span class="cyber-time-tag">01:30 PM</span>
+                            </div>
+                        </div>
+                        <div class="cyber-card-body">
+                            <div class="cyber-card-title">Mic Drop</div>
+                            <div class="cyber-card-tagline">Stand-Up Comedy Contest</div>
+                            <div class="cyber-card-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Main Stage
                             </div>
-                            <a href="events.html?event=mic-drop" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
+                        <div class="cyber-card-footer">
+                            <div class="cyber-card-status">
+                                <span class="cyber-live-pulse"></span> STAGE READY
+                            </div>
+                            <a href="events.html?event=mic-drop" class="cyber-explore-btn" onclick="event.stopPropagation()">
+                                EXPLORE EVENT &rarr;
+                            </a>
+                        </div>
+                        <div class="cyber-card-laser-bottom"></div>
                     </div>
                 </div>
 
-                <div class="timeline-item right" data-day="day-1" data-event-id="execora-finale" data-theme="gold">
-                    <div class="timeline-branch"></div>
-                    <div class="schedule-card">
-                        <div class="schedule-card-face schedule-card-front">
-                            <div class="schedule-card-header">
-                                <div class="schedule-icon-badge">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 8 21 9 17 14 18 20 12 17 6 20 7 14 3 9 9 8 12 2"/><path d="M10 11l2 5 2-5"/></svg>
-                                </div>
-                                <div class="schedule-header-meta">
-                                    <span class="schedule-day-badge day-1">DAY 1 • 28 JAN</span>
-                                    <span class="schedule-time">02:30 PM</span>
-                                </div>
+                <div class="cyber-deck-card" data-index="7" data-day="day-1" data-event-id="execora-finale" data-theme="gold" onclick="setDeckActive(7)">
+                    <div class="cyber-card-inner">
+                        <div class="cyber-card-glow"></div>
+                        <div class="cyber-card-laser-top"></div>
+                        <div class="cyber-card-header">
+                            <div class="cyber-card-icon-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 8 21 9 17 14 18 20 12 17 6 20 7 14 3 9 9 8 12 2"/><path d="M10 11l2 5 2-5"/></svg>
                             </div>
-                            <div class="schedule-title">ExecORA: Grand Finale</div>
-                            <div class="schedule-tagline">Best Manager Final Round</div>
-                            <div class="schedule-venue">
+                            <div class="cyber-header-meta">
+                                <span class="cyber-day-tag day-1">DAY 1 • 28 JAN</span>
+                                <span class="cyber-time-tag">02:30 PM</span>
+                            </div>
+                        </div>
+                        <div class="cyber-card-body">
+                            <div class="cyber-card-title">ExecORA: Grand Finale</div>
+                            <div class="cyber-card-tagline">Best Manager Final Round</div>
+                            <div class="cyber-card-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Main Stage
                             </div>
-                            <a href="events.html?event=execora-finale" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
+                        <div class="cyber-card-footer">
+                            <div class="cyber-card-status">
+                                <span class="cyber-live-pulse"></span> STAGE READY
+                            </div>
+                            <a href="events.html?event=execora-finale" class="cyber-explore-btn" onclick="event.stopPropagation()">
+                                EXPLORE EVENT &rarr;
+                            </a>
+                        </div>
+                        <div class="cyber-card-laser-bottom"></div>
                     </div>
                 </div>
 
-                <div class="timeline-item left" data-day="day-2" data-event-id="qubix" data-theme="purple">
-                    <div class="timeline-branch"></div>
-                    <div class="schedule-card">
-                        <div class="schedule-card-face schedule-card-front">
-                            <div class="schedule-card-header">
-                                <div class="schedule-icon-badge">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-                                </div>
-                                <div class="schedule-header-meta">
-                                    <span class="schedule-day-badge day-2">DAY 2 • 29 JAN</span>
-                                    <span class="schedule-time">10:00 AM</span>
-                                </div>
+                <div class="cyber-deck-card" data-index="8" data-day="day-2" data-event-id="qubix" data-theme="purple" onclick="setDeckActive(8)">
+                    <div class="cyber-card-inner">
+                        <div class="cyber-card-glow"></div>
+                        <div class="cyber-card-laser-top"></div>
+                        <div class="cyber-card-header">
+                            <div class="cyber-card-icon-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
                             </div>
-                            <div class="schedule-title">QuBiX</div>
-                            <div class="schedule-tagline">Project Contest for School Students</div>
-                            <div class="schedule-venue">
+                            <div class="cyber-header-meta">
+                                <span class="cyber-day-tag day-2">DAY 2 • 29 JAN</span>
+                                <span class="cyber-time-tag">10:00 AM</span>
+                            </div>
+                        </div>
+                        <div class="cyber-card-body">
+                            <div class="cyber-card-title">QuBiX</div>
+                            <div class="cyber-card-tagline">Project Contest for School Students</div>
+                            <div class="cyber-card-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Central Space
                             </div>
-                            <a href="events.html?event=qubix" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
+                        <div class="cyber-card-footer">
+                            <div class="cyber-card-status">
+                                <span class="cyber-live-pulse"></span> STAGE READY
+                            </div>
+                            <a href="events.html?event=qubix" class="cyber-explore-btn" onclick="event.stopPropagation()">
+                                EXPLORE EVENT &rarr;
+                            </a>
+                        </div>
+                        <div class="cyber-card-laser-bottom"></div>
                     </div>
                 </div>
 
-                <div class="timeline-item right" data-day="day-2" data-event-id="technobots" data-theme="blue">
-                    <div class="timeline-branch"></div>
-                    <div class="schedule-card">
-                        <div class="schedule-card-face schedule-card-front">
-                            <div class="schedule-card-header">
-                                <div class="schedule-icon-badge">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="8" cy="13" r="2" fill="currentColor"/><circle cx="16" cy="13" r="2" fill="currentColor"/><line x1="12" y1="2" x2="12" y2="7"/><circle cx="12" cy="2" r="1.5" fill="currentColor"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
-                                </div>
-                                <div class="schedule-header-meta">
-                                    <span class="schedule-day-badge day-2">DAY 2 • 29 JAN</span>
-                                    <span class="schedule-time">10:00 AM</span>
-                                </div>
+                <div class="cyber-deck-card" data-index="9" data-day="day-2" data-event-id="technobots" data-theme="blue" onclick="setDeckActive(9)">
+                    <div class="cyber-card-inner">
+                        <div class="cyber-card-glow"></div>
+                        <div class="cyber-card-laser-top"></div>
+                        <div class="cyber-card-header">
+                            <div class="cyber-card-icon-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="8" cy="13" r="2" fill="currentColor"/><circle cx="16" cy="13" r="2" fill="currentColor"/><line x1="12" y1="2" x2="12" y2="7"/><circle cx="12" cy="2" r="1.5" fill="currentColor"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
                             </div>
-                            <div class="schedule-title">TechnoBots</div>
-                            <div class="schedule-tagline">Robo Demo Contest for School Students</div>
-                            <div class="schedule-venue">
+                            <div class="cyber-header-meta">
+                                <span class="cyber-day-tag day-2">DAY 2 • 29 JAN</span>
+                                <span class="cyber-time-tag">10:00 AM</span>
+                            </div>
+                        </div>
+                        <div class="cyber-card-body">
+                            <div class="cyber-card-title">TechnoBots</div>
+                            <div class="cyber-card-tagline">Robo Demo Contest for School Students</div>
+                            <div class="cyber-card-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Central Space
                             </div>
-                            <a href="events.html?event=technobots" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
+                        <div class="cyber-card-footer">
+                            <div class="cyber-card-status">
+                                <span class="cyber-live-pulse"></span> STAGE READY
+                            </div>
+                            <a href="events.html?event=technobots" class="cyber-explore-btn" onclick="event.stopPropagation()">
+                                EXPLORE EVENT &rarr;
+                            </a>
+                        </div>
+                        <div class="cyber-card-laser-bottom"></div>
                     </div>
                 </div>
 
-                <div class="timeline-item left" data-day="day-2" data-event-id="idea-spark" data-theme="gold">
-                    <div class="timeline-branch"></div>
-                    <div class="schedule-card">
-                        <div class="schedule-card-face schedule-card-front">
-                            <div class="schedule-card-header">
-                                <div class="schedule-icon-badge">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-4 3h2"/><path d="M12 2a7 7 0 0 0-7 7c0 2.5 1.4 4.7 3.5 6h7c2.1-1.3 3.5-3.5 3.5-6a7 7 0 0 0-7-7z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="10" y1="11" x2="14" y2="11"/></svg>
-                                </div>
-                                <div class="schedule-header-meta">
-                                    <span class="schedule-day-badge day-2">DAY 2 • 29 JAN</span>
-                                    <span class="schedule-time">10:00 AM</span>
-                                </div>
+                <div class="cyber-deck-card" data-index="10" data-day="day-2" data-event-id="idea-spark" data-theme="gold" onclick="setDeckActive(10)">
+                    <div class="cyber-card-inner">
+                        <div class="cyber-card-glow"></div>
+                        <div class="cyber-card-laser-top"></div>
+                        <div class="cyber-card-header">
+                            <div class="cyber-card-icon-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-4 3h2"/><path d="M12 2a7 7 0 0 0-7 7c0 2.5 1.4 4.7 3.5 6h7c2.1-1.3 3.5-3.5 3.5-6a7 7 0 0 0-7-7z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="10" y1="11" x2="14" y2="11"/></svg>
                             </div>
-                            <div class="schedule-title">Idea Spark</div>
-                            <div class="schedule-tagline">Startup Idea Pitching (Ideathon)</div>
-                            <div class="schedule-venue">
+                            <div class="cyber-header-meta">
+                                <span class="cyber-day-tag day-2">DAY 2 • 29 JAN</span>
+                                <span class="cyber-time-tag">10:00 AM</span>
+                            </div>
+                        </div>
+                        <div class="cyber-card-body">
+                            <div class="cyber-card-title">Idea Spark</div>
+                            <div class="cyber-card-tagline">Startup Idea Pitching (Ideathon)</div>
+                            <div class="cyber-card-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Main Stage
                             </div>
-                            <a href="events.html?event=idea-spark" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
+                        <div class="cyber-card-footer">
+                            <div class="cyber-card-status">
+                                <span class="cyber-live-pulse"></span> STAGE READY
+                            </div>
+                            <a href="events.html?event=idea-spark" class="cyber-explore-btn" onclick="event.stopPropagation()">
+                                EXPLORE EVENT &rarr;
+                            </a>
+                        </div>
+                        <div class="cyber-card-laser-bottom"></div>
                     </div>
                 </div>
 
-                <div class="timeline-item right" data-day="day-2" data-event-id="webnova" data-theme="cyan">
-                    <div class="timeline-branch"></div>
-                    <div class="schedule-card">
-                        <div class="schedule-card-face schedule-card-front">
-                            <div class="schedule-card-header">
-                                <div class="schedule-icon-badge">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                                </div>
-                                <div class="schedule-header-meta">
-                                    <span class="schedule-day-badge day-2">DAY 2 • 29 JAN</span>
-                                    <span class="schedule-time">10:00 AM</span>
-                                </div>
+                <div class="cyber-deck-card" data-index="11" data-day="day-2" data-event-id="webnova" data-theme="cyan" onclick="setDeckActive(11)">
+                    <div class="cyber-card-inner">
+                        <div class="cyber-card-glow"></div>
+                        <div class="cyber-card-laser-top"></div>
+                        <div class="cyber-card-header">
+                            <div class="cyber-card-icon-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                             </div>
-                            <div class="schedule-title">WebNova</div>
-                            <div class="schedule-tagline">Web Designing Contest</div>
-                            <div class="schedule-venue">
+                            <div class="cyber-header-meta">
+                                <span class="cyber-day-tag day-2">DAY 2 • 29 JAN</span>
+                                <span class="cyber-time-tag">10:00 AM</span>
+                            </div>
+                        </div>
+                        <div class="cyber-card-body">
+                            <div class="cyber-card-title">WebNova</div>
+                            <div class="cyber-card-tagline">Web Designing Contest</div>
+                            <div class="cyber-card-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Software Lab 1
                             </div>
-                            <a href="events.html?event=webnova" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
+                        <div class="cyber-card-footer">
+                            <div class="cyber-card-status">
+                                <span class="cyber-live-pulse"></span> STAGE READY
+                            </div>
+                            <a href="events.html?event=webnova" class="cyber-explore-btn" onclick="event.stopPropagation()">
+                                EXPLORE EVENT &rarr;
+                            </a>
+                        </div>
+                        <div class="cyber-card-laser-bottom"></div>
                     </div>
                 </div>
 
-                <div class="timeline-item left" data-day="day-2" data-event-id="tech-forum" data-theme="blue">
-                    <div class="timeline-branch"></div>
-                    <div class="schedule-card">
-                        <div class="schedule-card-face schedule-card-front">
-                            <div class="schedule-card-header">
-                                <div class="schedule-icon-badge">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20v11H2z"/><path d="M8 21l4-7 4 7"/><line x1="6" y1="21" x2="18" y2="21"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/><path d="M12 9h6m-4 3h4"/></svg>
-                                </div>
-                                <div class="schedule-header-meta">
-                                    <span class="schedule-day-badge day-2">DAY 2 • 29 JAN</span>
-                                    <span class="schedule-time">10:00 AM</span>
-                                </div>
+                <div class="cyber-deck-card" data-index="12" data-day="day-2" data-event-id="tech-forum" data-theme="blue" onclick="setDeckActive(12)">
+                    <div class="cyber-card-inner">
+                        <div class="cyber-card-glow"></div>
+                        <div class="cyber-card-laser-top"></div>
+                        <div class="cyber-card-header">
+                            <div class="cyber-card-icon-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20v11H2z"/><path d="M8 21l4-7 4 7"/><line x1="6" y1="21" x2="18" y2="21"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/><path d="M12 9h6m-4 3h4"/></svg>
                             </div>
-                            <div class="schedule-title">Tech-Forum</div>
-                            <div class="schedule-tagline">National Seminar Contest</div>
-                            <div class="schedule-venue">
+                            <div class="cyber-header-meta">
+                                <span class="cyber-day-tag day-2">DAY 2 • 29 JAN</span>
+                                <span class="cyber-time-tag">10:00 AM</span>
+                            </div>
+                        </div>
+                        <div class="cyber-card-body">
+                            <div class="cyber-card-title">Tech-Forum</div>
+                            <div class="cyber-card-tagline">National Seminar Contest</div>
+                            <div class="cyber-card-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Seminar Hall
                             </div>
-                            <a href="events.html?event=tech-forum" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
+                        <div class="cyber-card-footer">
+                            <div class="cyber-card-status">
+                                <span class="cyber-live-pulse"></span> STAGE READY
+                            </div>
+                            <a href="events.html?event=tech-forum" class="cyber-explore-btn" onclick="event.stopPropagation()">
+                                EXPLORE EVENT &rarr;
+                            </a>
+                        </div>
+                        <div class="cyber-card-laser-bottom"></div>
                     </div>
                 </div>
 
-                <div class="timeline-item right" data-day="day-2" data-event-id="cirqstorm" data-theme="emerald">
-                    <div class="timeline-branch"></div>
-                    <div class="schedule-card">
-                        <div class="schedule-card-face schedule-card-front">
-                            <div class="schedule-card-header">
-                                <div class="schedule-icon-badge">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="5"/><line x1="15" y1="1" x2="15" y2="5"/><line x1="9" y1="19" x2="9" y2="23"/><line x1="15" y1="19" x2="15" y2="23"/><line x1="1" y1="9" x2="5" y2="9"/><line x1="1" y1="15" x2="5" y2="15"/><line x1="19" y1="9" x2="23" y2="9"/><line x1="19" y1="15" x2="23" y2="15"/></svg>
-                                </div>
-                                <div class="schedule-header-meta">
-                                    <span class="schedule-day-badge day-2">DAY 2 • 29 JAN</span>
-                                    <span class="schedule-time">10:00 AM</span>
-                                </div>
+                <div class="cyber-deck-card" data-index="13" data-day="day-2" data-event-id="cirqstorm" data-theme="emerald" onclick="setDeckActive(13)">
+                    <div class="cyber-card-inner">
+                        <div class="cyber-card-glow"></div>
+                        <div class="cyber-card-laser-top"></div>
+                        <div class="cyber-card-header">
+                            <div class="cyber-card-icon-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="5"/><line x1="15" y1="1" x2="15" y2="5"/><line x1="9" y1="19" x2="9" y2="23"/><line x1="15" y1="19" x2="15" y2="23"/><line x1="1" y1="9" x2="5" y2="9"/><line x1="1" y1="15" x2="5" y2="15"/><line x1="19" y1="9" x2="23" y2="9"/><line x1="19" y1="15" x2="23" y2="15"/></svg>
                             </div>
-                            <div class="schedule-title">CirQStorm</div>
-                            <div class="schedule-tagline">Circuit Making Contest</div>
-                            <div class="schedule-venue">
+                            <div class="cyber-header-meta">
+                                <span class="cyber-day-tag day-2">DAY 2 • 29 JAN</span>
+                                <span class="cyber-time-tag">10:00 AM</span>
+                            </div>
+                        </div>
+                        <div class="cyber-card-body">
+                            <div class="cyber-card-title">CirQStorm</div>
+                            <div class="cyber-card-tagline">Circuit Making Contest</div>
+                            <div class="cyber-card-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Circuits Lab
                             </div>
-                            <a href="events.html?event=cirqstorm" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
+                        <div class="cyber-card-footer">
+                            <div class="cyber-card-status">
+                                <span class="cyber-live-pulse"></span> STAGE READY
+                            </div>
+                            <a href="events.html?event=cirqstorm" class="cyber-explore-btn" onclick="event.stopPropagation()">
+                                EXPLORE EVENT &rarr;
+                            </a>
+                        </div>
+                        <div class="cyber-card-laser-bottom"></div>
                     </div>
                 </div>
 
-                <div class="timeline-item left" data-day="day-2" data-event-id="fame-mirror" data-theme="rose">
-                    <div class="timeline-branch"></div>
-                    <div class="schedule-card">
-                        <div class="schedule-card-face schedule-card-front">
-                            <div class="schedule-card-header">
-                                <div class="schedule-icon-badge">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="11" rx="4"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="9" x2="16" y2="9"/></svg>
-                                </div>
-                                <div class="schedule-header-meta">
-                                    <span class="schedule-day-badge day-2">DAY 2 • 29 JAN</span>
-                                    <span class="schedule-time">11:30 AM</span>
-                                </div>
+                <div class="cyber-deck-card" data-index="14" data-day="day-2" data-event-id="fame-mirror" data-theme="rose" onclick="setDeckActive(14)">
+                    <div class="cyber-card-inner">
+                        <div class="cyber-card-glow"></div>
+                        <div class="cyber-card-laser-top"></div>
+                        <div class="cyber-card-header">
+                            <div class="cyber-card-icon-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="11" rx="4"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="9" x2="16" y2="9"/></svg>
                             </div>
-                            <div class="schedule-title">Fame Mirror</div>
-                            <div class="schedule-tagline">Press Conference Imitation Contest</div>
-                            <div class="schedule-venue">
+                            <div class="cyber-header-meta">
+                                <span class="cyber-day-tag day-2">DAY 2 • 29 JAN</span>
+                                <span class="cyber-time-tag">11:30 AM</span>
+                            </div>
+                        </div>
+                        <div class="cyber-card-body">
+                            <div class="cyber-card-title">Fame Mirror</div>
+                            <div class="cyber-card-tagline">Press Conference Imitation Contest</div>
+                            <div class="cyber-card-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Main Stage
                             </div>
-                            <a href="events.html?event=fame-mirror" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
+                        <div class="cyber-card-footer">
+                            <div class="cyber-card-status">
+                                <span class="cyber-live-pulse"></span> STAGE READY
+                            </div>
+                            <a href="events.html?event=fame-mirror" class="cyber-explore-btn" onclick="event.stopPropagation()">
+                                EXPLORE EVENT &rarr;
+                            </a>
+                        </div>
+                        <div class="cyber-card-laser-bottom"></div>
                     </div>
                 </div>
 
-                <div class="timeline-item right" data-day="day-2" data-event-id="bug-busters" data-theme="rose">
-                    <div class="timeline-branch"></div>
-                    <div class="schedule-card">
-                        <div class="schedule-card-face schedule-card-front">
-                            <div class="schedule-card-header">
-                                <div class="schedule-icon-badge">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><polyline points="7 9 5 11 7 13"/><polyline points="13 9 15 11 13 13"/><line x1="11" y1="8" x2="9" y2="14"/></svg>
-                                </div>
-                                <div class="schedule-header-meta">
-                                    <span class="schedule-day-badge day-2">DAY 2 • 29 JAN</span>
-                                    <span class="schedule-time">12:00 PM</span>
-                                </div>
+                <div class="cyber-deck-card" data-index="15" data-day="day-2" data-event-id="bug-busters" data-theme="rose" onclick="setDeckActive(15)">
+                    <div class="cyber-card-inner">
+                        <div class="cyber-card-glow"></div>
+                        <div class="cyber-card-laser-top"></div>
+                        <div class="cyber-card-header">
+                            <div class="cyber-card-icon-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><polyline points="7 9 5 11 7 13"/><polyline points="13 9 15 11 13 13"/><line x1="11" y1="8" x2="9" y2="14"/></svg>
                             </div>
-                            <div class="schedule-title">Bug Busters</div>
-                            <div class="schedule-tagline">Debugging Contest</div>
-                            <div class="schedule-venue">
+                            <div class="cyber-header-meta">
+                                <span class="cyber-day-tag day-2">DAY 2 • 29 JAN</span>
+                                <span class="cyber-time-tag">12:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="cyber-card-body">
+                            <div class="cyber-card-title">Bug Busters</div>
+                            <div class="cyber-card-tagline">Debugging Contest</div>
+                            <div class="cyber-card-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Software Lab 2
                             </div>
-                            <a href="events.html?event=bug-busters" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
+                        <div class="cyber-card-footer">
+                            <div class="cyber-card-status">
+                                <span class="cyber-live-pulse"></span> STAGE READY
+                            </div>
+                            <a href="events.html?event=bug-busters" class="cyber-explore-btn" onclick="event.stopPropagation()">
+                                EXPLORE EVENT &rarr;
+                            </a>
+                        </div>
+                        <div class="cyber-card-laser-bottom"></div>
                     </div>
                 </div>
 
-                <div class="timeline-item left" data-day="day-2" data-event-id="sparq" data-theme="blue">
-                    <div class="timeline-branch"></div>
-                    <div class="schedule-card">
-                        <div class="schedule-card-face schedule-card-front">
-                            <div class="schedule-card-header">
-                                <div class="schedule-icon-badge">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4a3.5 3.5 0 0 0-3.5 3.5c0 .7.2 1.4.6 2A4 4 0 0 0 4 13a4 4 0 0 0 3 3.9v.1a4 4 0 0 0 4 4c.6 0 1.2-.1 1.7-.4m1.6-16.6a3.5 3.5 0 0 1 3.5 3.5c0 .7-.2 1.4-.6 2A4 4 0 0 1 20 13a4 4 0 0 1-3 3.9v.1a4 4 0 0 1-4 4c-.6 0-1.2-.1-1.7-.4"/><path d="M12 4v16"/><path d="M8 8a2 2 0 0 1 2 2m4-2a2 2 0 0 1-2 2m-2 5a2 2 0 0 1 2 2m4-2a2 2 0 0 1-2 2"/></svg>
-                                </div>
-                                <div class="schedule-header-meta">
-                                    <span class="schedule-day-badge day-2">DAY 2 • 29 JAN</span>
-                                    <span class="schedule-time">01:30 PM</span>
-                                </div>
+                <div class="cyber-deck-card" data-index="16" data-day="day-2" data-event-id="sparq" data-theme="blue" onclick="setDeckActive(16)">
+                    <div class="cyber-card-inner">
+                        <div class="cyber-card-glow"></div>
+                        <div class="cyber-card-laser-top"></div>
+                        <div class="cyber-card-header">
+                            <div class="cyber-card-icon-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4a3.5 3.5 0 0 0-3.5 3.5c0 .7.2 1.4.6 2A4 4 0 0 0 4 13a4 4 0 0 0 3 3.9v.1a4 4 0 0 0 4 4c.6 0 1.2-.1 1.7-.4m1.6-16.6a3.5 3.5 0 0 1 3.5 3.5c0 .7-.2 1.4-.6 2A4 4 0 0 1 20 13a4 4 0 0 1-3 3.9v.1a4 4 0 0 1-4 4c-.6 0-1.2-.1-1.7-.4"/><path d="M12 4v16"/><path d="M8 8a2 2 0 0 1 2 2m4-2a2 2 0 0 1-2 2m-2 5a2 2 0 0 1 2 2m4-2a2 2 0 0 1-2 2"/></svg>
                             </div>
-                            <div class="schedule-title">SparQ</div>
-                            <div class="schedule-tagline">The Grand Quiz Contest</div>
-                            <div class="schedule-venue">
+                            <div class="cyber-header-meta">
+                                <span class="cyber-day-tag day-2">DAY 2 • 29 JAN</span>
+                                <span class="cyber-time-tag">01:30 PM</span>
+                            </div>
+                        </div>
+                        <div class="cyber-card-body">
+                            <div class="cyber-card-title">SparQ</div>
+                            <div class="cyber-card-tagline">The Grand Quiz Contest</div>
+                            <div class="cyber-card-venue">
                                 <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                                 Main Stage
                             </div>
-                            <a href="events.html?event=sparq" class="card-back-action">EXPLORE EVENT &rarr;</a>
                         </div>
+                        <div class="cyber-card-footer">
+                            <div class="cyber-card-status">
+                                <span class="cyber-live-pulse"></span> STAGE READY
+                            </div>
+                            <a href="events.html?event=sparq" class="cyber-explore-btn" onclick="event.stopPropagation()">
+                                EXPLORE EVENT &rarr;
+                            </a>
+                        </div>
+                        <div class="cyber-card-laser-bottom"></div>
                     </div>
                 </div>
                 </div>
 
-            </div></div>
-
-
-
-    <div class="timeline-item right"><div class="timeline-dot"></div><div class="schedule-card">
-
-        <span class="schedule-time">10:00 AM - 11:00 AM</span>
-
-        <h3 class="schedule-title">Pixel Clash</h3>
-
-        <div class="schedule-venue">
-
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-
-            CABM Lab
-
-        </div>
-
-    </div></div>
-
-
-
-    <div class="timeline-item left"><div class="timeline-dot"></div><div class="schedule-card">
-
-        <span class="schedule-time">10:00 AM - 12:00 PM</span>
-
-        <h3 class="schedule-title">Glow Craft</h3>
-
-        <div class="schedule-venue">
-
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-
-            Embedded System Lab
-
-        </div>
-
-    </div></div>
-
-
-
-    <div class="timeline-item right"><div class="timeline-dot"></div><div class="schedule-card">
-
-        <span class="schedule-time">10:00 AM - 12:00 PM</span>
-
-        <h3 class="schedule-title">TrailBlaze</h3>
-
-        <div class="schedule-venue">
-
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-
-            Software Lab 2
-
-        </div>
-
-    </div></div>
-
-
-
-    <div class="timeline-item left"><div class="timeline-dot"></div><div class="schedule-card">
-
-        <span class="schedule-time">10:00 AM - 01:00 PM</span>
-
-        <h3 class="schedule-title">Play Villa</h3>
-
-        <div class="schedule-venue">
-
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-
-            S6 IE Class Room
-
-        </div>
-
-    </div></div>
-
-
-
-    <div class="timeline-item right"><div class="timeline-dot"></div><div class="schedule-card">
-
-        <span class="schedule-time">11:00 AM - 04:00 PM</span>
-
-        <h3 class="schedule-title">Titan Trials</h3>
-
-        <div class="schedule-venue">
-
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-
-            Resource Centre
-
-        </div>
-
-    </div></div>
-
-
-
-    <div class="timeline-item left"><div class="timeline-dot"></div><div class="schedule-card">
-
-        <span class="schedule-time">11:30 AM</span>
-
-        <h3 class="schedule-title">Idea Forum</h3>
-
-        <div class="schedule-venue">
-
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-
-            Mini Auditorium
-
-        </div>
-
-    </div></div>
-
-
-
-    <div class="timeline-item right"><div class="timeline-dot"></div><div class="schedule-card">
-
-        <span class="schedule-time">01:00 PM - 02:00 PM</span>
-
-        <h3 class="schedule-title">Brain2Bot</h3>
-
-        <div class="schedule-venue">
-
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-
-            Software Lab 1
-
-        </div>
-
-    </div></div>
-
-
-
-    <div class="timeline-item left"><div class="timeline-dot"></div><div class="schedule-card">
-
-        <span class="schedule-time">01:00 PM - 03:00 PM</span>
-
-        <h3 class="schedule-title">ReverseX</h3>
-
-        <div class="schedule-venue">
-
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-
-            Basic Electronics Lab
-
-        </div>
-
-    </div></div>
-
-
-
-    <div class="timeline-item right"><div class="timeline-dot"></div><div class="schedule-card">
-
-        <span class="schedule-time">02:00 PM - 04:00 PM</span>
-
-        <h3 class="schedule-title">InnoSense</h3>
-
-        <div class="schedule-venue">
-
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-
-            Software Lab
-
-        </div>
-
-    </div></div>
-
-</div>
-
+                <!-- Cyber Deck Interactive Controller Bar -->
+                <div class="cyber-deck-controls">
+                    <button class="cyber-deck-btn prev-btn" onclick="prevDeckCard()" title="Previous Event (Left Arrow)">
+                        <span class="cyber-btn-arrow">&#9668;</span> PREV
+                    </button>
+
+                    <div class="cyber-deck-info">
+                        <div class="cyber-deck-counter" id="deckCounter">EVENT 01 OF 17 &bull; PRAYUKTHI</div>
+                        <div class="cyber-deck-pills" id="deckPills"></div>
+                    </div>
+
+                    <button class="cyber-deck-btn next-btn" onclick="nextDeckCard()" title="Next Event (Right Arrow)">
+                        NEXT <span class="cyber-btn-arrow">&#9658;</span>
+                    </button>
+                </div>
             </div>
 
         </div>
-
-
 
         <div class="slide" id="slide-attendees"><div class="stage-title">ACTIVITY FEED</div><div id="attendee-list" style="margin-top:50px;"></div></div>
 
@@ -4101,6 +4768,173 @@ startCustomRotation();
 
 </script>
 
+<script id="cyber-deck-script">
+    let activeDeckIndex = 0;
+    let deckAutoTimer = null;
+    const totalDeckCards = 17;
+
+    function initCyberDeck() {
+        buildDeckPills();
+        updateDeckCards();
+        startDeckAutoGlide();
+    }
+
+    function buildDeckPills() {
+        const container = document.getElementById('deckPills');
+        if (!container) return;
+        container.innerHTML = '';
+        for (let i = 0; i < totalDeckCards; i++) {
+            const pill = document.createElement('div');
+            pill.className = 'deck-pill' + (i >= 8 ? ' day-2' : '') + (i === activeDeckIndex ? ' active' : '');
+            pill.onclick = (e) => {
+                e.stopPropagation();
+                setDeckActive(i);
+            };
+            container.appendChild(pill);
+        }
+    }
+
+    function updateDeckCards() {
+        const cards = document.querySelectorAll('.cyber-deck-card');
+        if (!cards || cards.length === 0) return;
+
+        cards.forEach((card, idx) => {
+            let diff = idx - activeDeckIndex;
+            // Shortest path along circular ring
+            if (diff > totalDeckCards / 2) diff -= totalDeckCards;
+            if (diff < -totalDeckCards / 2) diff += totalDeckCards;
+
+            if (diff === 0) {
+                card.style.transform = 'translate3d(0, 0, 110px) rotateY(0deg) scale(1.06)';
+                card.style.opacity = '1';
+                card.style.zIndex = '50';
+                card.style.pointerEvents = 'auto';
+                card.classList.add('is-active');
+            } else if (diff === 1) {
+                card.style.transform = 'translate3d(290px, 14px, -70px) rotateY(-28deg) scale(0.88)';
+                card.style.opacity = '0.78';
+                card.style.zIndex = '40';
+                card.style.pointerEvents = 'auto';
+                card.classList.remove('is-active');
+            } else if (diff === -1) {
+                card.style.transform = 'translate3d(-290px, 14px, -70px) rotateY(28deg) scale(0.88)';
+                card.style.opacity = '0.78';
+                card.style.zIndex = '40';
+                card.style.pointerEvents = 'auto';
+                card.classList.remove('is-active');
+            } else if (diff === 2) {
+                card.style.transform = 'translate3d(530px, 28px, -240px) rotateY(-50deg) scale(0.74)';
+                card.style.opacity = '0.45';
+                card.style.zIndex = '30';
+                card.style.pointerEvents = 'auto';
+                card.classList.remove('is-active');
+            } else if (diff === -2) {
+                card.style.transform = 'translate3d(-530px, 28px, -240px) rotateY(50deg) scale(0.74)';
+                card.style.opacity = '0.45';
+                card.style.zIndex = '30';
+                card.style.pointerEvents = 'auto';
+                card.classList.remove('is-active');
+            } else if (diff === 3) {
+                card.style.transform = 'translate3d(710px, 42px, -460px) rotateY(-66deg) scale(0.60)';
+                card.style.opacity = '0.20';
+                card.style.zIndex = '20';
+                card.style.pointerEvents = 'auto';
+                card.classList.remove('is-active');
+            } else if (diff === -3) {
+                card.style.transform = 'translate3d(-710px, 42px, -460px) rotateY(66deg) scale(0.60)';
+                card.style.opacity = '0.20';
+                card.style.zIndex = '20';
+                card.style.pointerEvents = 'auto';
+                card.classList.remove('is-active');
+            } else {
+                card.style.transform = `translate3d(${diff > 0 ? 1100 : -1100}px, 50px, -650px) scale(0.45)`;
+                card.style.opacity = '0';
+                card.style.zIndex = '10';
+                card.style.pointerEvents = 'none';
+                card.classList.remove('is-active');
+            }
+        });
+
+        // Update Counter Text
+        const activeCard = cards[activeDeckIndex];
+        const counterEl = document.getElementById('deckCounter');
+        if (counterEl && activeCard) {
+            const titleEl = activeCard.querySelector('.cyber-card-title');
+            const title = titleEl ? titleEl.textContent : '';
+            const num = (activeDeckIndex + 1).toString().padStart(2, '0');
+            counterEl.textContent = `EVENT ${num} OF 17 • ${title.toUpperCase()}`;
+        }
+
+        // Update Pills
+        const pills = document.querySelectorAll('.deck-pill');
+        pills.forEach((p, i) => {
+            p.classList.toggle('active', i === activeDeckIndex);
+        });
+
+        // Synchronize Date HUD
+        updateDeckDateHud();
+    }
+
+    function updateDeckDateHud() {
+        const day1Box = document.getElementById('dateHudDay1');
+        const day2Box = document.getElementById('dateHudDay2');
+        if (!day1Box || !day2Box) return;
+
+        if (activeDeckIndex >= 8) {
+            day1Box.classList.remove('active');
+            day2Box.classList.add('active');
+            const s1 = day1Box.querySelector('.date-hud-status');
+            const s2 = day2Box.querySelector('.date-hud-status');
+            if (s1) s1.innerHTML = '<span class="hud-dot dim"></span> COMPLETED';
+            if (s2) s2.innerHTML = '<span class="hud-live-dot green"></span> ACTIVE STAGE';
+        } else {
+            day2Box.classList.remove('active');
+            day1Box.classList.add('active');
+            const s1 = day1Box.querySelector('.date-hud-status');
+            const s2 = day2Box.querySelector('.date-hud-status');
+            if (s1) s1.innerHTML = '<span class="hud-live-dot cyan"></span> ACTIVE STAGE';
+            if (s2) s2.innerHTML = '<span class="hud-dot dim"></span> UPCOMING';
+        }
+    }
+
+    function setDeckActive(idx) {
+        activeDeckIndex = ((idx % totalDeckCards) + totalDeckCards) % totalDeckCards;
+        updateDeckCards();
+        restartDeckAutoGlide();
+    }
+
+    function nextDeckCard() {
+        setDeckActive(activeDeckIndex + 1);
+    }
+
+    function prevDeckCard() {
+        setDeckActive(activeDeckIndex - 1);
+    }
+
+    function jumpDeckToDay(dayId) {
+        if (dayId === 'day-1') {
+            setDeckActive(0);
+        } else if (dayId === 'day-2') {
+            setDeckActive(8);
+        }
+    }
+
+    function startDeckAutoGlide() {
+        if (deckAutoTimer) clearInterval(deckAutoTimer);
+        deckAutoTimer = setInterval(() => {
+            activeDeckIndex = (activeDeckIndex + 1) % totalDeckCards;
+            updateDeckCards();
+        }, 4000);
+    }
+
+    function restartDeckAutoGlide() {
+        startDeckAutoGlide();
+    }
+
+    window.addEventListener('load', () => {
+        initCyberDeck();
+    });
+</script>
 </body>
 
 </html>
