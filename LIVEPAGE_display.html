@@ -76,7 +76,7 @@
 
 
 
-    .college-header { background: rgba(0, 0, 0, 0.9); text-align: center; padding: 15px; border-bottom: 3px solid var(--gold); font-family: 'Orbitron'; font-size: clamp(1rem, 2vw, 2.5rem); color: var(--gold); text-transform: uppercase; z-index: 100; position: relative; letter-spacing: 4px; }
+    .college-header { background: rgba(0, 0, 0, 0.9); text-align: center; padding: 12px 320px 12px 20px; border-bottom: 3px solid var(--gold); font-family: 'Orbitron'; font-size: clamp(1rem, 2vw, 2.5rem); color: var(--gold); text-transform: uppercase; z-index: 100; position: relative; letter-spacing: 4px; }
 
     .dashboard { display: grid; grid-template-rows: auto 1fr 120px; height: calc(100vh - 55px); gap: 10px; padding: 15px; box-sizing: border-box; position: relative; z-index: 1; }
 
@@ -2979,683 +2979,752 @@
 
 
 
-<style id="cyber-deck-styles">
+<style id="cinema-orbit-styles">
     /* ==========================================================================
-       3D HOLOGRAPHIC CYLINDRICAL ARC / CYBER DECK CAROUSEL
+       UNIVERSAL CINEMA 3D ORBIT SHOWCASE - VIBRANT COLORFUL STYLING
        ========================================================================== */
+    
     #slide-schedule {
         position: absolute;
-        inset: 0;
-        padding: 30px;
-        overflow: hidden;
-    }
-
-    #slide-schedule .stage-title {
-        position: absolute;
-        top: 25px;
-        left: 30px;
-        z-index: 20;
-    }
-
-    /* Floating Date HUD on right side of stage */
-    .schedule-date-hud {
-        position: absolute;
-        right: 40px;
-        top: 140px;
-        width: 310px;
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        z-index: 25;
-        pointer-events: auto;
-    }
-
-    .date-hud-box {
-        position: relative;
-        background: rgba(6, 14, 26, 0.88);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 2px solid rgba(255, 255, 255, 0.12);
-        border-radius: 16px;
-        padding: 16px 20px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-        cursor: pointer;
-        overflow: hidden;
-        transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-        opacity: 0.45;
-        transform: scale(0.95);
-    }
-
-    .date-hud-box.active {
-        opacity: 1 !important;
-        transform: scale(1.03) translateX(-4px) !important;
-    }
-
-    .date-hud-box.day-1.active {
-        border-color: #00f0ff;
-        background: radial-gradient(circle at 80% 20%, rgba(0, 240, 255, 0.18) 0%, transparent 70%),
-                    linear-gradient(145deg, rgba(8, 22, 44, 0.95), rgba(4, 10, 24, 0.98));
-        box-shadow: 0 0 30px rgba(0, 240, 255, 0.40), inset 0 0 18px rgba(0, 240, 255, 0.15);
-    }
-
-    .date-hud-box.day-1.active .date-hud-day-text {
-        color: #ffffff;
-        text-shadow: 0 0 20px rgba(0, 240, 255, 0.9);
-    }
-
-    .date-hud-box.day-1.active .date-hud-badge {
-        background: rgba(0, 240, 255, 0.20);
-        color: #00f0ff;
-        border: 1px solid rgba(0, 240, 255, 0.6);
-        box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
-    }
-
-    .date-hud-box.day-1.active .date-hud-laser {
-        background: linear-gradient(90deg, transparent, #00f0ff, #ffffff, #00f0ff, transparent);
-        opacity: 1;
-    }
-
-    .date-hud-box.day-2.active {
-        border-color: #00ff88;
-        background: radial-gradient(circle at 80% 20%, rgba(0, 255, 136, 0.18) 0%, transparent 70%),
-                    linear-gradient(145deg, rgba(6, 32, 28, 0.95), rgba(4, 18, 18, 0.98));
-        box-shadow: 0 0 30px rgba(0, 255, 136, 0.40), inset 0 0 18px rgba(0, 255, 136, 0.15);
-    }
-
-    .date-hud-box.day-2.active .date-hud-day-text {
-        color: #ffffff;
-        text-shadow: 0 0 20px rgba(0, 255, 136, 0.9);
-    }
-
-    .date-hud-box.day-2.active .date-hud-badge {
-        background: rgba(0, 255, 136, 0.20);
-        color: #00ff88;
-        border: 1px solid rgba(0, 255, 136, 0.6);
-        box-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
-    }
-
-    .date-hud-box.day-2.active .date-hud-laser {
-        background: linear-gradient(90deg, transparent, #00ff88, #ffffff, #00ff88, transparent);
-        opacity: 1;
-    }
-
-    .date-hud-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 6px;
-    }
-
-    .date-hud-badge {
-        font-family: 'Orbitron', sans-serif;
-        font-size: 0.70rem;
-        font-weight: 800;
-        letter-spacing: 1.5px;
-        padding: 3px 8px;
-        border-radius: 5px;
-        background: rgba(255, 255, 255, 0.08);
-        color: #94a3b8;
-        border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    .date-hud-status {
-        font-family: 'Orbitron', sans-serif;
-        font-size: 0.65rem;
-        font-weight: 700;
-        letter-spacing: 1px;
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        color: #cbd5e1;
-    }
-
-    .hud-live-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        display: inline-block;
-    }
-
-    .hud-live-dot.cyan {
-        background-color: #00f0ff;
-        box-shadow: 0 0 10px #00f0ff;
-        animation: hudBlink 1.2s ease-in-out infinite;
-    }
-
-    .hud-live-dot.green {
-        background-color: #00ff88;
-        box-shadow: 0 0 10px #00ff88;
-        animation: hudBlink 1.2s ease-in-out infinite;
-    }
-
-    .hud-dot.dim {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background-color: #64748b;
-        display: inline-block;
-    }
-
-    .date-hud-day-text {
-        font-family: 'Orbitron', sans-serif;
-        font-size: 1.9rem;
-        font-weight: 900;
-        color: #e2e8f0;
-        line-height: 1.15;
-        letter-spacing: 2px;
-        margin-bottom: 2px;
-    }
-
-    .date-hud-subtext {
-        font-family: 'Rajdhani', sans-serif;
-        font-size: 0.88rem;
-        font-weight: 600;
-        letter-spacing: 0.5px;
-        color: #94a3b8;
-    }
-
-    .date-hud-laser {
-        position: absolute;
-        bottom: 0;
+        top: 0;
         left: 0;
-        right: 0;
-        height: 3px;
-        opacity: 0;
-        transition: opacity 0.3s ease;
+        width: 100%;
+        height: 100%;
+        overflow: hidden !important;
+        perspective: 1400px;
+        background: radial-gradient(circle at 48% 50%, #0c1c3d 0%, #040c1e 52%, #01040a 100%);
     }
 
-    /* --- CYBER DECK MAIN WRAPPER --- */
-    .cyber-deck-wrapper {
+    /* --- VIBRANT MULTI-COLOR HOLLYWOOD / UNIVERSAL SKY SEARCHLIGHTS --- */
+    .cinema-searchlights {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    .searchlight {
+        position: absolute;
+        bottom: -150px;
+        width: 220px;
+        height: 145%;
+        transform-origin: bottom center;
+        opacity: 0.50;
+        filter: blur(22px);
+        mix-blend-mode: screen;
+    }
+
+    .searchlight.sl-1 {
+        left: 10%;
+        background: linear-gradient(to top, rgba(0, 240, 255, 0.95) 0%, rgba(0, 150, 255, 0.5) 45%, transparent 85%);
+        animation: searchlightSweep1 6.5s ease-in-out infinite alternate;
+    }
+
+    .searchlight.sl-2 {
+        left: 26%;
+        background: linear-gradient(to top, rgba(255, 215, 0, 0.92) 0%, rgba(255, 140, 0, 0.45) 50%, transparent 85%);
+        animation: searchlightSweep2 8s ease-in-out infinite alternate;
+    }
+
+    .searchlight.sl-3 {
+        right: 26%;
+        background: linear-gradient(to top, rgba(255, 0, 128, 0.92) 0%, rgba(180, 0, 255, 0.45) 50%, transparent 85%);
+        animation: searchlightSweep3 7.5s ease-in-out infinite alternate;
+    }
+
+    .searchlight.sl-4 {
+        right: 10%;
+        background: linear-gradient(to top, rgba(0, 255, 170, 0.92) 0%, rgba(0, 220, 255, 0.45) 45%, transparent 85%);
+        animation: searchlightSweep4 8.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes searchlightSweep1 {
+        0% { transform: rotate(-42deg) scaleY(1); opacity: 0.40; }
+        50% { opacity: 0.62; }
+        100% { transform: rotate(14deg) scaleY(1.1); opacity: 0.45; }
+    }
+
+    @keyframes searchlightSweep2 {
+        0% { transform: rotate(-24deg) scaleY(1.05); opacity: 0.48; }
+        100% { transform: rotate(28deg) scaleY(0.95); opacity: 0.35; }
+    }
+
+    @keyframes searchlightSweep3 {
+        0% { transform: rotate(22deg) scaleY(0.98); opacity: 0.48; }
+        100% { transform: rotate(-26deg) scaleY(1.08); opacity: 0.35; }
+    }
+
+    @keyframes searchlightSweep4 {
+        0% { transform: rotate(34deg) scaleY(1); opacity: 0.38; }
+        50% { opacity: 0.60; }
+        100% { transform: rotate(-16deg) scaleY(1.12); opacity: 0.48; }
+    }
+
+    /* --- CENTRAL UNIVERSAL CELESTIAL GLOBE & SATURN LASER RINGS --- */
+    .universal-globe-container {
+        position: absolute;
+        top: 46%;
+        left: 44%;
+        transform: translate(-50%, -50%);
+        width: 450px;
+        height: 450px;
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    .universal-globe {
+        position: absolute;
+        inset: 40px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 25%, rgba(0, 240, 255, 0.4) 0%, rgba(14, 42, 98, 0.82) 48%, rgba(2, 8, 24, 0.99) 90%);
+        box-shadow: 0 0 110px rgba(0, 240, 255, 0.55), inset 0 0 80px rgba(0, 240, 255, 0.55), inset -25px -25px 60px rgba(0, 0, 0, 0.9);
+        border: 2px solid rgba(0, 240, 255, 0.4);
+        overflow: hidden;
+    }
+
+    .globe-wireframe {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background-image: 
+            radial-gradient(circle, transparent 65%, rgba(0, 240, 255, 0.32) 100%),
+            repeating-linear-gradient(0deg, transparent, transparent 24px, rgba(0, 240, 255, 0.22) 24px, rgba(0, 240, 255, 0.22) 26px),
+            repeating-linear-gradient(90deg, transparent, transparent 36px, rgba(0, 240, 255, 0.16) 36px, rgba(0, 240, 255, 0.16) 38px);
+        animation: globeSpin 30s linear infinite;
+        opacity: 0.9;
+    }
+
+    @keyframes globeSpin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    .globe-corona {
+        position: absolute;
+        inset: -28px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(0, 240, 255, 0.35) 48%, rgba(0, 180, 255, 0.18) 72%, transparent 100%);
+        filter: blur(20px);
+        animation: coronaPulse 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes coronaPulse {
+        0% { transform: scale(0.95); opacity: 0.85; }
+        100% { transform: scale(1.08); opacity: 1; }
+    }
+
+    /* Dramatic Universal Golden & Cyan Tilted Orbital Rings */
+    .orbital-ring {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 880px;
+        height: 290px;
+        transform: translate(-50%, -50%) rotateX(72deg) rotateZ(-16deg);
+        border-radius: 50%;
+        border: 2.5px solid rgba(0, 240, 255, 0.6);
+        box-shadow: 0 0 50px rgba(0, 240, 255, 0.65), inset 0 0 35px rgba(255, 215, 0, 0.4);
+        pointer-events: none;
+    }
+
+    .orbital-ring.secondary {
+        width: 1060px;
+        height: 350px;
+        border: 2px dashed rgba(255, 215, 0, 0.5);
+        box-shadow: 0 0 40px rgba(255, 215, 0, 0.45);
+        animation: ringSpin 32s linear infinite;
+    }
+
+    @keyframes ringSpin {
+        0% { transform: translate(-50%, -50%) rotateX(72deg) rotateZ(-16deg); }
+        100% { transform: translate(-50%, -50%) rotateX(72deg) rotateZ(344deg); }
+    }
+
+    /* --- CINEMA STAGE & 3D ORBIT CAROUSEL TRACK --- */
+    .cinema-orbit-stage {
         position: relative;
         width: 100%;
-        height: calc(100% - 20px);
-        margin: 0 auto;
+        height: 100%;
         margin-left: -50px;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        perspective: 1200px;
-        transform-style: preserve-3d;
-        overflow: hidden;
-    }
-
-    /* Holographic Pedestal */
-    .cyber-deck-pedestal {
-        position: absolute;
-        bottom: 50px;
-        left: 50%;
-        transform: translateX(-50%) rotateX(72deg);
-        width: 950px;
-        height: 260px;
-        border-radius: 50%;
-        background: radial-gradient(ellipse at center, rgba(0, 240, 255, 0.16) 0%, rgba(0, 240, 255, 0.03) 55%, transparent 75%);
-        border: 2px solid rgba(0, 240, 255, 0.3);
-        box-shadow: 0 0 50px rgba(0, 240, 255, 0.3), inset 0 0 30px rgba(0, 240, 255, 0.18);
-        pointer-events: none;
-        z-index: 1;
-    }
-
-    .pedestal-ring {
-        position: absolute;
-        inset: 25px;
-        border-radius: 50%;
-        border: 1px dashed rgba(0, 240, 255, 0.4);
-        animation: pedSpin 24s linear infinite;
-    }
-
-    .pedestal-ring.r2 {
-        inset: 55px;
-        border: 1px solid rgba(0, 255, 136, 0.3);
-        animation: pedSpinRev 18s linear infinite;
-    }
-
-    .pedestal-core {
-        position: absolute;
-        inset: 85px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(0, 240, 255, 0.25) 0%, transparent 70%);
-        filter: blur(8px);
-    }
-
-    @keyframes pedSpin {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-    }
-
-    @keyframes pedSpinRev {
-        0% { transform: rotate(360deg); }
-        100% { transform: rotate(0deg); }
-    }
-
-    /* Deck Stage */
-    .cyber-deck-stage {
-        position: relative;
-        width: 340px;
-        height: 410px;
-        transform-style: preserve-3d;
         z-index: 10;
-        margin-top: -30px;
+        pointer-events: auto;
     }
 
-    /* Cyber Deck Card */
-    .cyber-deck-card {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 340px;
-        height: 410px;
-        border-radius: 20px;
-        cursor: pointer;
-        user-select: none;
-        transform-style: preserve-3d;
-        transition: transform 0.65s cubic-bezier(0.2, 0.85, 0.25, 1),
-                    opacity 0.65s ease,
-                    filter 0.65s ease;
-        will-change: transform, opacity;
-    }
-
-    .cyber-card-inner {
+    .cinema-cards-arena {
         position: relative;
         width: 100%;
-        height: 100%;
-        border-radius: 20px;
-        background: rgba(8, 18, 32, 0.90);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border: 2px solid rgba(255, 255, 255, 0.12);
-        padding: 24px;
-        box-sizing: border-box;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        overflow: hidden;
-        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
-        transition: border-color 0.4s ease, box-shadow 0.4s ease;
-    }
-
-    .cyber-card-inner::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
-        pointer-events: none;
-    }
-
-    .cyber-card-laser-top {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 3px;
-        opacity: 0.8;
-    }
-
-    .cyber-card-laser-bottom {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        height: 3px;
-        opacity: 0.8;
-    }
-
-    /* Card Header */
-    .cyber-card-header {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        z-index: 2;
-    }
-
-    .cyber-card-icon-badge {
-        width: 48px;
-        height: 48px;
-        border-radius: 12px;
+        height: 480px;
+        margin-top: 5px;
+        transform-style: preserve-3d;
         display: flex;
         align-items: center;
         justify-content: center;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.15);
+        z-index: 20;
+    }
+
+    /* --- CINEMATIC 3D MOVIE EVENT POSTER CARDS --- */
+    .cinema-card {
+        position: absolute;
+        width: 385px;
+        height: 470px;
+        border-radius: 22px;
+        cursor: pointer;
+        user-select: none;
+        transform-style: preserve-3d;
+        transition: transform 0.85s cubic-bezier(0.18, 0.9, 0.25, 1), opacity 0.85s ease, filter 0.85s ease, box-shadow 0.85s ease;
+        will-change: transform, opacity, filter;
+    }
+
+    .cinema-card-glass {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 22px;
+        background: linear-gradient(160deg, rgba(16, 32, 64, 0.96) 0%, rgba(8, 18, 38, 0.98) 55%, rgba(3, 8, 20, 0.99) 100%);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 2px solid rgba(0, 240, 255, 0.3);
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+        display: flex;
+        flex-direction: column;
+        padding: 22px 24px;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    /* Side Cinema Ticket Stub Notches */
+    .cinema-card-glass::before,
+    .cinema-card-glass::after {
+        content: "";
+        position: absolute;
+        top: 320px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: #01040a;
+        box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.95);
+        z-index: 10;
+    }
+    .cinema-card-glass::before { left: -11px; }
+    .cinema-card-glass::after { right: -11px; }
+
+    /* Cinema Ticket Perforated Dashed Line */
+    .cinema-ticket-perf {
+        position: absolute;
+        top: 330px;
+        left: 18px;
+        right: 18px;
+        border-top: 1.5px dashed rgba(255, 255, 255, 0.25);
+        pointer-events: none;
+    }
+
+    /* Top Anamorphic Lens Flare Shimmer */
+    .cinema-lens-flare {
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 300%;
+        height: 5px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), #00f0ff, #ffffff, #ffd700, rgba(255, 255, 255, 0.2), transparent);
+        opacity: 0.85;
+    }
+
+    .cinema-card.is-active .cinema-lens-flare {
+        animation: cinemaFlareSweep 3.2s ease-in-out infinite;
+    }
+
+    @keyframes cinemaFlareSweep {
+        0% { transform: translateX(-60%); }
+        100% { transform: translateX(60%); }
+    }
+
+    /* Top Marquee Ribbon */
+    .cinema-top-marquee {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+    }
+
+    .cinema-genre-badge {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        padding: 4px 10px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #e2e8f0;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        text-transform: uppercase;
+    }
+
+    .cinema-format-badge {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.62rem;
+        font-weight: 900;
+        letter-spacing: 1.5px;
+        padding: 3px 8px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, rgba(255, 215, 0, 0.2), rgba(255, 140, 0, 0.2));
+        color: #ffd700;
+        border: 1px solid rgba(255, 215, 0, 0.5);
+    }
+
+    .cinema-day-badge {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.64rem;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        padding: 4px 8px;
+        border-radius: 6px;
+        background: rgba(0, 240, 255, 0.15);
+        color: #00f0ff;
+        border: 1px solid rgba(0, 240, 255, 0.45);
+    }
+    .cinema-day-badge.day-2 {
+        background: rgba(0, 255, 170, 0.15);
+        color: #00ffaa;
+        border-color: rgba(0, 255, 170, 0.45);
+    }
+
+    /* Title & Emblem Hero Section */
+    .cinema-title-hero {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 12px;
+    }
+
+    .cinema-icon-emblem {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 240, 255, 0.14);
+        border: 1.5px solid rgba(0, 240, 255, 0.45);
+        box-shadow: 0 0 22px rgba(0, 240, 255, 0.35);
+        color: #00f0ff;
         flex-shrink: 0;
-        transition: all 0.3s ease;
+    }
+    .cinema-icon-emblem svg {
+        width: 30px;
+        height: 30px;
     }
 
-    .cyber-card-icon-badge svg {
-        width: 26px;
-        height: 26px;
+    .cinema-title-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
     }
 
-    .cyber-header-meta {
+    .cinema-feature-badge {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.60rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        color: #38bdf8;
+        text-transform: uppercase;
+    }
+
+    .cinema-movie-title {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.72rem;
+        font-weight: 900;
+        letter-spacing: 1.5px;
+        line-height: 1.15;
+        text-transform: uppercase;
+        background: linear-gradient(180deg, #ffffff 15%, #cffafe 65%, #00f0ff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 16px rgba(0, 240, 255, 0.6));
+    }
+
+    /* Cinema Plot / Tagline Box */
+    .cinema-tagline-box {
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 10px 14px;
+        margin-bottom: 12px;
+    }
+
+    .cinema-tagline-quote {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 0.88rem;
+        color: #cbd5e1;
+        line-height: 1.4;
+        letter-spacing: 0.5px;
+    }
+
+    
+    /* Cinema Highlight Metrics Badges */
+    .cinema-metrics-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+    }
+
+    .cinema-metric-pill {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.62rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+        padding: 4px 10px;
+        border-radius: 8px;
+        text-transform: uppercase;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #e2e8f0;
+    }
+
+    .cinema-metric-pill.prize-pill {
+        background: linear-gradient(90deg, rgba(255, 215, 0, 0.18), rgba(255, 140, 0, 0.18));
+        border-color: rgba(255, 215, 0, 0.5);
+        color: #ffd700;
+        box-shadow: 0 0 12px rgba(255, 215, 0, 0.25);
+    }
+
+    .cinema-metric-pill.squad-pill {
+        background: rgba(0, 240, 255, 0.12);
+        border-color: rgba(0, 240, 255, 0.4);
+        color: #00f0ff;
+    }
+
+    .cinema-metric-pill.rating-pill {
+        background: rgba(255, 0, 127, 0.12);
+        border-color: rgba(255, 0, 127, 0.4);
+        color: #ff3399;
+    }
+
+    /* Film Status Ribbon */
+    .cinema-status-ribbon {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: auto;
+        margin-bottom: 24px;
+    }
+
+    .cinema-live-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.64rem;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        color: #00f0ff;
+    }
+
+    .cinema-pulse-beacon {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #00f0ff;
+        box-shadow: 0 0 12px #00f0ff, 0 0 22px #00f0ff;
+        animation: beaconBlink 1.2s ease-in-out infinite;
+    }
+
+    @keyframes beaconBlink {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.4); opacity: 0.4; }
+    }
+
+    .cinema-audio-tag {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.60rem;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        color: #94a3b8;
+    }
+
+    /* Bottom Premiere Ticket Stub */
+    .cinema-ticket-stub {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 10px;
+    }
+
+    .cinema-stub-meta {
         display: flex;
         flex-direction: column;
         gap: 4px;
     }
 
-    .cyber-day-tag {
-        font-family: 'Orbitron', sans-serif;
-        font-size: 0.68rem;
-        font-weight: 800;
-        letter-spacing: 1px;
-        padding: 2px 8px;
-        border-radius: 4px;
-        display: inline-block;
-        width: fit-content;
-    }
-
-    .cyber-day-tag.day-1 {
-        background: rgba(0, 240, 255, 0.15);
-        color: #00f0ff;
-        border: 1px solid rgba(0, 240, 255, 0.4);
-    }
-
-    .cyber-day-tag.day-2 {
-        background: rgba(0, 255, 136, 0.15);
-        color: #00ff88;
-        border: 1px solid rgba(0, 255, 136, 0.4);
-    }
-
-    .cyber-time-tag {
-        font-family: 'Orbitron', sans-serif;
-        font-size: 0.78rem;
-        font-weight: 700;
-        color: #e2e8f0;
-        letter-spacing: 0.5px;
-    }
-
-    /* Card Body */
-    .cyber-card-body {
-        margin: 14px 0;
-        z-index: 2;
-    }
-
-    .cyber-card-title {
-        font-family: 'Orbitron', sans-serif;
-        font-size: 1.6rem;
-        font-weight: 900;
-        color: #ffffff;
-        line-height: 1.2;
-        letter-spacing: 1px;
-        margin-bottom: 8px;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
-    }
-
-    .cyber-card-tagline {
-        font-family: 'Rajdhani', sans-serif;
-        font-size: 1.05rem;
-        font-weight: 600;
+    .cinema-meta-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 0.84rem;
         color: #cbd5e1;
-        line-height: 1.3;
-        margin-bottom: 12px;
+    }
+    .cinema-meta-badge svg {
+        width: 14px;
+        height: 14px;
+        color: #00f0ff;
+    }
+    .cinema-meta-badge strong {
+        color: #ffffff;
+        font-weight: bold;
     }
 
-    .cyber-card-venue {
-        font-family: 'Rajdhani', sans-serif;
-        font-size: 0.95rem;
-        font-weight: 700;
-        color: #94a3b8;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-    }
-
-    .cyber-card-venue .venue-icon {
-        width: 16px;
-        height: 16px;
-        fill: currentColor;
-    }
-
-    /* Card Footer */
-    .cyber-card-footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding-top: 12px;
-        border-top: 1px solid rgba(255, 255, 255, 0.10);
-        z-index: 2;
-    }
-
-    .cyber-card-status {
-        font-family: 'Orbitron', sans-serif;
-        font-size: 0.65rem;
-        font-weight: 800;
-        letter-spacing: 1px;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        color: #94a3b8;
-    }
-
-    .cyber-live-pulse {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        display: inline-block;
-        background-color: #00f0ff;
-        box-shadow: 0 0 8px #00f0ff;
-        animation: hudBlink 1.2s infinite ease-in-out;
-    }
-
-    .cyber-explore-btn {
+    .cinema-stub-btn {
         font-family: 'Orbitron', sans-serif;
         font-size: 0.68rem;
         font-weight: 800;
-        letter-spacing: 1px;
-        padding: 6px 14px;
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.08);
-        color: #e2e8f0;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        text-decoration: none;
+        letter-spacing: 1.2px;
+        padding: 8px 14px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, rgba(0, 240, 255, 0.28), rgba(0, 120, 255, 0.28));
+        border: 1px solid rgba(0, 240, 255, 0.7);
+        color: #ffffff;
+        box-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
         transition: all 0.3s ease;
     }
 
-    .cyber-explore-btn:hover {
-        background: rgba(0, 240, 255, 0.25);
-        color: #00f0ff;
+    /* Active Hero Card Spotlight */
+    .cinema-card.is-active {
+        z-index: 80 !important;
+        box-shadow: 0 0 75px rgba(0, 240, 255, 0.7), 0 35px 85px rgba(0, 0, 0, 0.95);
+    }
+    .cinema-card.is-active .cinema-card-glass {
         border-color: #00f0ff;
-        box-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+        background: linear-gradient(160deg, rgba(20, 42, 84, 0.98) 0%, rgba(8, 22, 48, 0.98) 55%, rgba(3, 10, 24, 0.99) 100%);
     }
 
-    /* --- THEMES (Cyan, Emerald, Gold, Purple, Rose, Blue) --- */
-    .cyber-deck-card[data-theme="cyan"] .cyber-card-icon-badge {
-        color: #00f0ff;
-        border-color: rgba(0, 240, 255, 0.4);
-        background: rgba(0, 240, 255, 0.12);
-        box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
-    }
-    .cyber-deck-card[data-theme="cyan"] .cyber-card-laser-top,
-    .cyber-deck-card[data-theme="cyan"] .cyber-card-laser-bottom {
-        background: linear-gradient(90deg, transparent, #00f0ff, transparent);
-    }
-    .cyber-deck-card[data-theme="cyan"].is-active .cyber-card-inner {
+    /* Vibrant Rich Cinema Color Themes */
+    /* CYAN (Tech / Inventions) */
+    .cinema-card[data-theme="cyan"].is-active .cinema-card-glass {
         border-color: #00f0ff;
-        box-shadow: 0 0 35px rgba(0, 240, 255, 0.45), inset 0 0 20px rgba(0, 240, 255, 0.12);
-    }
-    .cyber-deck-card[data-theme="cyan"].is-active .cyber-card-title {
-        color: #ffffff;
-        text-shadow: 0 0 18px rgba(0, 240, 255, 0.8);
+        box-shadow: 0 0 70px rgba(0, 240, 255, 0.65), 0 35px 85px rgba(0, 0, 0, 0.95);
+        background: linear-gradient(160deg, rgba(14, 48, 92, 0.98) 0%, rgba(6, 24, 52, 0.98) 55%, rgba(2, 8, 22, 0.99) 100%);
     }
 
-    .cyber-deck-card[data-theme="emerald"] .cyber-card-icon-badge {
-        color: #00ff88;
-        border-color: rgba(0, 255, 136, 0.4);
-        background: rgba(0, 255, 136, 0.12);
-        box-shadow: 0 0 14px rgba(0, 255, 136, 0.25);
+    /* GOLD (Executive / Finals / Championship) */
+    .cinema-card[data-theme="gold"].is-active .cinema-card-glass {
+        border-color: #ffd700;
+        box-shadow: 0 0 75px rgba(255, 215, 0, 0.7), 0 35px 85px rgba(0, 0, 0, 0.95);
+        background: linear-gradient(160deg, rgba(68, 48, 8, 0.98) 0%, rgba(32, 22, 4, 0.98) 55%, rgba(12, 8, 2, 0.99) 100%);
     }
-    .cyber-deck-card[data-theme="emerald"] .cyber-card-laser-top,
-    .cyber-deck-card[data-theme="emerald"] .cyber-card-laser-bottom {
-        background: linear-gradient(90deg, transparent, #00ff88, transparent);
+    .cinema-card[data-theme="gold"] .cinema-icon-emblem {
+        background: rgba(255, 215, 0, 0.16);
+        border-color: rgba(255, 215, 0, 0.5);
+        color: #ffd700;
+        box-shadow: 0 0 22px rgba(255, 215, 0, 0.35);
     }
-    .cyber-deck-card[data-theme="emerald"].is-active .cyber-card-inner {
+    .cinema-card[data-theme="gold"] .cinema-meta-badge svg { color: #ffd700; }
+    .cinema-card[data-theme="gold"] .cinema-stub-btn {
+        background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 140, 0, 0.3));
+        border-color: rgba(255, 215, 0, 0.7);
+        box-shadow: 0 0 18px rgba(255, 215, 0, 0.45);
+    }
+    .cinema-card[data-theme="gold"] .cinema-live-pill { color: #ffd700; }
+    .cinema-card[data-theme="gold"] .cinema-pulse-beacon { background: #ffd700; box-shadow: 0 0 12px #ffd700; }
+    .cinema-card[data-theme="gold"].is-active .cinema-movie-title {
+        background: linear-gradient(180deg, #ffffff 15%, #fef08a 65%, #ffd700 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.8));
+    }
+
+    /* ROSE / MAGENTA (Glamour / Prompting / Hunting) */
+    .cinema-card[data-theme="rose"].is-active .cinema-card-glass {
+        border-color: #ff007f;
+        box-shadow: 0 0 75px rgba(255, 0, 127, 0.7), 0 35px 85px rgba(0, 0, 0, 0.95);
+        background: linear-gradient(160deg, rgba(68, 8, 38, 0.98) 0%, rgba(32, 4, 20, 0.98) 55%, rgba(14, 2, 10, 0.99) 100%);
+    }
+    .cinema-card[data-theme="rose"] .cinema-icon-emblem {
+        background: rgba(255, 0, 127, 0.16);
+        border-color: rgba(255, 0, 127, 0.5);
+        color: #ff007f;
+        box-shadow: 0 0 22px rgba(255, 0, 127, 0.35);
+    }
+    .cinema-card[data-theme="rose"] .cinema-meta-badge svg { color: #ff007f; }
+    .cinema-card[data-theme="rose"] .cinema-stub-btn {
+        background: linear-gradient(135deg, rgba(255, 0, 127, 0.3), rgba(200, 0, 255, 0.3));
+        border-color: rgba(255, 0, 127, 0.7);
+        box-shadow: 0 0 18px rgba(255, 0, 127, 0.45);
+    }
+    .cinema-card[data-theme="rose"] .cinema-live-pill { color: #ff007f; }
+    .cinema-card[data-theme="rose"] .cinema-pulse-beacon { background: #ff007f; box-shadow: 0 0 12px #ff007f; }
+    .cinema-card[data-theme="rose"].is-active .cinema-movie-title {
+        background: linear-gradient(180deg, #ffffff 15%, #fbcfe8 65%, #ff007f 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 18px rgba(255, 0, 127, 0.8));
+    }
+
+    /* PURPLE / VIOLET (Cyber Web / Research) */
+    .cinema-card[data-theme="purple"].is-active .cinema-card-glass {
+        border-color: #b026ff;
+        box-shadow: 0 0 75px rgba(176, 38, 255, 0.7), 0 35px 85px rgba(0, 0, 0, 0.95);
+        background: linear-gradient(160deg, rgba(48, 12, 76, 0.98) 0%, rgba(24, 6, 42, 0.98) 55%, rgba(10, 2, 20, 0.99) 100%);
+    }
+    .cinema-card[data-theme="purple"] .cinema-icon-emblem {
+        background: rgba(176, 38, 255, 0.16);
+        border-color: rgba(176, 38, 255, 0.5);
+        color: #b026ff;
+        box-shadow: 0 0 22px rgba(176, 38, 255, 0.35);
+    }
+    .cinema-card[data-theme="purple"] .cinema-meta-badge svg { color: #b026ff; }
+    .cinema-card[data-theme="purple"] .cinema-stub-btn {
+        background: linear-gradient(135deg, rgba(176, 38, 255, 0.3), rgba(120, 0, 255, 0.3));
+        border-color: rgba(176, 38, 255, 0.7);
+        box-shadow: 0 0 18px rgba(176, 38, 255, 0.45);
+    }
+    .cinema-card[data-theme="purple"] .cinema-live-pill { color: #b026ff; }
+    .cinema-card[data-theme="purple"] .cinema-pulse-beacon { background: #b026ff; box-shadow: 0 0 12px #b026ff; }
+    .cinema-card[data-theme="purple"].is-active .cinema-movie-title {
+        background: linear-gradient(180deg, #ffffff 15%, #e9d5ff 65%, #b026ff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 18px rgba(176, 38, 255, 0.8));
+    }
+
+    /* EMERALD (Speed Code / Circuit Thrillers) */
+    .cinema-card[data-theme="emerald"].is-active .cinema-card-glass {
         border-color: #00ff88;
-        box-shadow: 0 0 35px rgba(0, 255, 136, 0.45), inset 0 0 20px rgba(0, 255, 136, 0.12);
+        box-shadow: 0 0 75px rgba(0, 255, 136, 0.7), 0 35px 85px rgba(0, 0, 0, 0.95);
+        background: linear-gradient(160deg, rgba(8, 52, 34, 0.98) 0%, rgba(4, 28, 18, 0.98) 55%, rgba(2, 12, 8, 0.99) 100%);
     }
-    .cyber-deck-card[data-theme="emerald"].is-active .cyber-card-title {
-        color: #ffffff;
-        text-shadow: 0 0 18px rgba(0, 255, 136, 0.8);
+    .cinema-card[data-theme="emerald"] .cinema-icon-emblem {
+        background: rgba(0, 255, 136, 0.16);
+        border-color: rgba(0, 255, 136, 0.5);
+        color: #00ff88;
+        box-shadow: 0 0 22px rgba(0, 255, 136, 0.35);
     }
-
-    .cyber-deck-card[data-theme="gold"] .cyber-card-icon-badge {
-        color: #ffc32d;
-        border-color: rgba(255, 195, 45, 0.4);
-        background: rgba(255, 195, 45, 0.12);
-        box-shadow: 0 0 14px rgba(255, 195, 45, 0.25);
+    .cinema-card[data-theme="emerald"] .cinema-meta-badge svg { color: #00ff88; }
+    .cinema-card[data-theme="emerald"] .cinema-stub-btn {
+        background: linear-gradient(135deg, rgba(0, 255, 136, 0.3), rgba(0, 200, 255, 0.3));
+        border-color: rgba(0, 255, 136, 0.7);
+        box-shadow: 0 0 18px rgba(0, 255, 136, 0.45);
     }
-    .cyber-deck-card[data-theme="gold"] .cyber-card-laser-top,
-    .cyber-deck-card[data-theme="gold"] .cyber-card-laser-bottom {
-        background: linear-gradient(90deg, transparent, #ffc32d, transparent);
-    }
-    .cyber-deck-card[data-theme="gold"].is-active .cyber-card-inner {
-        border-color: #ffc32d;
-        box-shadow: 0 0 35px rgba(255, 195, 45, 0.45), inset 0 0 20px rgba(255, 195, 45, 0.12);
-    }
-    .cyber-deck-card[data-theme="gold"].is-active .cyber-card-title {
-        color: #ffffff;
-        text-shadow: 0 0 18px rgba(255, 195, 45, 0.8);
+    .cinema-card[data-theme="emerald"] .cinema-live-pill { color: #00ff88; }
+    .cinema-card[data-theme="emerald"] .cinema-pulse-beacon { background: #00ff88; box-shadow: 0 0 12px #00ff88; }
+    .cinema-card[data-theme="emerald"].is-active .cinema-movie-title {
+        background: linear-gradient(180deg, #ffffff 15%, #bbf7d0 65%, #00ff88 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 18px rgba(0, 255, 136, 0.8));
     }
 
-    .cyber-deck-card[data-theme="purple"] .cyber-card-icon-badge {
-        color: #c36eff;
-        border-color: rgba(195, 110, 255, 0.4);
-        background: rgba(195, 110, 255, 0.12);
-        box-shadow: 0 0 14px rgba(195, 110, 255, 0.25);
+    /* BLUE (Combat Bots / National Debate / Mega Quiz) */
+    .cinema-card[data-theme="blue"].is-active .cinema-card-glass {
+        border-color: #0099ff;
+        box-shadow: 0 0 75px rgba(0, 153, 255, 0.7), 0 35px 85px rgba(0, 0, 0, 0.95);
+        background: linear-gradient(160deg, rgba(10, 42, 92, 0.98) 0%, rgba(4, 20, 52, 0.98) 55%, rgba(2, 8, 24, 0.99) 100%);
     }
-    .cyber-deck-card[data-theme="purple"] .cyber-card-laser-top,
-    .cyber-deck-card[data-theme="purple"] .cyber-card-laser-bottom {
-        background: linear-gradient(90deg, transparent, #c36eff, transparent);
+    .cinema-card[data-theme="blue"] .cinema-icon-emblem {
+        background: rgba(0, 153, 255, 0.16);
+        border-color: rgba(0, 153, 255, 0.5);
+        color: #0099ff;
+        box-shadow: 0 0 22px rgba(0, 153, 255, 0.35);
     }
-    .cyber-deck-card[data-theme="purple"].is-active .cyber-card-inner {
-        border-color: #c36eff;
-        box-shadow: 0 0 35px rgba(195, 110, 255, 0.45), inset 0 0 20px rgba(195, 110, 255, 0.12);
+    .cinema-card[data-theme="blue"] .cinema-meta-badge svg { color: #0099ff; }
+    .cinema-card[data-theme="blue"] .cinema-stub-btn {
+        background: linear-gradient(135deg, rgba(0, 153, 255, 0.3), rgba(0, 240, 255, 0.3));
+        border-color: rgba(0, 153, 255, 0.7);
+        box-shadow: 0 0 18px rgba(0, 153, 255, 0.45);
     }
-    .cyber-deck-card[data-theme="purple"].is-active .cyber-card-title {
-        color: #ffffff;
-        text-shadow: 0 0 18px rgba(195, 110, 255, 0.8);
-    }
-
-    .cyber-deck-card[data-theme="rose"] .cyber-card-icon-badge {
-        color: #ff4b87;
-        border-color: rgba(255, 75, 135, 0.4);
-        background: rgba(255, 75, 135, 0.12);
-        box-shadow: 0 0 14px rgba(255, 75, 135, 0.25);
-    }
-    .cyber-deck-card[data-theme="rose"] .cyber-card-laser-top,
-    .cyber-deck-card[data-theme="rose"] .cyber-card-laser-bottom {
-        background: linear-gradient(90deg, transparent, #ff4b87, transparent);
-    }
-    .cyber-deck-card[data-theme="rose"].is-active .cyber-card-inner {
-        border-color: #ff4b87;
-        box-shadow: 0 0 35px rgba(255, 75, 135, 0.45), inset 0 0 20px rgba(255, 75, 135, 0.12);
-    }
-    .cyber-deck-card[data-theme="rose"].is-active .cyber-card-title {
-        color: #ffffff;
-        text-shadow: 0 0 18px rgba(255, 75, 135, 0.8);
+    .cinema-card[data-theme="blue"] .cinema-live-pill { color: #0099ff; }
+    .cinema-card[data-theme="blue"] .cinema-pulse-beacon { background: #0099ff; box-shadow: 0 0 12px #0099ff; }
+    .cinema-card[data-theme="blue"].is-active .cinema-movie-title {
+        background: linear-gradient(180deg, #ffffff 15%, #bfdbfe 65%, #0099ff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 18px rgba(0, 153, 255, 0.8));
     }
 
-    .cyber-deck-card[data-theme="blue"] .cyber-card-icon-badge {
-        color: #41a5ff;
-        border-color: rgba(65, 165, 255, 0.4);
-        background: rgba(65, 165, 255, 0.12);
-        box-shadow: 0 0 14px rgba(65, 165, 255, 0.25);
-    }
-    .cyber-deck-card[data-theme="blue"] .cyber-card-laser-top,
-    .cyber-deck-card[data-theme="blue"] .cyber-card-laser-bottom {
-        background: linear-gradient(90deg, transparent, #41a5ff, transparent);
-    }
-    .cyber-deck-card[data-theme="blue"].is-active .cyber-card-inner {
-        border-color: #41a5ff;
-        box-shadow: 0 0 35px rgba(65, 165, 255, 0.45), inset 0 0 20px rgba(65, 165, 255, 0.12);
-    }
-    .cyber-deck-card[data-theme="blue"].is-active .cyber-card-title {
-        color: #ffffff;
-        text-shadow: 0 0 18px rgba(65, 165, 255, 0.8);
-    }
-
-    /* --- CONTROLLER BAR --- */
-    .cyber-deck-controls {
-        position: absolute;
-        bottom: 12px;
-        left: 50%;
-        transform: translateX(-50%);
+    /* --- CINEMA STUDIO MARQUEE CONTROLLER BAR --- */
+    .cinema-controller-bar {
+        margin-top: 14px;
         display: flex;
         align-items: center;
         gap: 20px;
-        background: rgba(6, 14, 26, 0.85);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        border-radius: 30px;
-        padding: 8px 24px;
-        z-index: 30;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+        z-index: 90;
+        background: rgba(4, 12, 26, 0.88);
+        backdrop-filter: blur(16px);
+        padding: 9px 24px;
+        border-radius: 40px;
+        border: 1px solid rgba(0, 240, 255, 0.32);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
     }
 
-    .cyber-deck-btn {
+    .cinema-nav-btn {
         background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        color: #e2e8f0;
+        border: 1px solid rgba(0, 240, 255, 0.45);
+        color: #ffffff;
         font-family: 'Orbitron', sans-serif;
-        font-size: 0.78rem;
+        font-size: 0.74rem;
         font-weight: 800;
-        letter-spacing: 1px;
-        padding: 8px 18px;
+        letter-spacing: 1.5px;
+        padding: 7px 16px;
         border-radius: 20px;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        transition: all 0.3s ease;
+        transition: all 0.25s ease;
+    }
+    .cinema-nav-btn:hover {
+        background: rgba(0, 240, 255, 0.25);
+        box-shadow: 0 0 18px rgba(0, 240, 255, 0.5);
+        transform: scale(1.04);
     }
 
-    .cyber-deck-btn:hover {
-        background: rgba(0, 240, 255, 0.2);
-        border-color: #00f0ff;
+    .cinema-now-playing-label {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.80rem;
+        font-weight: 800;
+        letter-spacing: 1.8px;
         color: #00f0ff;
-        box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+        text-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+        min-width: 380px;
+        text-align: center;
     }
 
-    .cyber-deck-info {
+    /* 17 Cinema Ticket/Reel Progress Indicators */
+    .cinema-reel-pills {
         display: flex;
-        flex-direction: column;
         align-items: center;
         gap: 6px;
-        min-width: 240px;
     }
 
-    .cyber-deck-counter {
-        font-family: 'Orbitron', sans-serif;
-        font-size: 0.76rem;
-        font-weight: 800;
-        color: #00f0ff;
-        letter-spacing: 1.2px;
-        text-transform: uppercase;
-    }
-
-    .cyber-deck-pills {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-    }
-
-    .deck-pill {
-        width: 10px;
-        height: 4px;
-        border-radius: 2px;
+    .cinema-reel-pill {
+        width: 14px;
+        height: 6px;
+        border-radius: 3px;
         background: rgba(255, 255, 255, 0.18);
-        transition: all 0.3s ease;
         cursor: pointer;
+        transition: all 0.3s ease;
     }
-
-    .deck-pill.active {
-        width: 22px;
+    .cinema-reel-pill.active {
+        width: 28px;
         background: #00f0ff;
-        box-shadow: 0 0 10px #00f0ff;
+        box-shadow: 0 0 12px #00f0ff;
     }
-
-    .deck-pill.day-2.active {
+    .cinema-reel-pill.day-2.active {
         background: #00ff88;
-        box-shadow: 0 0 10px #00ff88;
+        box-shadow: 0 0 12px #00ff88;
     }
 </style>
 </head>
@@ -3823,22 +3892,21 @@
 
 
         <div class="slide" id="slide-schedule">
-
-            <div class="stage-title">EVENT TIMELINE</div>
+<div class="stage-title">UNIVERSAL CINEMA SHOWCASE</div>
 
             <!-- Eye-Catching Floating Date HUD on Rightmost Middle TV Area -->
             <div class="schedule-date-hud" id="scheduleDateHud">
-                <div class="date-hud-box day-1 active" id="dateHudDay1" onclick="jumpDeckToDay('day-1')">
+                <div class="date-hud-box day-1 active" id="dateHudDay1" onclick="jumpCinemaToDay('day-1')">
                     <div class="date-hud-header">
                         <span class="date-hud-badge">PHASE 01</span>
-                        <span class="date-hud-status"><span class="hud-live-dot cyan"></span> ACTIVE STAGE</span>
+                        <span class="date-hud-status"><span class="hud-live-dot cyan"></span> ACTIVE PREMIERE</span>
                     </div>
                     <div class="date-hud-day-text">28th JAN</div>
                     <div class="date-hud-subtext">TECHNOVA INAUGURAL • 8 EVENTS</div>
                     <div class="date-hud-laser"></div>
                 </div>
 
-                <div class="date-hud-box day-2" id="dateHudDay2" onclick="jumpDeckToDay('day-2')">
+                <div class="date-hud-box day-2" id="dateHudDay2" onclick="jumpCinemaToDay('day-2')">
                     <div class="date-hud-header">
                         <span class="date-hud-badge">PHASE 02</span>
                         <span class="date-hud-status"><span class="hud-dot dim"></span> UPCOMING</span>
@@ -3849,597 +3917,1187 @@
                 </div>
             </div>
 
-            <!-- 3D HOLOGRAPHIC CYBER DECK CAROUSEL -->
-            <div class="cyber-deck-wrapper" id="cyberDeckWrapper">
-                <!-- Glowing Holographic Floor Pedestal -->
-                <div class="cyber-deck-pedestal">
-                    <div class="pedestal-ring r1"></div>
-                    <div class="pedestal-ring r2"></div>
-                    <div class="pedestal-core"></div>
+            <!-- UNIVERSAL CINEMA STAGE & 3D ORBIT SHOWCASE -->
+            <div class="cinema-orbit-stage" id="cinemaOrbitStage">
+                
+                <!-- Sweeping Hollywood / Universal Spotlights -->
+                <div class="cinema-searchlights">
+                    <div class="searchlight sl-1"></div>
+                    <div class="searchlight sl-2"></div>
+                    <div class="searchlight sl-3"></div>
+                    <div class="searchlight sl-4"></div>
                 </div>
 
-                <!-- 3D Arc Card Stage -->
-                <div class="cyber-deck-stage" id="cyberDeckStage">
-
-                <div class="cyber-deck-card" data-index="0" data-day="day-1" data-event-id="prayukthi" data-theme="cyan" onclick="setDeckActive(0)">
-                    <div class="cyber-card-inner">
-                        <div class="cyber-card-glow"></div>
-                        <div class="cyber-card-laser-top"></div>
-                        <div class="cyber-card-header">
-                            <div class="cyber-card-icon-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c0-3.5 2.5-6 6-6a5 5 0 0 1 5-5c2.8 0 5 2.2 5 5 0 2.2-1.3 4.1-3.2 4.7L15 22H9l-.5-3.5"/><circle cx="15" cy="8" r="2"/><path d="M15 5v1m0 4v1m-3-3h1m4 0h1"/></svg>
-                            </div>
-                            <div class="cyber-header-meta">
-                                <span class="cyber-day-tag day-1">DAY 1 • 28 JAN</span>
-                                <span class="cyber-time-tag">10:45 AM</span>
-                            </div>
-                        </div>
-                        <div class="cyber-card-body">
-                            <div class="cyber-card-title">Prayukthi</div>
-                            <div class="cyber-card-tagline">Project Demo Contest</div>
-                            <div class="cyber-card-venue">
-                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                                Central Space
-                            </div>
-                        </div>
-                        <div class="cyber-card-footer">
-                            <div class="cyber-card-status">
-                                <span class="cyber-live-pulse"></span> STAGE READY
-                            </div>
-                            <a href="events.html?event=prayukthi" class="cyber-explore-btn" onclick="event.stopPropagation()">
-                                EXPLORE EVENT &rarr;
-                            </a>
-                        </div>
-                        <div class="cyber-card-laser-bottom"></div>
+                <!-- Central Universal Celestial Globe & Saturn Laser Rings -->
+                <div class="universal-globe-container">
+                    <div class="globe-corona"></div>
+                    <div class="universal-globe">
+                        <div class="globe-wireframe"></div>
                     </div>
+                    <div class="orbital-ring"></div>
+                    <div class="orbital-ring secondary"></div>
                 </div>
 
-                <div class="cyber-deck-card" data-index="1" data-day="day-1" data-event-id="pyquest" data-theme="emerald" onclick="setDeckActive(1)">
-                    <div class="cyber-card-inner">
-                        <div class="cyber-card-glow"></div>
-                        <div class="cyber-card-laser-top"></div>
-                        <div class="cyber-card-header">
-                            <div class="cyber-card-icon-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4 0-5 1.5-5 3.5V8h5v1.5H6.5C4 9.5 2 11 2 13.5S3.5 18 6.5 18H8v-2.5c0-2 1.5-3.5 3.5-3.5H16c1.5 0 2.5-1 2.5-2.5V6.5C18.5 4.5 16.5 3 12 3z"/><path d="M12 21c4 0 5-1.5 5-3.5V16h-5v-1.5h5.5c2.5 0 4.5-1.5 4.5-4s-1.5-4.5-4.5-4.5H16v2.5c0 2-1.5 3.5-3.5 3.5H8c-1.5 0-2.5 1-2.5 2.5v3c0 2 2 3.5 6.5 3.5z"/><circle cx="9.5" cy="5.5" r="0.8" fill="currentColor"/><circle cx="14.5" cy="18.5" r="0.8" fill="currentColor"/></svg>
+                <!-- 3D Orbiting Cinema Cards Arena -->
+                <div class="cinema-cards-arena" id="cinemaCardsArena">
+
+                    <div class="cinema-card" data-index="0" data-day="day-1" data-event-id="prayukthi" data-theme="cyan" onclick="setCinemaActive(0)">
+                        <div class="cinema-card-glass">
+                            <div class="cinema-lens-flare"></div>
+                            
+                            <!-- Top Marquee Bar -->
+                            <div class="cinema-top-marquee">
+                                <span class="cinema-genre-badge">🚀 SCI-FI TECHNOVA PREMIERE</span>
+                                <span class="cinema-format-badge">IMAX 3D</span>
+                                <span class="cinema-day-badge day-1">DAY 1 • 28 JAN</span>
                             </div>
-                            <div class="cyber-header-meta">
-                                <span class="cyber-day-tag day-1">DAY 1 • 28 JAN</span>
-                                <span class="cyber-time-tag">10:45 AM</span>
+
+                            <!-- Cinema Title & Emblem Hero -->
+                            <div class="cinema-title-hero">
+                                <div class="cinema-icon-emblem">
+                                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M3 18c0-3.5 2.5-6 6-6a5 5 0 0 1 5-5c2.8 0 5 2.2 5 5 0 2.2-1.3 4.1-3.2 4.7L15 22H9l-.5-3.5"></path><circle cx="15" cy="8" r="2"></circle><path d="M15 5v1m0 4v1m-3-3h1m4 0h1"></path></svg>
+                                </div>
+                                <div class="cinema-title-meta">
+                                    <div class="cinema-feature-badge">FEATURE PREMIERE</div>
+                                    <div class="cinema-movie-title">PRAYUKTHI</div>
+                                </div>
+                            </div>
+
+                            <!-- Cinema Plot / Tagline Block -->
+                            <div class="cinema-tagline-box">
+                                <div class="cinema-tagline-quote">"Flagship Project Expo & Working Model Inventions"</div>
+                            </div>
+
+                            <!-- Cinema Highlight Metrics Badges -->
+                            <div class="cinema-metrics-row">
+                                <span class="cinema-metric-pill prize-pill">₹15,000 PRIZE POOL</span>
+                                <span class="cinema-metric-pill squad-pill">TEAM 2-5</span>
+                                <span class="cinema-metric-pill rating-pill">★ 9.9 EXPO CRITICS</span>
+                            </div>
+
+                            <!-- Film Rating / Status Ribbon -->
+                            <div class="cinema-status-ribbon">
+                                <div class="cinema-live-pill">
+                                    <span class="cinema-pulse-beacon"></span>
+                                    <span>NOW SHOWING ON STAGE</span>
+                                </div>
+                                <div class="cinema-audio-tag">DOLBY ATMOS 7.1</div>
+                            </div>
+
+                            <!-- Perforated Ticket Stub Separator -->
+                            <div class="cinema-ticket-perf"></div>
+
+                            <!-- Bottom Premiere Pass Stub -->
+                            <div class="cinema-ticket-stub">
+                                <div class="cinema-stub-meta">
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>TIME: <strong>10:45 AM</strong></span>
+                                    </div>
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <span>HALL: <strong>Central Space</strong></span>
+                                    </div>
+                                </div>
+                                <div class="cinema-stub-btn">
+                                    <span>EXPLORE</span>
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                                </div>
                             </div>
                         </div>
-                        <div class="cyber-card-body">
-                            <div class="cyber-card-title">PyQuest</div>
-                            <div class="cyber-card-tagline">Python Coding Contest</div>
-                            <div class="cyber-card-venue">
-                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                                Software Lab 1
-                            </div>
-                        </div>
-                        <div class="cyber-card-footer">
-                            <div class="cyber-card-status">
-                                <span class="cyber-live-pulse"></span> STAGE READY
-                            </div>
-                            <a href="events.html?event=pyquest" class="cyber-explore-btn" onclick="event.stopPropagation()">
-                                EXPLORE EVENT &rarr;
-                            </a>
-                        </div>
-                        <div class="cyber-card-laser-bottom"></div>
                     </div>
-                </div>
 
-                <div class="cyber-deck-card" data-index="2" data-day="day-1" data-event-id="execora" data-theme="gold" onclick="setDeckActive(2)">
-                    <div class="cyber-card-inner">
-                        <div class="cyber-card-glow"></div>
-                        <div class="cyber-card-laser-top"></div>
-                        <div class="cyber-card-header">
-                            <div class="cyber-card-icon-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-2 4H10L8 3z"/><path d="M10 7l-2 8 4 6 4-6-2-8z"/></svg>
+
+                    <div class="cinema-card" data-index="1" data-day="day-1" data-event-id="pyquest" data-theme="emerald" onclick="setCinemaActive(1)">
+                        <div class="cinema-card-glass">
+                            <div class="cinema-lens-flare"></div>
+                            
+                            <!-- Top Marquee Bar -->
+                            <div class="cinema-top-marquee">
+                                <span class="cinema-genre-badge">⚡ HIGH-SPEED CODE THRILLER</span>
+                                <span class="cinema-format-badge">4K HDR</span>
+                                <span class="cinema-day-badge day-1">DAY 1 • 28 JAN</span>
                             </div>
-                            <div class="cyber-header-meta">
-                                <span class="cyber-day-tag day-1">DAY 1 • 28 JAN</span>
-                                <span class="cyber-time-tag">10:45 AM</span>
+
+                            <!-- Cinema Title & Emblem Hero -->
+                            <div class="cinema-title-hero">
+                                <div class="cinema-icon-emblem">
+                                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 3c-4 0-5 1.5-5 3.5V8h5v1.5H6.5C4 9.5 2 11 2 13.5S3.5 18 6.5 18H8v-2.5c0-2 1.5-3.5 3.5-3.5H16c1.5 0 2.5-1 2.5-2.5V6.5C18.5 4.5 16.5 3 12 3z"></path><path d="M12 21c4 0 5-1.5 5-3.5V16h-5v-1.5h5.5c2.5 0 4.5-1.5 4.5-4s-1.5-4.5-4.5-4.5H16v2.5c0 2-1.5 3.5-3.5 3.5H8c-1.5 0-2.5 1-2.5 2.5v3c0 2 2 3.5 6.5 3.5z"></path><circle cx="9.5" cy="5.5" fill="currentColor" r="0.8"></circle><circle cx="14.5" cy="18.5" fill="currentColor" r="0.8"></circle></svg>
+                                </div>
+                                <div class="cinema-title-meta">
+                                    <div class="cinema-feature-badge">FEATURE PREMIERE</div>
+                                    <div class="cinema-movie-title">PYQUEST</div>
+                                </div>
+                            </div>
+
+                            <!-- Cinema Plot / Tagline Block -->
+                            <div class="cinema-tagline-box">
+                                <div class="cinema-tagline-quote">"High-Stakes Python Logic & Algorithm Deathmatch"</div>
+                            </div>
+
+                            <!-- Cinema Highlight Metrics Badges -->
+                            <div class="cinema-metrics-row">
+                                <span class="cinema-metric-pill prize-pill">₹5,000 PRIZE POOL</span>
+                                <span class="cinema-metric-pill squad-pill">SOLO CODE</span>
+                                <span class="cinema-metric-pill rating-pill">★ 9.7 SPEED CODE</span>
+                            </div>
+
+                            <!-- Film Rating / Status Ribbon -->
+                            <div class="cinema-status-ribbon">
+                                <div class="cinema-live-pill">
+                                    <span class="cinema-pulse-beacon"></span>
+                                    <span>NOW SHOWING ON STAGE</span>
+                                </div>
+                                <div class="cinema-audio-tag">DOLBY ATMOS 7.1</div>
+                            </div>
+
+                            <!-- Perforated Ticket Stub Separator -->
+                            <div class="cinema-ticket-perf"></div>
+
+                            <!-- Bottom Premiere Pass Stub -->
+                            <div class="cinema-ticket-stub">
+                                <div class="cinema-stub-meta">
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>TIME: <strong>10:45 AM</strong></span>
+                                    </div>
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <span>HALL: <strong>Software Lab 1</strong></span>
+                                    </div>
+                                </div>
+                                <div class="cinema-stub-btn">
+                                    <span>EXPLORE</span>
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                                </div>
                             </div>
                         </div>
-                        <div class="cyber-card-body">
-                            <div class="cyber-card-title">ExecORA</div>
-                            <div class="cyber-card-tagline">Best Manager (Prelims)</div>
-                            <div class="cyber-card-venue">
-                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                                Seminar Hall
-                            </div>
-                        </div>
-                        <div class="cyber-card-footer">
-                            <div class="cyber-card-status">
-                                <span class="cyber-live-pulse"></span> STAGE READY
-                            </div>
-                            <a href="events.html?event=execora" class="cyber-explore-btn" onclick="event.stopPropagation()">
-                                EXPLORE EVENT &rarr;
-                            </a>
-                        </div>
-                        <div class="cyber-card-laser-bottom"></div>
                     </div>
-                </div>
 
-                <div class="cyber-deck-card" data-index="3" data-day="day-1" data-event-id="techvista" data-theme="purple" onclick="setDeckActive(3)">
-                    <div class="cyber-card-inner">
-                        <div class="cyber-card-glow"></div>
-                        <div class="cyber-card-laser-top"></div>
-                        <div class="cyber-card-header">
-                            <div class="cyber-card-icon-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="13" cy="12" r="1" fill="currentColor"/><circle cx="17" cy="12" r="1" fill="currentColor"/></svg>
+
+                    <div class="cinema-card" data-index="2" data-day="day-1" data-event-id="execora" data-theme="gold" onclick="setCinemaActive(2)">
+                        <div class="cinema-card-glass">
+                            <div class="cinema-lens-flare"></div>
+                            
+                            <!-- Top Marquee Bar -->
+                            <div class="cinema-top-marquee">
+                                <span class="cinema-genre-badge">👑 CORPORATE BLOCKBUSTER</span>
+                                <span class="cinema-format-badge">GOLD PASS</span>
+                                <span class="cinema-day-badge day-1">DAY 1 • 28 JAN</span>
                             </div>
-                            <div class="cyber-header-meta">
-                                <span class="cyber-day-tag day-1">DAY 1 • 28 JAN</span>
-                                <span class="cyber-time-tag">11:00 AM</span>
+
+                            <!-- Cinema Title & Emblem Hero -->
+                            <div class="cinema-title-hero">
+                                <div class="cinema-icon-emblem">
+                                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M8 3h8l-2 4H10L8 3z"></path><path d="M10 7l-2 8 4 6 4-6-2-8z"></path></svg>
+                                </div>
+                                <div class="cinema-title-meta">
+                                    <div class="cinema-feature-badge">FEATURE PREMIERE</div>
+                                    <div class="cinema-movie-title">EXECORA</div>
+                                </div>
+                            </div>
+
+                            <!-- Cinema Plot / Tagline Block -->
+                            <div class="cinema-tagline-box">
+                                <div class="cinema-tagline-quote">"Best Manager Prelims: Crisis & Strategy Arena"</div>
+                            </div>
+
+                            <!-- Cinema Highlight Metrics Badges -->
+                            <div class="cinema-metrics-row">
+                                <span class="cinema-metric-pill prize-pill">₹8,000 PRIZE POOL</span>
+                                <span class="cinema-metric-pill squad-pill">INDIVIDUAL</span>
+                                <span class="cinema-metric-pill rating-pill">★ 9.8 BEST MANAGER</span>
+                            </div>
+
+                            <!-- Film Rating / Status Ribbon -->
+                            <div class="cinema-status-ribbon">
+                                <div class="cinema-live-pill">
+                                    <span class="cinema-pulse-beacon"></span>
+                                    <span>NOW SHOWING ON STAGE</span>
+                                </div>
+                                <div class="cinema-audio-tag">DOLBY ATMOS 7.1</div>
+                            </div>
+
+                            <!-- Perforated Ticket Stub Separator -->
+                            <div class="cinema-ticket-perf"></div>
+
+                            <!-- Bottom Premiere Pass Stub -->
+                            <div class="cinema-ticket-stub">
+                                <div class="cinema-stub-meta">
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>TIME: <strong>10:45 AM</strong></span>
+                                    </div>
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <span>HALL: <strong>Seminar Hall</strong></span>
+                                    </div>
+                                </div>
+                                <div class="cinema-stub-btn">
+                                    <span>EXPLORE</span>
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                                </div>
                             </div>
                         </div>
-                        <div class="cyber-card-body">
-                            <div class="cyber-card-title">TechVista</div>
-                            <div class="cyber-card-tagline">Tech Talk for School Students</div>
-                            <div class="cyber-card-venue">
-                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                                Main Stage
-                            </div>
-                        </div>
-                        <div class="cyber-card-footer">
-                            <div class="cyber-card-status">
-                                <span class="cyber-live-pulse"></span> STAGE READY
-                            </div>
-                            <a href="events.html?event=techvista" class="cyber-explore-btn" onclick="event.stopPropagation()">
-                                EXPLORE EVENT &rarr;
-                            </a>
-                        </div>
-                        <div class="cyber-card-laser-bottom"></div>
                     </div>
-                </div>
 
-                <div class="cyber-deck-card" data-index="4" data-day="day-1" data-event-id="sci-nova" data-theme="cyan" onclick="setDeckActive(4)">
-                    <div class="cyber-card-inner">
-                        <div class="cyber-card-glow"></div>
-                        <div class="cyber-card-laser-top"></div>
-                        <div class="cyber-card-header">
-                            <div class="cyber-card-icon-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v5L4 18a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3L14 7V2"/><line x1="8.5" y1="2" x2="15.5" y2="2"/><path d="M7 16h10"/><circle cx="10" cy="13" r="1" fill="currentColor"/><circle cx="13" cy="11" r="0.8" fill="currentColor"/></svg>
+
+                    <div class="cinema-card" data-index="3" data-day="day-1" data-event-id="techvista" data-theme="purple" onclick="setCinemaActive(3)">
+                        <div class="cinema-card-glass">
+                            <div class="cinema-lens-flare"></div>
+                            
+                            <!-- Top Marquee Bar -->
+                            <div class="cinema-top-marquee">
+                                <span class="cinema-genre-badge">📑 CYBER HORIZON CHRONICLES</span>
+                                <span class="cinema-format-badge">70MM DOLBY</span>
+                                <span class="cinema-day-badge day-1">DAY 1 • 28 JAN</span>
                             </div>
-                            <div class="cyber-header-meta">
-                                <span class="cyber-day-tag day-1">DAY 1 • 28 JAN</span>
-                                <span class="cyber-time-tag">01:30 PM</span>
+
+                            <!-- Cinema Title & Emblem Hero -->
+                            <div class="cinema-title-hero">
+                                <div class="cinema-icon-emblem">
+                                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path><circle cx="9" cy="12" fill="currentColor" r="1"></circle><circle cx="13" cy="12" fill="currentColor" r="1"></circle><circle cx="17" cy="12" fill="currentColor" r="1"></circle></svg>
+                                </div>
+                                <div class="cinema-title-meta">
+                                    <div class="cinema-feature-badge">FEATURE PREMIERE</div>
+                                    <div class="cinema-movie-title">TECHVISTA</div>
+                                </div>
+                            </div>
+
+                            <!-- Cinema Plot / Tagline Block -->
+                            <div class="cinema-tagline-box">
+                                <div class="cinema-tagline-quote">"Futuristic Research & Next-Gen Paper Slam"</div>
+                            </div>
+
+                            <!-- Cinema Highlight Metrics Badges -->
+                            <div class="cinema-metrics-row">
+                                <span class="cinema-metric-pill prize-pill">₹4,000 PRIZE POOL</span>
+                                <span class="cinema-metric-pill squad-pill">TEAM 1-2</span>
+                                <span class="cinema-metric-pill rating-pill">★ 9.6 CYBER RESEARCH</span>
+                            </div>
+
+                            <!-- Film Rating / Status Ribbon -->
+                            <div class="cinema-status-ribbon">
+                                <div class="cinema-live-pill">
+                                    <span class="cinema-pulse-beacon"></span>
+                                    <span>NOW SHOWING ON STAGE</span>
+                                </div>
+                                <div class="cinema-audio-tag">DOLBY ATMOS 7.1</div>
+                            </div>
+
+                            <!-- Perforated Ticket Stub Separator -->
+                            <div class="cinema-ticket-perf"></div>
+
+                            <!-- Bottom Premiere Pass Stub -->
+                            <div class="cinema-ticket-stub">
+                                <div class="cinema-stub-meta">
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>TIME: <strong>11:15 AM</strong></span>
+                                    </div>
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <span>HALL: <strong>Tech Park</strong></span>
+                                    </div>
+                                </div>
+                                <div class="cinema-stub-btn">
+                                    <span>EXPLORE</span>
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                                </div>
                             </div>
                         </div>
-                        <div class="cyber-card-body">
-                            <div class="cyber-card-title">Sci-Nova</div>
-                            <div class="cyber-card-tagline">Science Quiz for School Students</div>
-                            <div class="cyber-card-venue">
-                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                                Seminar Hall
-                            </div>
-                        </div>
-                        <div class="cyber-card-footer">
-                            <div class="cyber-card-status">
-                                <span class="cyber-live-pulse"></span> STAGE READY
-                            </div>
-                            <a href="events.html?event=sci-nova" class="cyber-explore-btn" onclick="event.stopPropagation()">
-                                EXPLORE EVENT &rarr;
-                            </a>
-                        </div>
-                        <div class="cyber-card-laser-bottom"></div>
                     </div>
-                </div>
 
-                <div class="cyber-deck-card" data-index="5" data-day="day-1" data-event-id="prompt-2-play" data-theme="rose" onclick="setDeckActive(5)">
-                    <div class="cyber-card-inner">
-                        <div class="cyber-card-glow"></div>
-                        <div class="cyber-card-laser-top"></div>
-                        <div class="cyber-card-header">
-                            <div class="cyber-card-icon-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4m-2-2v4"/><circle cx="15.5" cy="10.5" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/></svg>
+
+                    <div class="cinema-card" data-index="4" data-day="day-1" data-event-id="sci-nova" data-theme="cyan" onclick="setCinemaActive(4)">
+                        <div class="cinema-card-glass">
+                            <div class="cinema-lens-flare"></div>
+                            
+                            <!-- Top Marquee Bar -->
+                            <div class="cinema-top-marquee">
+                                <span class="cinema-genre-badge">🎬 CINEMA FEATURE</span>
+                                <span class="cinema-format-badge">IMAX 3D</span>
+                                <span class="cinema-day-badge day-1">DAY 1 • 28 JAN</span>
                             </div>
-                            <div class="cyber-header-meta">
-                                <span class="cyber-day-tag day-1">DAY 1 • 28 JAN</span>
-                                <span class="cyber-time-tag">01:30 PM</span>
+
+                            <!-- Cinema Title & Emblem Hero -->
+                            <div class="cinema-title-hero">
+                                <div class="cinema-icon-emblem">
+                                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M10 2v5L4 18a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3L14 7V2"></path><line x1="8.5" x2="15.5" y1="2" y2="2"></line><path d="M7 16h10"></path><circle cx="10" cy="13" fill="currentColor" r="1"></circle><circle cx="13" cy="11" fill="currentColor" r="0.8"></circle></svg>
+                                </div>
+                                <div class="cinema-title-meta">
+                                    <div class="cinema-feature-badge">FEATURE PREMIERE</div>
+                                    <div class="cinema-movie-title">Sci-Nova</div>
+                                </div>
+                            </div>
+
+                            <!-- Cinema Plot / Tagline Block -->
+                            <div class="cinema-tagline-box">
+                                <div class="cinema-tagline-quote">"Festival Feature Presentation"</div>
+                            </div>
+
+                            <!-- Cinema Highlight Metrics Badges -->
+                            <div class="cinema-metrics-row">
+                                <span class="cinema-metric-pill prize-pill">₹5,000 PRIZE POOL</span>
+                                <span class="cinema-metric-pill squad-pill">TEAM EVENT</span>
+                                <span class="cinema-metric-pill rating-pill">★ 9.8 FESTIVAL HIT</span>
+                            </div>
+
+                            <!-- Film Rating / Status Ribbon -->
+                            <div class="cinema-status-ribbon">
+                                <div class="cinema-live-pill">
+                                    <span class="cinema-pulse-beacon"></span>
+                                    <span>NOW SHOWING ON STAGE</span>
+                                </div>
+                                <div class="cinema-audio-tag">DOLBY ATMOS 7.1</div>
+                            </div>
+
+                            <!-- Perforated Ticket Stub Separator -->
+                            <div class="cinema-ticket-perf"></div>
+
+                            <!-- Bottom Premiere Pass Stub -->
+                            <div class="cinema-ticket-stub">
+                                <div class="cinema-stub-meta">
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>TIME: <strong>10:00 AM</strong></span>
+                                    </div>
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <span>HALL: <strong>Main Stage</strong></span>
+                                    </div>
+                                </div>
+                                <div class="cinema-stub-btn">
+                                    <span>EXPLORE</span>
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                                </div>
                             </div>
                         </div>
-                        <div class="cyber-card-body">
-                            <div class="cyber-card-title">Prompt 2 Play</div>
-                            <div class="cyber-card-tagline">Game Design Using AI</div>
-                            <div class="cyber-card-venue">
-                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                                Software Lab 2
-                            </div>
-                        </div>
-                        <div class="cyber-card-footer">
-                            <div class="cyber-card-status">
-                                <span class="cyber-live-pulse"></span> STAGE READY
-                            </div>
-                            <a href="events.html?event=prompt-2-play" class="cyber-explore-btn" onclick="event.stopPropagation()">
-                                EXPLORE EVENT &rarr;
-                            </a>
-                        </div>
-                        <div class="cyber-card-laser-bottom"></div>
                     </div>
-                </div>
 
-                <div class="cyber-deck-card" data-index="6" data-day="day-1" data-event-id="mic-drop" data-theme="gold" onclick="setDeckActive(6)">
-                    <div class="cyber-card-inner">
-                        <div class="cyber-card-glow"></div>
-                        <div class="cyber-card-laser-top"></div>
-                        <div class="cyber-card-header">
-                            <div class="cyber-card-icon-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 2 6.5 2 12c0 4.5 3 8.3 7 9.5V20c0-1.5 1.5-2.5 3-2.5s3 1 3 2.5v1.5c4-1.2 7-5 7-9.5 0-5.5-4.5-10-10-10z"/><circle cx="8.5" cy="10.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="10.5" r="1.5" fill="currentColor"/><path d="M8 14.5c1.2 1.8 2.8 2.5 4 2.5s2.8-.7 4-2.5"/></svg>
+
+                    <div class="cinema-card" data-index="5" data-day="day-1" data-event-id="prompt-2-play" data-theme="rose" onclick="setCinemaActive(5)">
+                        <div class="cinema-card-glass">
+                            <div class="cinema-lens-flare"></div>
+                            
+                            <!-- Top Marquee Bar -->
+                            <div class="cinema-top-marquee">
+                                <span class="cinema-genre-badge">🎬 CINEMA FEATURE</span>
+                                <span class="cinema-format-badge">IMAX 3D</span>
+                                <span class="cinema-day-badge day-1">DAY 1 • 28 JAN</span>
                             </div>
-                            <div class="cyber-header-meta">
-                                <span class="cyber-day-tag day-1">DAY 1 • 28 JAN</span>
-                                <span class="cyber-time-tag">01:30 PM</span>
+
+                            <!-- Cinema Title & Emblem Hero -->
+                            <div class="cinema-title-hero">
+                                <div class="cinema-icon-emblem">
+                                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="12" rx="6" width="20" x="2" y="6"></rect><path d="M6 12h4m-2-2v4"></path><circle cx="15.5" cy="10.5" fill="currentColor" r="1"></circle><circle cx="17.5" cy="13.5" fill="currentColor" r="1"></circle></svg>
+                                </div>
+                                <div class="cinema-title-meta">
+                                    <div class="cinema-feature-badge">FEATURE PREMIERE</div>
+                                    <div class="cinema-movie-title">Prompt 2 Play</div>
+                                </div>
+                            </div>
+
+                            <!-- Cinema Plot / Tagline Block -->
+                            <div class="cinema-tagline-box">
+                                <div class="cinema-tagline-quote">"Festival Feature Presentation"</div>
+                            </div>
+
+                            <!-- Cinema Highlight Metrics Badges -->
+                            <div class="cinema-metrics-row">
+                                <span class="cinema-metric-pill prize-pill">₹5,000 PRIZE POOL</span>
+                                <span class="cinema-metric-pill squad-pill">TEAM EVENT</span>
+                                <span class="cinema-metric-pill rating-pill">★ 9.8 FESTIVAL HIT</span>
+                            </div>
+
+                            <!-- Film Rating / Status Ribbon -->
+                            <div class="cinema-status-ribbon">
+                                <div class="cinema-live-pill">
+                                    <span class="cinema-pulse-beacon"></span>
+                                    <span>NOW SHOWING ON STAGE</span>
+                                </div>
+                                <div class="cinema-audio-tag">DOLBY ATMOS 7.1</div>
+                            </div>
+
+                            <!-- Perforated Ticket Stub Separator -->
+                            <div class="cinema-ticket-perf"></div>
+
+                            <!-- Bottom Premiere Pass Stub -->
+                            <div class="cinema-ticket-stub">
+                                <div class="cinema-stub-meta">
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>TIME: <strong>10:00 AM</strong></span>
+                                    </div>
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <span>HALL: <strong>Main Stage</strong></span>
+                                    </div>
+                                </div>
+                                <div class="cinema-stub-btn">
+                                    <span>EXPLORE</span>
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                                </div>
                             </div>
                         </div>
-                        <div class="cyber-card-body">
-                            <div class="cyber-card-title">Mic Drop</div>
-                            <div class="cyber-card-tagline">Stand-Up Comedy Contest</div>
-                            <div class="cyber-card-venue">
-                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                                Main Stage
-                            </div>
-                        </div>
-                        <div class="cyber-card-footer">
-                            <div class="cyber-card-status">
-                                <span class="cyber-live-pulse"></span> STAGE READY
-                            </div>
-                            <a href="events.html?event=mic-drop" class="cyber-explore-btn" onclick="event.stopPropagation()">
-                                EXPLORE EVENT &rarr;
-                            </a>
-                        </div>
-                        <div class="cyber-card-laser-bottom"></div>
                     </div>
-                </div>
 
-                <div class="cyber-deck-card" data-index="7" data-day="day-1" data-event-id="execora-finale" data-theme="gold" onclick="setDeckActive(7)">
-                    <div class="cyber-card-inner">
-                        <div class="cyber-card-glow"></div>
-                        <div class="cyber-card-laser-top"></div>
-                        <div class="cyber-card-header">
-                            <div class="cyber-card-icon-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 8 21 9 17 14 18 20 12 17 6 20 7 14 3 9 9 8 12 2"/><path d="M10 11l2 5 2-5"/></svg>
+
+                    <div class="cinema-card" data-index="6" data-day="day-1" data-event-id="mic-drop" data-theme="gold" onclick="setCinemaActive(6)">
+                        <div class="cinema-card-glass">
+                            <div class="cinema-lens-flare"></div>
+                            
+                            <!-- Top Marquee Bar -->
+                            <div class="cinema-top-marquee">
+                                <span class="cinema-genre-badge">🎬 CINEMA FEATURE</span>
+                                <span class="cinema-format-badge">IMAX 3D</span>
+                                <span class="cinema-day-badge day-1">DAY 1 • 28 JAN</span>
                             </div>
-                            <div class="cyber-header-meta">
-                                <span class="cyber-day-tag day-1">DAY 1 • 28 JAN</span>
-                                <span class="cyber-time-tag">02:30 PM</span>
+
+                            <!-- Cinema Title & Emblem Hero -->
+                            <div class="cinema-title-hero">
+                                <div class="cinema-icon-emblem">
+                                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12c0 4.5 3 8.3 7 9.5V20c0-1.5 1.5-2.5 3-2.5s3 1 3 2.5v1.5c4-1.2 7-5 7-9.5 0-5.5-4.5-10-10-10z"></path><circle cx="8.5" cy="10.5" fill="currentColor" r="1.5"></circle><circle cx="15.5" cy="10.5" fill="currentColor" r="1.5"></circle><path d="M8 14.5c1.2 1.8 2.8 2.5 4 2.5s2.8-.7 4-2.5"></path></svg>
+                                </div>
+                                <div class="cinema-title-meta">
+                                    <div class="cinema-feature-badge">FEATURE PREMIERE</div>
+                                    <div class="cinema-movie-title">Mic Drop</div>
+                                </div>
+                            </div>
+
+                            <!-- Cinema Plot / Tagline Block -->
+                            <div class="cinema-tagline-box">
+                                <div class="cinema-tagline-quote">"Festival Feature Presentation"</div>
+                            </div>
+
+                            <!-- Cinema Highlight Metrics Badges -->
+                            <div class="cinema-metrics-row">
+                                <span class="cinema-metric-pill prize-pill">₹5,000 PRIZE POOL</span>
+                                <span class="cinema-metric-pill squad-pill">TEAM EVENT</span>
+                                <span class="cinema-metric-pill rating-pill">★ 9.8 FESTIVAL HIT</span>
+                            </div>
+
+                            <!-- Film Rating / Status Ribbon -->
+                            <div class="cinema-status-ribbon">
+                                <div class="cinema-live-pill">
+                                    <span class="cinema-pulse-beacon"></span>
+                                    <span>NOW SHOWING ON STAGE</span>
+                                </div>
+                                <div class="cinema-audio-tag">DOLBY ATMOS 7.1</div>
+                            </div>
+
+                            <!-- Perforated Ticket Stub Separator -->
+                            <div class="cinema-ticket-perf"></div>
+
+                            <!-- Bottom Premiere Pass Stub -->
+                            <div class="cinema-ticket-stub">
+                                <div class="cinema-stub-meta">
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>TIME: <strong>10:00 AM</strong></span>
+                                    </div>
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <span>HALL: <strong>Main Stage</strong></span>
+                                    </div>
+                                </div>
+                                <div class="cinema-stub-btn">
+                                    <span>EXPLORE</span>
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                                </div>
                             </div>
                         </div>
-                        <div class="cyber-card-body">
-                            <div class="cyber-card-title">ExecORA: Grand Finale</div>
-                            <div class="cyber-card-tagline">Best Manager Final Round</div>
-                            <div class="cyber-card-venue">
-                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                                Main Stage
-                            </div>
-                        </div>
-                        <div class="cyber-card-footer">
-                            <div class="cyber-card-status">
-                                <span class="cyber-live-pulse"></span> STAGE READY
-                            </div>
-                            <a href="events.html?event=execora-finale" class="cyber-explore-btn" onclick="event.stopPropagation()">
-                                EXPLORE EVENT &rarr;
-                            </a>
-                        </div>
-                        <div class="cyber-card-laser-bottom"></div>
                     </div>
-                </div>
 
-                <div class="cyber-deck-card" data-index="8" data-day="day-2" data-event-id="qubix" data-theme="purple" onclick="setDeckActive(8)">
-                    <div class="cyber-card-inner">
-                        <div class="cyber-card-glow"></div>
-                        <div class="cyber-card-laser-top"></div>
-                        <div class="cyber-card-header">
-                            <div class="cyber-card-icon-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+
+                    <div class="cinema-card" data-index="7" data-day="day-1" data-event-id="execora-finale" data-theme="gold" onclick="setCinemaActive(7)">
+                        <div class="cinema-card-glass">
+                            <div class="cinema-lens-flare"></div>
+                            
+                            <!-- Top Marquee Bar -->
+                            <div class="cinema-top-marquee">
+                                <span class="cinema-genre-badge">🎬 CINEMA FEATURE</span>
+                                <span class="cinema-format-badge">IMAX 3D</span>
+                                <span class="cinema-day-badge day-1">DAY 1 • 28 JAN</span>
                             </div>
-                            <div class="cyber-header-meta">
-                                <span class="cyber-day-tag day-2">DAY 2 • 29 JAN</span>
-                                <span class="cyber-time-tag">10:00 AM</span>
+
+                            <!-- Cinema Title & Emblem Hero -->
+                            <div class="cinema-title-hero">
+                                <div class="cinema-icon-emblem">
+                                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><polygon points="12 2 15 8 21 9 17 14 18 20 12 17 6 20 7 14 3 9 9 8 12 2"></polygon><path d="M10 11l2 5 2-5"></path></svg>
+                                </div>
+                                <div class="cinema-title-meta">
+                                    <div class="cinema-feature-badge">FEATURE PREMIERE</div>
+                                    <div class="cinema-movie-title">ExecORA: Grand Finale</div>
+                                </div>
+                            </div>
+
+                            <!-- Cinema Plot / Tagline Block -->
+                            <div class="cinema-tagline-box">
+                                <div class="cinema-tagline-quote">"Festival Feature Presentation"</div>
+                            </div>
+
+                            <!-- Cinema Highlight Metrics Badges -->
+                            <div class="cinema-metrics-row">
+                                <span class="cinema-metric-pill prize-pill">₹5,000 PRIZE POOL</span>
+                                <span class="cinema-metric-pill squad-pill">TEAM EVENT</span>
+                                <span class="cinema-metric-pill rating-pill">★ 9.8 FESTIVAL HIT</span>
+                            </div>
+
+                            <!-- Film Rating / Status Ribbon -->
+                            <div class="cinema-status-ribbon">
+                                <div class="cinema-live-pill">
+                                    <span class="cinema-pulse-beacon"></span>
+                                    <span>NOW SHOWING ON STAGE</span>
+                                </div>
+                                <div class="cinema-audio-tag">DOLBY ATMOS 7.1</div>
+                            </div>
+
+                            <!-- Perforated Ticket Stub Separator -->
+                            <div class="cinema-ticket-perf"></div>
+
+                            <!-- Bottom Premiere Pass Stub -->
+                            <div class="cinema-ticket-stub">
+                                <div class="cinema-stub-meta">
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>TIME: <strong>10:00 AM</strong></span>
+                                    </div>
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <span>HALL: <strong>Main Stage</strong></span>
+                                    </div>
+                                </div>
+                                <div class="cinema-stub-btn">
+                                    <span>EXPLORE</span>
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                                </div>
                             </div>
                         </div>
-                        <div class="cyber-card-body">
-                            <div class="cyber-card-title">QuBiX</div>
-                            <div class="cyber-card-tagline">Project Contest for School Students</div>
-                            <div class="cyber-card-venue">
-                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                                Central Space
-                            </div>
-                        </div>
-                        <div class="cyber-card-footer">
-                            <div class="cyber-card-status">
-                                <span class="cyber-live-pulse"></span> STAGE READY
-                            </div>
-                            <a href="events.html?event=qubix" class="cyber-explore-btn" onclick="event.stopPropagation()">
-                                EXPLORE EVENT &rarr;
-                            </a>
-                        </div>
-                        <div class="cyber-card-laser-bottom"></div>
                     </div>
-                </div>
 
-                <div class="cyber-deck-card" data-index="9" data-day="day-2" data-event-id="technobots" data-theme="blue" onclick="setDeckActive(9)">
-                    <div class="cyber-card-inner">
-                        <div class="cyber-card-glow"></div>
-                        <div class="cyber-card-laser-top"></div>
-                        <div class="cyber-card-header">
-                            <div class="cyber-card-icon-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="8" cy="13" r="2" fill="currentColor"/><circle cx="16" cy="13" r="2" fill="currentColor"/><line x1="12" y1="2" x2="12" y2="7"/><circle cx="12" cy="2" r="1.5" fill="currentColor"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+
+                    <div class="cinema-card" data-index="8" data-day="day-2" data-event-id="qubix" data-theme="purple" onclick="setCinemaActive(8)">
+                        <div class="cinema-card-glass">
+                            <div class="cinema-lens-flare"></div>
+                            
+                            <!-- Top Marquee Bar -->
+                            <div class="cinema-top-marquee">
+                                <span class="cinema-genre-badge">🎨 CYBER WEB MASTERCLASS</span>
+                                <span class="cinema-format-badge">4K HDR</span>
+                                <span class="cinema-day-badge day-2">DAY 2 • 29 JAN</span>
                             </div>
-                            <div class="cyber-header-meta">
-                                <span class="cyber-day-tag day-2">DAY 2 • 29 JAN</span>
-                                <span class="cyber-time-tag">10:00 AM</span>
+
+                            <!-- Cinema Title & Emblem Hero -->
+                            <div class="cinema-title-hero">
+                                <div class="cinema-icon-emblem">
+                                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" x2="12" y1="22.08" y2="12"></line></svg>
+                                </div>
+                                <div class="cinema-title-meta">
+                                    <div class="cinema-feature-badge">FEATURE PREMIERE</div>
+                                    <div class="cinema-movie-title">QUBIX</div>
+                                </div>
+                            </div>
+
+                            <!-- Cinema Plot / Tagline Block -->
+                            <div class="cinema-tagline-box">
+                                <div class="cinema-tagline-quote">"Time-Attack Web Crafting & UI Experience Clash"</div>
+                            </div>
+
+                            <!-- Cinema Highlight Metrics Badges -->
+                            <div class="cinema-metrics-row">
+                                <span class="cinema-metric-pill prize-pill">₹5,000 PRIZE POOL</span>
+                                <span class="cinema-metric-pill squad-pill">TEAM 1-2</span>
+                                <span class="cinema-metric-pill rating-pill">★ 9.8 UI CRITICS</span>
+                            </div>
+
+                            <!-- Film Rating / Status Ribbon -->
+                            <div class="cinema-status-ribbon">
+                                <div class="cinema-live-pill">
+                                    <span class="cinema-pulse-beacon"></span>
+                                    <span>NOW SHOWING ON STAGE</span>
+                                </div>
+                                <div class="cinema-audio-tag">DOLBY ATMOS 7.1</div>
+                            </div>
+
+                            <!-- Perforated Ticket Stub Separator -->
+                            <div class="cinema-ticket-perf"></div>
+
+                            <!-- Bottom Premiere Pass Stub -->
+                            <div class="cinema-ticket-stub">
+                                <div class="cinema-stub-meta">
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>TIME: <strong>10:00 AM</strong></span>
+                                    </div>
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <span>HALL: <strong>CAD Lab</strong></span>
+                                    </div>
+                                </div>
+                                <div class="cinema-stub-btn">
+                                    <span>EXPLORE</span>
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                                </div>
                             </div>
                         </div>
-                        <div class="cyber-card-body">
-                            <div class="cyber-card-title">TechnoBots</div>
-                            <div class="cyber-card-tagline">Robo Demo Contest for School Students</div>
-                            <div class="cyber-card-venue">
-                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                                Central Space
-                            </div>
-                        </div>
-                        <div class="cyber-card-footer">
-                            <div class="cyber-card-status">
-                                <span class="cyber-live-pulse"></span> STAGE READY
-                            </div>
-                            <a href="events.html?event=technobots" class="cyber-explore-btn" onclick="event.stopPropagation()">
-                                EXPLORE EVENT &rarr;
-                            </a>
-                        </div>
-                        <div class="cyber-card-laser-bottom"></div>
                     </div>
-                </div>
 
-                <div class="cyber-deck-card" data-index="10" data-day="day-2" data-event-id="idea-spark" data-theme="gold" onclick="setDeckActive(10)">
-                    <div class="cyber-card-inner">
-                        <div class="cyber-card-glow"></div>
-                        <div class="cyber-card-laser-top"></div>
-                        <div class="cyber-card-header">
-                            <div class="cyber-card-icon-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-4 3h2"/><path d="M12 2a7 7 0 0 0-7 7c0 2.5 1.4 4.7 3.5 6h7c2.1-1.3 3.5-3.5 3.5-6a7 7 0 0 0-7-7z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="10" y1="11" x2="14" y2="11"/></svg>
+
+                    <div class="cinema-card" data-index="9" data-day="day-2" data-event-id="technobots" data-theme="blue" onclick="setCinemaActive(9)">
+                        <div class="cinema-card-glass">
+                            <div class="cinema-lens-flare"></div>
+                            
+                            <!-- Top Marquee Bar -->
+                            <div class="cinema-top-marquee">
+                                <span class="cinema-genre-badge">⚔️ ROBO WAR TITANS</span>
+                                <span class="cinema-format-badge">ACTION ARENA</span>
+                                <span class="cinema-day-badge day-2">DAY 2 • 29 JAN</span>
                             </div>
-                            <div class="cyber-header-meta">
-                                <span class="cyber-day-tag day-2">DAY 2 • 29 JAN</span>
-                                <span class="cyber-time-tag">10:00 AM</span>
+
+                            <!-- Cinema Title & Emblem Hero -->
+                            <div class="cinema-title-hero">
+                                <div class="cinema-icon-emblem">
+                                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="3" width="18" x="3" y="7"></rect><circle cx="8" cy="13" fill="currentColor" r="2"></circle><circle cx="16" cy="13" fill="currentColor" r="2"></circle><line x1="12" x2="12" y1="2" y2="7"></line><circle cx="12" cy="2" fill="currentColor" r="1.5"></circle><line x1="9" x2="15" y1="17" y2="17"></line></svg>
+                                </div>
+                                <div class="cinema-title-meta">
+                                    <div class="cinema-feature-badge">FEATURE PREMIERE</div>
+                                    <div class="cinema-movie-title">TECHNOBOTS</div>
+                                </div>
+                            </div>
+
+                            <!-- Cinema Plot / Tagline Block -->
+                            <div class="cinema-tagline-box">
+                                <div class="cinema-tagline-quote">"Heavyweight Combat Bots in Deathmatch Arena"</div>
+                            </div>
+
+                            <!-- Cinema Highlight Metrics Badges -->
+                            <div class="cinema-metrics-row">
+                                <span class="cinema-metric-pill prize-pill">₹12,000 PRIZE POOL</span>
+                                <span class="cinema-metric-pill squad-pill">SQUAD BATTLE</span>
+                                <span class="cinema-metric-pill rating-pill">★ 9.9 TITAN BATTLE</span>
+                            </div>
+
+                            <!-- Film Rating / Status Ribbon -->
+                            <div class="cinema-status-ribbon">
+                                <div class="cinema-live-pill">
+                                    <span class="cinema-pulse-beacon"></span>
+                                    <span>NOW SHOWING ON STAGE</span>
+                                </div>
+                                <div class="cinema-audio-tag">DOLBY ATMOS 7.1</div>
+                            </div>
+
+                            <!-- Perforated Ticket Stub Separator -->
+                            <div class="cinema-ticket-perf"></div>
+
+                            <!-- Bottom Premiere Pass Stub -->
+                            <div class="cinema-ticket-stub">
+                                <div class="cinema-stub-meta">
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>TIME: <strong>10:15 AM</strong></span>
+                                    </div>
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <span>HALL: <strong>Open Courtyard</strong></span>
+                                    </div>
+                                </div>
+                                <div class="cinema-stub-btn">
+                                    <span>EXPLORE</span>
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                                </div>
                             </div>
                         </div>
-                        <div class="cyber-card-body">
-                            <div class="cyber-card-title">Idea Spark</div>
-                            <div class="cyber-card-tagline">Startup Idea Pitching (Ideathon)</div>
-                            <div class="cyber-card-venue">
-                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                                Main Stage
-                            </div>
-                        </div>
-                        <div class="cyber-card-footer">
-                            <div class="cyber-card-status">
-                                <span class="cyber-live-pulse"></span> STAGE READY
-                            </div>
-                            <a href="events.html?event=idea-spark" class="cyber-explore-btn" onclick="event.stopPropagation()">
-                                EXPLORE EVENT &rarr;
-                            </a>
-                        </div>
-                        <div class="cyber-card-laser-bottom"></div>
                     </div>
-                </div>
 
-                <div class="cyber-deck-card" data-index="11" data-day="day-2" data-event-id="webnova" data-theme="cyan" onclick="setDeckActive(11)">
-                    <div class="cyber-card-inner">
-                        <div class="cyber-card-glow"></div>
-                        <div class="cyber-card-laser-top"></div>
-                        <div class="cyber-card-header">
-                            <div class="cyber-card-icon-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+
+                    <div class="cinema-card" data-index="10" data-day="day-2" data-event-id="idea-spark" data-theme="gold" onclick="setCinemaActive(10)">
+                        <div class="cinema-card-glass">
+                            <div class="cinema-lens-flare"></div>
+                            
+                            <!-- Top Marquee Bar -->
+                            <div class="cinema-top-marquee">
+                                <span class="cinema-genre-badge">🎬 CINEMA FEATURE</span>
+                                <span class="cinema-format-badge">IMAX 3D</span>
+                                <span class="cinema-day-badge day-1">DAY 1 • 28 JAN</span>
                             </div>
-                            <div class="cyber-header-meta">
-                                <span class="cyber-day-tag day-2">DAY 2 • 29 JAN</span>
-                                <span class="cyber-time-tag">10:00 AM</span>
+
+                            <!-- Cinema Title & Emblem Hero -->
+                            <div class="cinema-title-hero">
+                                <div class="cinema-icon-emblem">
+                                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M9 18h6m-4 3h2"></path><path d="M12 2a7 7 0 0 0-7 7c0 2.5 1.4 4.7 3.5 6h7c2.1-1.3 3.5-3.5 3.5-6a7 7 0 0 0-7-7z"></path><line x1="12" x2="12" y1="9" y2="13"></line><line x1="10" x2="14" y1="11" y2="11"></line></svg>
+                                </div>
+                                <div class="cinema-title-meta">
+                                    <div class="cinema-feature-badge">FEATURE PREMIERE</div>
+                                    <div class="cinema-movie-title">Idea Spark</div>
+                                </div>
+                            </div>
+
+                            <!-- Cinema Plot / Tagline Block -->
+                            <div class="cinema-tagline-box">
+                                <div class="cinema-tagline-quote">"Festival Feature Presentation"</div>
+                            </div>
+
+                            <!-- Cinema Highlight Metrics Badges -->
+                            <div class="cinema-metrics-row">
+                                <span class="cinema-metric-pill prize-pill">₹5,000 PRIZE POOL</span>
+                                <span class="cinema-metric-pill squad-pill">TEAM EVENT</span>
+                                <span class="cinema-metric-pill rating-pill">★ 9.8 FESTIVAL HIT</span>
+                            </div>
+
+                            <!-- Film Rating / Status Ribbon -->
+                            <div class="cinema-status-ribbon">
+                                <div class="cinema-live-pill">
+                                    <span class="cinema-pulse-beacon"></span>
+                                    <span>NOW SHOWING ON STAGE</span>
+                                </div>
+                                <div class="cinema-audio-tag">DOLBY ATMOS 7.1</div>
+                            </div>
+
+                            <!-- Perforated Ticket Stub Separator -->
+                            <div class="cinema-ticket-perf"></div>
+
+                            <!-- Bottom Premiere Pass Stub -->
+                            <div class="cinema-ticket-stub">
+                                <div class="cinema-stub-meta">
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>TIME: <strong>10:00 AM</strong></span>
+                                    </div>
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <span>HALL: <strong>Main Stage</strong></span>
+                                    </div>
+                                </div>
+                                <div class="cinema-stub-btn">
+                                    <span>EXPLORE</span>
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                                </div>
                             </div>
                         </div>
-                        <div class="cyber-card-body">
-                            <div class="cyber-card-title">WebNova</div>
-                            <div class="cyber-card-tagline">Web Designing Contest</div>
-                            <div class="cyber-card-venue">
-                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                                Software Lab 1
-                            </div>
-                        </div>
-                        <div class="cyber-card-footer">
-                            <div class="cyber-card-status">
-                                <span class="cyber-live-pulse"></span> STAGE READY
-                            </div>
-                            <a href="events.html?event=webnova" class="cyber-explore-btn" onclick="event.stopPropagation()">
-                                EXPLORE EVENT &rarr;
-                            </a>
-                        </div>
-                        <div class="cyber-card-laser-bottom"></div>
                     </div>
-                </div>
 
-                <div class="cyber-deck-card" data-index="12" data-day="day-2" data-event-id="tech-forum" data-theme="blue" onclick="setDeckActive(12)">
-                    <div class="cyber-card-inner">
-                        <div class="cyber-card-glow"></div>
-                        <div class="cyber-card-laser-top"></div>
-                        <div class="cyber-card-header">
-                            <div class="cyber-card-icon-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20v11H2z"/><path d="M8 21l4-7 4 7"/><line x1="6" y1="21" x2="18" y2="21"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/><path d="M12 9h6m-4 3h4"/></svg>
+
+                    <div class="cinema-card" data-index="11" data-day="day-2" data-event-id="webnova" data-theme="cyan" onclick="setCinemaActive(11)">
+                        <div class="cinema-card-glass">
+                            <div class="cinema-lens-flare"></div>
+                            
+                            <!-- Top Marquee Bar -->
+                            <div class="cinema-top-marquee">
+                                <span class="cinema-genre-badge">🌐 FULL-STACK SPEED SPRINT</span>
+                                <span class="cinema-format-badge">IMAX 3D</span>
+                                <span class="cinema-day-badge day-2">DAY 2 • 29 JAN</span>
                             </div>
-                            <div class="cyber-header-meta">
-                                <span class="cyber-day-tag day-2">DAY 2 • 29 JAN</span>
-                                <span class="cyber-time-tag">10:00 AM</span>
+
+                            <!-- Cinema Title & Emblem Hero -->
+                            <div class="cinema-title-hero">
+                                <div class="cinema-icon-emblem">
+                                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" x2="22" y1="12" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                                </div>
+                                <div class="cinema-title-meta">
+                                    <div class="cinema-feature-badge">FEATURE PREMIERE</div>
+                                    <div class="cinema-movie-title">WEBNOVA</div>
+                                </div>
+                            </div>
+
+                            <!-- Cinema Plot / Tagline Block -->
+                            <div class="cinema-tagline-box">
+                                <div class="cinema-tagline-quote">"Full-Stack Engine Deployment Against Clock"</div>
+                            </div>
+
+                            <!-- Cinema Highlight Metrics Badges -->
+                            <div class="cinema-metrics-row">
+                                <span class="cinema-metric-pill prize-pill">₹5,000 PRIZE POOL</span>
+                                <span class="cinema-metric-pill squad-pill">DUO CODER</span>
+                                <span class="cinema-metric-pill rating-pill">★ 9.8 CLOCK SPRINT</span>
+                            </div>
+
+                            <!-- Film Rating / Status Ribbon -->
+                            <div class="cinema-status-ribbon">
+                                <div class="cinema-live-pill">
+                                    <span class="cinema-pulse-beacon"></span>
+                                    <span>NOW SHOWING ON STAGE</span>
+                                </div>
+                                <div class="cinema-audio-tag">DOLBY ATMOS 7.1</div>
+                            </div>
+
+                            <!-- Perforated Ticket Stub Separator -->
+                            <div class="cinema-ticket-perf"></div>
+
+                            <!-- Bottom Premiere Pass Stub -->
+                            <div class="cinema-ticket-stub">
+                                <div class="cinema-stub-meta">
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>TIME: <strong>11:00 AM</strong></span>
+                                    </div>
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <span>HALL: <strong>Software Lab 1</strong></span>
+                                    </div>
+                                </div>
+                                <div class="cinema-stub-btn">
+                                    <span>EXPLORE</span>
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                                </div>
                             </div>
                         </div>
-                        <div class="cyber-card-body">
-                            <div class="cyber-card-title">Tech-Forum</div>
-                            <div class="cyber-card-tagline">National Seminar Contest</div>
-                            <div class="cyber-card-venue">
-                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                                Seminar Hall
-                            </div>
-                        </div>
-                        <div class="cyber-card-footer">
-                            <div class="cyber-card-status">
-                                <span class="cyber-live-pulse"></span> STAGE READY
-                            </div>
-                            <a href="events.html?event=tech-forum" class="cyber-explore-btn" onclick="event.stopPropagation()">
-                                EXPLORE EVENT &rarr;
-                            </a>
-                        </div>
-                        <div class="cyber-card-laser-bottom"></div>
                     </div>
-                </div>
 
-                <div class="cyber-deck-card" data-index="13" data-day="day-2" data-event-id="cirqstorm" data-theme="emerald" onclick="setDeckActive(13)">
-                    <div class="cyber-card-inner">
-                        <div class="cyber-card-glow"></div>
-                        <div class="cyber-card-laser-top"></div>
-                        <div class="cyber-card-header">
-                            <div class="cyber-card-icon-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="5"/><line x1="15" y1="1" x2="15" y2="5"/><line x1="9" y1="19" x2="9" y2="23"/><line x1="15" y1="19" x2="15" y2="23"/><line x1="1" y1="9" x2="5" y2="9"/><line x1="1" y1="15" x2="5" y2="15"/><line x1="19" y1="9" x2="23" y2="9"/><line x1="19" y1="15" x2="23" y2="15"/></svg>
+
+                    <div class="cinema-card" data-index="12" data-day="day-2" data-event-id="tech-forum" data-theme="blue" onclick="setCinemaActive(12)">
+                        <div class="cinema-card-glass">
+                            <div class="cinema-lens-flare"></div>
+                            
+                            <!-- Top Marquee Bar -->
+                            <div class="cinema-top-marquee">
+                                <span class="cinema-genre-badge">🎬 CINEMA FEATURE</span>
+                                <span class="cinema-format-badge">IMAX 3D</span>
+                                <span class="cinema-day-badge day-1">DAY 1 • 28 JAN</span>
                             </div>
-                            <div class="cyber-header-meta">
-                                <span class="cyber-day-tag day-2">DAY 2 • 29 JAN</span>
-                                <span class="cyber-time-tag">10:00 AM</span>
+
+                            <!-- Cinema Title & Emblem Hero -->
+                            <div class="cinema-title-hero">
+                                <div class="cinema-icon-emblem">
+                                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h20v11H2z"></path><path d="M8 21l4-7 4 7"></path><line x1="6" x2="18" y1="21" y2="21"></line><circle cx="8" cy="8" fill="currentColor" r="1.5"></circle><path d="M12 9h6m-4 3h4"></path></svg>
+                                </div>
+                                <div class="cinema-title-meta">
+                                    <div class="cinema-feature-badge">FEATURE PREMIERE</div>
+                                    <div class="cinema-movie-title">Tech-Forum</div>
+                                </div>
+                            </div>
+
+                            <!-- Cinema Plot / Tagline Block -->
+                            <div class="cinema-tagline-box">
+                                <div class="cinema-tagline-quote">"Festival Feature Presentation"</div>
+                            </div>
+
+                            <!-- Cinema Highlight Metrics Badges -->
+                            <div class="cinema-metrics-row">
+                                <span class="cinema-metric-pill prize-pill">₹5,000 PRIZE POOL</span>
+                                <span class="cinema-metric-pill squad-pill">TEAM EVENT</span>
+                                <span class="cinema-metric-pill rating-pill">★ 9.8 FESTIVAL HIT</span>
+                            </div>
+
+                            <!-- Film Rating / Status Ribbon -->
+                            <div class="cinema-status-ribbon">
+                                <div class="cinema-live-pill">
+                                    <span class="cinema-pulse-beacon"></span>
+                                    <span>NOW SHOWING ON STAGE</span>
+                                </div>
+                                <div class="cinema-audio-tag">DOLBY ATMOS 7.1</div>
+                            </div>
+
+                            <!-- Perforated Ticket Stub Separator -->
+                            <div class="cinema-ticket-perf"></div>
+
+                            <!-- Bottom Premiere Pass Stub -->
+                            <div class="cinema-ticket-stub">
+                                <div class="cinema-stub-meta">
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>TIME: <strong>10:00 AM</strong></span>
+                                    </div>
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <span>HALL: <strong>Main Stage</strong></span>
+                                    </div>
+                                </div>
+                                <div class="cinema-stub-btn">
+                                    <span>EXPLORE</span>
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                                </div>
                             </div>
                         </div>
-                        <div class="cyber-card-body">
-                            <div class="cyber-card-title">CirQStorm</div>
-                            <div class="cyber-card-tagline">Circuit Making Contest</div>
-                            <div class="cyber-card-venue">
-                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                                Circuits Lab
-                            </div>
-                        </div>
-                        <div class="cyber-card-footer">
-                            <div class="cyber-card-status">
-                                <span class="cyber-live-pulse"></span> STAGE READY
-                            </div>
-                            <a href="events.html?event=cirqstorm" class="cyber-explore-btn" onclick="event.stopPropagation()">
-                                EXPLORE EVENT &rarr;
-                            </a>
-                        </div>
-                        <div class="cyber-card-laser-bottom"></div>
                     </div>
-                </div>
 
-                <div class="cyber-deck-card" data-index="14" data-day="day-2" data-event-id="fame-mirror" data-theme="rose" onclick="setDeckActive(14)">
-                    <div class="cyber-card-inner">
-                        <div class="cyber-card-glow"></div>
-                        <div class="cyber-card-laser-top"></div>
-                        <div class="cyber-card-header">
-                            <div class="cyber-card-icon-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="11" rx="4"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="9" x2="16" y2="9"/></svg>
+
+                    <div class="cinema-card" data-index="13" data-day="day-2" data-event-id="cirqstorm" data-theme="emerald" onclick="setCinemaActive(13)">
+                        <div class="cinema-card-glass">
+                            <div class="cinema-lens-flare"></div>
+                            
+                            <!-- Top Marquee Bar -->
+                            <div class="cinema-top-marquee">
+                                <span class="cinema-genre-badge">⚡ HARDWARE THRILLER SPRINT</span>
+                                <span class="cinema-format-badge">DOLBY 7.1</span>
+                                <span class="cinema-day-badge day-2">DAY 2 • 29 JAN</span>
                             </div>
-                            <div class="cyber-header-meta">
-                                <span class="cyber-day-tag day-2">DAY 2 • 29 JAN</span>
-                                <span class="cyber-time-tag">11:30 AM</span>
+
+                            <!-- Cinema Title & Emblem Hero -->
+                            <div class="cinema-title-hero">
+                                <div class="cinema-icon-emblem">
+                                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="14" rx="2" width="14" x="5" y="5"></rect><rect height="6" width="6" x="9" y="9"></rect><line x1="9" x2="9" y1="1" y2="5"></line><line x1="15" x2="15" y1="1" y2="5"></line><line x1="9" x2="9" y1="19" y2="23"></line><line x1="15" x2="15" y1="19" y2="23"></line><line x1="1" x2="5" y1="9" y2="9"></line><line x1="1" x2="5" y1="15" y2="15"></line><line x1="19" x2="23" y1="9" y2="9"></line><line x1="19" x2="23" y1="15" y2="15"></line></svg>
+                                </div>
+                                <div class="cinema-title-meta">
+                                    <div class="cinema-feature-badge">FEATURE PREMIERE</div>
+                                    <div class="cinema-movie-title">CIRQSTORM</div>
+                                </div>
+                            </div>
+
+                            <!-- Cinema Plot / Tagline Block -->
+                            <div class="cinema-tagline-box">
+                                <div class="cinema-tagline-quote">"Rapid Circuit Debugging & PCB Mystery Solver"</div>
+                            </div>
+
+                            <!-- Cinema Highlight Metrics Badges -->
+                            <div class="cinema-metrics-row">
+                                <span class="cinema-metric-pill prize-pill">₹4,000 PRIZE POOL</span>
+                                <span class="cinema-metric-pill squad-pill">TEAM 2</span>
+                                <span class="cinema-metric-pill rating-pill">★ 9.7 PCB MYSTERY</span>
+                            </div>
+
+                            <!-- Film Rating / Status Ribbon -->
+                            <div class="cinema-status-ribbon">
+                                <div class="cinema-live-pill">
+                                    <span class="cinema-pulse-beacon"></span>
+                                    <span>NOW SHOWING ON STAGE</span>
+                                </div>
+                                <div class="cinema-audio-tag">DOLBY ATMOS 7.1</div>
+                            </div>
+
+                            <!-- Perforated Ticket Stub Separator -->
+                            <div class="cinema-ticket-perf"></div>
+
+                            <!-- Bottom Premiere Pass Stub -->
+                            <div class="cinema-ticket-stub">
+                                <div class="cinema-stub-meta">
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>TIME: <strong>11:30 AM</strong></span>
+                                    </div>
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <span>HALL: <strong>Electronics Lab</strong></span>
+                                    </div>
+                                </div>
+                                <div class="cinema-stub-btn">
+                                    <span>EXPLORE</span>
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                                </div>
                             </div>
                         </div>
-                        <div class="cyber-card-body">
-                            <div class="cyber-card-title">Fame Mirror</div>
-                            <div class="cyber-card-tagline">Press Conference Imitation Contest</div>
-                            <div class="cyber-card-venue">
-                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                                Main Stage
-                            </div>
-                        </div>
-                        <div class="cyber-card-footer">
-                            <div class="cyber-card-status">
-                                <span class="cyber-live-pulse"></span> STAGE READY
-                            </div>
-                            <a href="events.html?event=fame-mirror" class="cyber-explore-btn" onclick="event.stopPropagation()">
-                                EXPLORE EVENT &rarr;
-                            </a>
-                        </div>
-                        <div class="cyber-card-laser-bottom"></div>
                     </div>
-                </div>
 
-                <div class="cyber-deck-card" data-index="15" data-day="day-2" data-event-id="bug-busters" data-theme="rose" onclick="setDeckActive(15)">
-                    <div class="cyber-card-inner">
-                        <div class="cyber-card-glow"></div>
-                        <div class="cyber-card-laser-top"></div>
-                        <div class="cyber-card-header">
-                            <div class="cyber-card-icon-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><polyline points="7 9 5 11 7 13"/><polyline points="13 9 15 11 13 13"/><line x1="11" y1="8" x2="9" y2="14"/></svg>
+
+                    <div class="cinema-card" data-index="14" data-day="day-2" data-event-id="fame-mirror" data-theme="rose" onclick="setCinemaActive(14)">
+                        <div class="cinema-card-glass">
+                            <div class="cinema-lens-flare"></div>
+                            
+                            <!-- Top Marquee Bar -->
+                            <div class="cinema-top-marquee">
+                                <span class="cinema-genre-badge">🎬 CINEMA FEATURE</span>
+                                <span class="cinema-format-badge">IMAX 3D</span>
+                                <span class="cinema-day-badge day-1">DAY 1 • 28 JAN</span>
                             </div>
-                            <div class="cyber-header-meta">
-                                <span class="cyber-day-tag day-2">DAY 2 • 29 JAN</span>
-                                <span class="cyber-time-tag">12:00 PM</span>
+
+                            <!-- Cinema Title & Emblem Hero -->
+                            <div class="cinema-title-hero">
+                                <div class="cinema-icon-emblem">
+                                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="4" width="8" x="8" y="2"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><line x1="12" x2="12" y1="17" y2="22"></line><line x1="8" x2="16" y1="22" y2="22"></line><line x1="8" x2="16" y1="6" y2="6"></line><line x1="8" x2="16" y1="9" y2="9"></line></svg>
+                                </div>
+                                <div class="cinema-title-meta">
+                                    <div class="cinema-feature-badge">FEATURE PREMIERE</div>
+                                    <div class="cinema-movie-title">Fame Mirror</div>
+                                </div>
+                            </div>
+
+                            <!-- Cinema Plot / Tagline Block -->
+                            <div class="cinema-tagline-box">
+                                <div class="cinema-tagline-quote">"Festival Feature Presentation"</div>
+                            </div>
+
+                            <!-- Cinema Highlight Metrics Badges -->
+                            <div class="cinema-metrics-row">
+                                <span class="cinema-metric-pill prize-pill">₹5,000 PRIZE POOL</span>
+                                <span class="cinema-metric-pill squad-pill">TEAM EVENT</span>
+                                <span class="cinema-metric-pill rating-pill">★ 9.8 FESTIVAL HIT</span>
+                            </div>
+
+                            <!-- Film Rating / Status Ribbon -->
+                            <div class="cinema-status-ribbon">
+                                <div class="cinema-live-pill">
+                                    <span class="cinema-pulse-beacon"></span>
+                                    <span>NOW SHOWING ON STAGE</span>
+                                </div>
+                                <div class="cinema-audio-tag">DOLBY ATMOS 7.1</div>
+                            </div>
+
+                            <!-- Perforated Ticket Stub Separator -->
+                            <div class="cinema-ticket-perf"></div>
+
+                            <!-- Bottom Premiere Pass Stub -->
+                            <div class="cinema-ticket-stub">
+                                <div class="cinema-stub-meta">
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>TIME: <strong>10:00 AM</strong></span>
+                                    </div>
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <span>HALL: <strong>Main Stage</strong></span>
+                                    </div>
+                                </div>
+                                <div class="cinema-stub-btn">
+                                    <span>EXPLORE</span>
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                                </div>
                             </div>
                         </div>
-                        <div class="cyber-card-body">
-                            <div class="cyber-card-title">Bug Busters</div>
-                            <div class="cyber-card-tagline">Debugging Contest</div>
-                            <div class="cyber-card-venue">
-                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                                Software Lab 2
-                            </div>
-                        </div>
-                        <div class="cyber-card-footer">
-                            <div class="cyber-card-status">
-                                <span class="cyber-live-pulse"></span> STAGE READY
-                            </div>
-                            <a href="events.html?event=bug-busters" class="cyber-explore-btn" onclick="event.stopPropagation()">
-                                EXPLORE EVENT &rarr;
-                            </a>
-                        </div>
-                        <div class="cyber-card-laser-bottom"></div>
                     </div>
-                </div>
 
-                <div class="cyber-deck-card" data-index="16" data-day="day-2" data-event-id="sparq" data-theme="blue" onclick="setDeckActive(16)">
-                    <div class="cyber-card-inner">
-                        <div class="cyber-card-glow"></div>
-                        <div class="cyber-card-laser-top"></div>
-                        <div class="cyber-card-header">
-                            <div class="cyber-card-icon-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4a3.5 3.5 0 0 0-3.5 3.5c0 .7.2 1.4.6 2A4 4 0 0 0 4 13a4 4 0 0 0 3 3.9v.1a4 4 0 0 0 4 4c.6 0 1.2-.1 1.7-.4m1.6-16.6a3.5 3.5 0 0 1 3.5 3.5c0 .7-.2 1.4-.6 2A4 4 0 0 1 20 13a4 4 0 0 1-3 3.9v.1a4 4 0 0 1-4 4c-.6 0-1.2-.1-1.7-.4"/><path d="M12 4v16"/><path d="M8 8a2 2 0 0 1 2 2m4-2a2 2 0 0 1-2 2m-2 5a2 2 0 0 1 2 2m4-2a2 2 0 0 1-2 2"/></svg>
+
+                    <div class="cinema-card" data-index="15" data-day="day-2" data-event-id="bug-busters" data-theme="rose" onclick="setCinemaActive(15)">
+                        <div class="cinema-card-glass">
+                            <div class="cinema-lens-flare"></div>
+                            
+                            <!-- Top Marquee Bar -->
+                            <div class="cinema-top-marquee">
+                                <span class="cinema-genre-badge">🎬 CINEMA FEATURE</span>
+                                <span class="cinema-format-badge">IMAX 3D</span>
+                                <span class="cinema-day-badge day-1">DAY 1 • 28 JAN</span>
                             </div>
-                            <div class="cyber-header-meta">
-                                <span class="cyber-day-tag day-2">DAY 2 • 29 JAN</span>
-                                <span class="cyber-time-tag">01:30 PM</span>
+
+                            <!-- Cinema Title & Emblem Hero -->
+                            <div class="cinema-title-hero">
+                                <div class="cinema-icon-emblem">
+                                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="3"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line><polyline points="7 9 5 11 7 13"></polyline><polyline points="13 9 15 11 13 13"></polyline><line x1="11" x2="9" y1="8" y2="14"></line></svg>
+                                </div>
+                                <div class="cinema-title-meta">
+                                    <div class="cinema-feature-badge">FEATURE PREMIERE</div>
+                                    <div class="cinema-movie-title">Bug Busters</div>
+                                </div>
+                            </div>
+
+                            <!-- Cinema Plot / Tagline Block -->
+                            <div class="cinema-tagline-box">
+                                <div class="cinema-tagline-quote">"Festival Feature Presentation"</div>
+                            </div>
+
+                            <!-- Cinema Highlight Metrics Badges -->
+                            <div class="cinema-metrics-row">
+                                <span class="cinema-metric-pill prize-pill">₹5,000 PRIZE POOL</span>
+                                <span class="cinema-metric-pill squad-pill">TEAM EVENT</span>
+                                <span class="cinema-metric-pill rating-pill">★ 9.8 FESTIVAL HIT</span>
+                            </div>
+
+                            <!-- Film Rating / Status Ribbon -->
+                            <div class="cinema-status-ribbon">
+                                <div class="cinema-live-pill">
+                                    <span class="cinema-pulse-beacon"></span>
+                                    <span>NOW SHOWING ON STAGE</span>
+                                </div>
+                                <div class="cinema-audio-tag">DOLBY ATMOS 7.1</div>
+                            </div>
+
+                            <!-- Perforated Ticket Stub Separator -->
+                            <div class="cinema-ticket-perf"></div>
+
+                            <!-- Bottom Premiere Pass Stub -->
+                            <div class="cinema-ticket-stub">
+                                <div class="cinema-stub-meta">
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>TIME: <strong>10:00 AM</strong></span>
+                                    </div>
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <span>HALL: <strong>Main Stage</strong></span>
+                                    </div>
+                                </div>
+                                <div class="cinema-stub-btn">
+                                    <span>EXPLORE</span>
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                                </div>
                             </div>
                         </div>
-                        <div class="cyber-card-body">
-                            <div class="cyber-card-title">SparQ</div>
-                            <div class="cyber-card-tagline">The Grand Quiz Contest</div>
-                            <div class="cyber-card-venue">
-                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                                Main Stage
-                            </div>
-                        </div>
-                        <div class="cyber-card-footer">
-                            <div class="cyber-card-status">
-                                <span class="cyber-live-pulse"></span> STAGE READY
-                            </div>
-                            <a href="events.html?event=sparq" class="cyber-explore-btn" onclick="event.stopPropagation()">
-                                EXPLORE EVENT &rarr;
-                            </a>
-                        </div>
-                        <div class="cyber-card-laser-bottom"></div>
                     </div>
-                </div>
+
+
+                    <div class="cinema-card" data-index="16" data-day="day-2" data-event-id="sparq" data-theme="blue" onclick="setCinemaActive(16)">
+                        <div class="cinema-card-glass">
+                            <div class="cinema-lens-flare"></div>
+                            
+                            <!-- Top Marquee Bar -->
+                            <div class="cinema-top-marquee">
+                                <span class="cinema-genre-badge">🌟 INTER-COLLEGE TRIVIA SLAM</span>
+                                <span class="cinema-format-badge">CHAMPIONSHIP</span>
+                                <span class="cinema-day-badge day-2">DAY 2 • 29 JAN</span>
+                            </div>
+
+                            <!-- Cinema Title & Emblem Hero -->
+                            <div class="cinema-title-hero">
+                                <div class="cinema-icon-emblem">
+                                    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M9.5 4a3.5 3.5 0 0 0-3.5 3.5c0 .7.2 1.4.6 2A4 4 0 0 0 4 13a4 4 0 0 0 3 3.9v.1a4 4 0 0 0 4 4c.6 0 1.2-.1 1.7-.4m1.6-16.6a3.5 3.5 0 0 1 3.5 3.5c0 .7-.2 1.4-.6 2A4 4 0 0 1 20 13a4 4 0 0 1-3 3.9v.1a4 4 0 0 1-4 4c-.6 0-1.2-.1-1.7-.4"></path><path d="M12 4v16"></path><path d="M8 8a2 2 0 0 1 2 2m4-2a2 2 0 0 1-2 2m-2 5a2 2 0 0 1 2 2m4-2a2 2 0 0 1-2 2"></path></svg>
+                                </div>
+                                <div class="cinema-title-meta">
+                                    <div class="cinema-feature-badge">FEATURE PREMIERE</div>
+                                    <div class="cinema-movie-title">SPARQ</div>
+                                </div>
+                            </div>
+
+                            <!-- Cinema Plot / Tagline Block -->
+                            <div class="cinema-tagline-box">
+                                <div class="cinema-tagline-quote">"The Mega Inter-College Techfest Quiz Grand Slam"</div>
+                            </div>
+
+                            <!-- Cinema Highlight Metrics Badges -->
+                            <div class="cinema-metrics-row">
+                                <span class="cinema-metric-pill prize-pill">₹7,000 PRIZE POOL</span>
+                                <span class="cinema-metric-pill squad-pill">TEAM OF 2</span>
+                                <span class="cinema-metric-pill rating-pill">★ 10.0 MEGA SLAM</span>
+                            </div>
+
+                            <!-- Film Rating / Status Ribbon -->
+                            <div class="cinema-status-ribbon">
+                                <div class="cinema-live-pill">
+                                    <span class="cinema-pulse-beacon"></span>
+                                    <span>NOW SHOWING ON STAGE</span>
+                                </div>
+                                <div class="cinema-audio-tag">DOLBY ATMOS 7.1</div>
+                            </div>
+
+                            <!-- Perforated Ticket Stub Separator -->
+                            <div class="cinema-ticket-perf"></div>
+
+                            <!-- Bottom Premiere Pass Stub -->
+                            <div class="cinema-ticket-stub">
+                                <div class="cinema-stub-meta">
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>TIME: <strong>01:30 PM</strong></span>
+                                    </div>
+                                    <div class="cinema-meta-badge">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <span>HALL: <strong>Main Stage</strong></span>
+                                    </div>
+                                </div>
+                                <div class="cinema-stub-btn">
+                                    <span>EXPLORE</span>
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
 
-                <!-- Cyber Deck Interactive Controller Bar -->
-                <div class="cyber-deck-controls">
-                    <button class="cyber-deck-btn prev-btn" onclick="prevDeckCard()" title="Previous Event (Left Arrow)">
-                        <span class="cyber-btn-arrow">&#9668;</span> PREV
+                <!-- Cinema Studio Marquee Controller Bar -->
+                <div class="cinema-controller-bar">
+                    <button class="cinema-nav-btn prev-btn" onclick="prevCinemaCard()">
+                        <span>◀</span> PREV REEL
                     </button>
-
-                    <div class="cyber-deck-info">
-                        <div class="cyber-deck-counter" id="deckCounter">EVENT 01 OF 17 &bull; PRAYUKTHI</div>
-                        <div class="cyber-deck-pills" id="deckPills"></div>
+                    <div class="cinema-now-playing-label" id="cinemaNowPlaying">
+                        PREMIERE 01 OF 17 • PRAYUKTHI
                     </div>
-
-                    <button class="cyber-deck-btn next-btn" onclick="nextDeckCard()" title="Next Event (Right Arrow)">
-                        NEXT <span class="cyber-btn-arrow">&#9658;</span>
+                    <div class="cinema-reel-pills" id="cinemaReelPills">
+                        <!-- Populated by JS -->
+                    </div>
+                    <button class="cinema-nav-btn next-btn" onclick="nextCinemaCard()">
+                        NEXT REEL <span>▶</span>
                     </button>
                 </div>
+
             </div>
-
         </div>
 
         <div class="slide" id="slide-attendees"><div class="stage-title">ACTIVITY FEED</div><div id="attendee-list" style="margin-top:50px;"></div></div>
@@ -5962,86 +6620,101 @@ scheduleNextSlide(25000);
 </div><!-- /viewport-scaled-content -->
 </div><!-- /viewport-canvas-wrapper -->
 
-<script id="cyber-deck-script">
-    let activeDeckIndex = 0;
-    let deckAutoTimer = null;
-    const totalDeckCards = 17;
+<script id="cinema-orbit-script">
+    let activeCinemaIndex = 0;
+    let cinemaOrbitTimer = null;
+    const totalCinemaCards = 17;
 
-    function initCyberDeck() {
-        buildDeckPills();
-        updateDeckCards();
-        startDeckAutoGlide();
+    function initCinemaOrbit() {
+        buildCinemaPills();
+        updateCinemaOrbit();
+        startCinemaAutoOrbit();
     }
 
-    function buildDeckPills() {
-        const container = document.getElementById('deckPills');
+    function buildCinemaPills() {
+        const container = document.getElementById('cinemaReelPills');
         if (!container) return;
         container.innerHTML = '';
-        for (let i = 0; i < totalDeckCards; i++) {
+        for (let i = 0; i < totalCinemaCards; i++) {
             const pill = document.createElement('div');
-            pill.className = 'deck-pill' + (i >= 8 ? ' day-2' : '') + (i === activeDeckIndex ? ' active' : '');
+            pill.className = 'cinema-reel-pill' + (i >= 8 ? ' day-2' : '') + (i === activeCinemaIndex ? ' active' : '');
             pill.onclick = (e) => {
                 e.stopPropagation();
-                setDeckActive(i);
+                setCinemaActive(i);
             };
             container.appendChild(pill);
         }
     }
 
-    function updateDeckCards() {
-        const cards = document.querySelectorAll('.cyber-deck-card');
+    function updateCinemaOrbit() {
+        const cards = document.querySelectorAll('.cinema-card');
         if (!cards || cards.length === 0) return;
 
         cards.forEach((card, idx) => {
-            let diff = idx - activeDeckIndex;
-            // Shortest path along circular ring
-            if (diff > totalDeckCards / 2) diff -= totalDeckCards;
-            if (diff < -totalDeckCards / 2) diff += totalDeckCards;
+            let diff = idx - activeCinemaIndex;
+            // Shortest path around circular orbit
+            if (diff > totalCinemaCards / 2) diff -= totalCinemaCards;
+            if (diff < -totalCinemaCards / 2) diff += totalCinemaCards;
 
             if (diff === 0) {
-                card.style.transform = 'translate3d(0, 0, 110px) rotateY(0deg) scale(1.06)';
+                // Hero Spotlight Card (Front & Center)
+                card.style.transform = 'translate3d(0, 0, 180px) rotateY(0deg) scale(1.08)';
                 card.style.opacity = '1';
-                card.style.zIndex = '50';
+                card.style.zIndex = '60';
                 card.style.pointerEvents = 'auto';
+                card.style.filter = 'drop-shadow(0 0 45px rgba(0, 240, 255, 0.5))';
                 card.classList.add('is-active');
             } else if (diff === 1) {
-                card.style.transform = 'translate3d(290px, 14px, -70px) rotateY(-28deg) scale(0.88)';
+                // Right Orbiting Flank
+                card.style.transform = 'translate3d(320px, 14px, -70px) rotateY(-30deg) scale(0.86)';
                 card.style.opacity = '0.78';
-                card.style.zIndex = '40';
+                card.style.zIndex = '45';
                 card.style.pointerEvents = 'auto';
+                card.style.filter = 'blur(0.5px) brightness(0.88)';
                 card.classList.remove('is-active');
             } else if (diff === -1) {
-                card.style.transform = 'translate3d(-290px, 14px, -70px) rotateY(28deg) scale(0.88)';
+                // Left Orbiting Flank
+                card.style.transform = 'translate3d(-320px, 14px, -70px) rotateY(30deg) scale(0.86)';
                 card.style.opacity = '0.78';
-                card.style.zIndex = '40';
+                card.style.zIndex = '45';
                 card.style.pointerEvents = 'auto';
+                card.style.filter = 'blur(0.5px) brightness(0.88)';
                 card.classList.remove('is-active');
             } else if (diff === 2) {
-                card.style.transform = 'translate3d(530px, 28px, -240px) rotateY(-50deg) scale(0.74)';
+                // Outer Right Orbit
+                card.style.transform = 'translate3d(570px, 28px, -240px) rotateY(-52deg) scale(0.72)';
                 card.style.opacity = '0.45';
-                card.style.zIndex = '30';
+                card.style.zIndex = '35';
                 card.style.pointerEvents = 'auto';
+                card.style.filter = 'blur(1.5px) brightness(0.68)';
                 card.classList.remove('is-active');
             } else if (diff === -2) {
-                card.style.transform = 'translate3d(-530px, 28px, -240px) rotateY(50deg) scale(0.74)';
+                // Outer Left Orbit
+                card.style.transform = 'translate3d(-570px, 28px, -240px) rotateY(52deg) scale(0.72)';
                 card.style.opacity = '0.45';
-                card.style.zIndex = '30';
+                card.style.zIndex = '35';
                 card.style.pointerEvents = 'auto';
+                card.style.filter = 'blur(1.5px) brightness(0.68)';
                 card.classList.remove('is-active');
             } else if (diff === 3) {
-                card.style.transform = 'translate3d(710px, 42px, -460px) rotateY(-66deg) scale(0.60)';
+                // Far Right Horizon
+                card.style.transform = 'translate3d(760px, 42px, -460px) rotateY(-66deg) scale(0.58)';
                 card.style.opacity = '0.20';
-                card.style.zIndex = '20';
+                card.style.zIndex = '25';
                 card.style.pointerEvents = 'auto';
+                card.style.filter = 'blur(2.5px) brightness(0.48)';
                 card.classList.remove('is-active');
             } else if (diff === -3) {
-                card.style.transform = 'translate3d(-710px, 42px, -460px) rotateY(66deg) scale(0.60)';
+                // Far Left Horizon
+                card.style.transform = 'translate3d(-760px, 42px, -460px) rotateY(66deg) scale(0.58)';
                 card.style.opacity = '0.20';
-                card.style.zIndex = '20';
+                card.style.zIndex = '25';
                 card.style.pointerEvents = 'auto';
+                card.style.filter = 'blur(2.5px) brightness(0.48)';
                 card.classList.remove('is-active');
             } else {
-                card.style.transform = `translate3d(${diff > 0 ? 1100 : -1100}px, 50px, -650px) scale(0.45)`;
+                // Behind the Universal Planet Core
+                card.style.transform = `translate3d(${diff > 0 ? 1100 : -1100}px, 50px, -700px) scale(0.40)`;
                 card.style.opacity = '0';
                 card.style.zIndex = '10';
                 card.style.pointerEvents = 'none';
@@ -6049,84 +6722,98 @@ scheduleNextSlide(25000);
             }
         });
 
-        // Update Counter Text
-        const activeCard = cards[activeDeckIndex];
-        const counterEl = document.getElementById('deckCounter');
+        // Update Marquee Counter
+        const activeCard = cards[activeCinemaIndex];
+        const counterEl = document.getElementById('cinemaNowPlaying');
         if (counterEl && activeCard) {
-            const titleEl = activeCard.querySelector('.cyber-card-title');
+            const titleEl = activeCard.querySelector('.cinema-movie-title');
             const title = titleEl ? titleEl.textContent : '';
-            const num = (activeDeckIndex + 1).toString().padStart(2, '0');
-            counterEl.textContent = `EVENT ${num} OF 17 • ${title.toUpperCase()}`;
+            const num = (activeCinemaIndex + 1).toString().padStart(2, '0');
+            counterEl.textContent = `PREMIERE ${num} OF 17 • ${title.toUpperCase()}`;
         }
 
         // Update Pills
-        const pills = document.querySelectorAll('.deck-pill');
+        const pills = document.querySelectorAll('.cinema-reel-pill');
         pills.forEach((p, i) => {
-            p.classList.toggle('active', i === activeDeckIndex);
+            p.classList.toggle('active', i === activeCinemaIndex);
         });
 
-        // Synchronize Date HUD
-        updateDeckDateHud();
+        // Synchronize Cinema Date HUD
+        updateCinemaDateHud();
     }
 
-    function updateDeckDateHud() {
+    function updateCinemaDateHud() {
         const day1Box = document.getElementById('dateHudDay1');
         const day2Box = document.getElementById('dateHudDay2');
         if (!day1Box || !day2Box) return;
 
-        if (activeDeckIndex >= 8) {
+        if (activeCinemaIndex >= 8) {
             day1Box.classList.remove('active');
             day2Box.classList.add('active');
             const s1 = day1Box.querySelector('.date-hud-status');
             const s2 = day2Box.querySelector('.date-hud-status');
             if (s1) s1.innerHTML = '<span class="hud-dot dim"></span> COMPLETED';
-            if (s2) s2.innerHTML = '<span class="hud-live-dot green"></span> ACTIVE STAGE';
+            if (s2) s2.innerHTML = '<span class="hud-live-dot green"></span> ACTIVE PREMIERE';
         } else {
             day2Box.classList.remove('active');
             day1Box.classList.add('active');
             const s1 = day1Box.querySelector('.date-hud-status');
             const s2 = day2Box.querySelector('.date-hud-status');
-            if (s1) s1.innerHTML = '<span class="hud-live-dot cyan"></span> ACTIVE STAGE';
+            if (s1) s1.innerHTML = '<span class="hud-live-dot cyan"></span> ACTIVE PREMIERE';
             if (s2) s2.innerHTML = '<span class="hud-dot dim"></span> UPCOMING';
         }
     }
 
-    function setDeckActive(idx) {
-        activeDeckIndex = ((idx % totalDeckCards) + totalDeckCards) % totalDeckCards;
-        updateDeckCards();
-        restartDeckAutoGlide();
+    function setCinemaActive(idx) {
+        activeCinemaIndex = ((idx % totalCinemaCards) + totalCinemaCards) % totalCinemaCards;
+        updateCinemaOrbit();
+        restartCinemaAutoOrbit();
     }
 
-    function nextDeckCard() {
-        setDeckActive(activeDeckIndex + 1);
+    function nextCinemaCard() {
+        setCinemaActive(activeCinemaIndex + 1);
     }
 
-    function prevDeckCard() {
-        setDeckActive(activeDeckIndex - 1);
+    function prevCinemaCard() {
+        setCinemaActive(activeCinemaIndex - 1);
     }
 
-    function jumpDeckToDay(dayId) {
+    function jumpCinemaToDay(dayId) {
         if (dayId === 'day-1') {
-            setDeckActive(0);
+            setCinemaActive(0);
         } else if (dayId === 'day-2') {
-            setDeckActive(8);
+            setCinemaActive(8);
         }
     }
 
-    function startDeckAutoGlide() {
-        if (deckAutoTimer) clearInterval(deckAutoTimer);
-        deckAutoTimer = setInterval(() => {
-            activeDeckIndex = (activeDeckIndex + 1) % totalDeckCards;
-            updateDeckCards();
+    function scrollToScheduleDay(dayId) {
+        jumpCinemaToDay(dayId);
+    }
+
+    function startCinemaAutoOrbit() {
+        if (cinemaOrbitTimer) clearInterval(cinemaOrbitTimer);
+        cinemaOrbitTimer = setInterval(() => {
+            activeCinemaIndex = (activeCinemaIndex + 1) % totalCinemaCards;
+            updateCinemaOrbit();
         }, 4000);
     }
 
-    function restartDeckAutoGlide() {
-        startDeckAutoGlide();
+    function restartCinemaAutoOrbit() {
+        startCinemaAutoOrbit();
     }
 
+    // Aliases for compatibility
+    function updateDeckCards() { if (typeof updateCinemaOrbit === 'function') updateCinemaOrbit(); }
+    function restartDeckAutoGlide() { if (typeof restartCinemaAutoOrbit === 'function') restartCinemaAutoOrbit(); }
+    function jumpDeckToDay(d) { jumpCinemaToDay(d); }
+
+    // Run immediately and also on load
+    try {
+        initCinemaOrbit();
+    } catch(e){}
+
     window.addEventListener('load', () => {
-        initCyberDeck();
+        initCinemaOrbit();
     });
 </script>
 </body>
