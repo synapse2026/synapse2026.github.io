@@ -6795,7 +6795,7 @@ startCustomRotation();
                 const theta = baseCardAngle + currentAngle;
 
                 const x = Math.sin(theta) * rx;
-                const y = -Math.cos(theta) * ry;
+                const y = Math.cos(theta) * ry;
                 const z = Math.cos(theta) * rz;
 
                 const normZ = (Math.cos(theta) + 1) / 2;
@@ -6824,13 +6824,18 @@ startCustomRotation();
             requestAnimationFrame(renderOrbit);
         }
 
-        liveOrbitSelectCard = function(targetIndex) {
-            const currentNorm = ((currentAngle % (2 * Math.PI)) + (2 * Math.PI)) % (2 * Math.PI);
-            const targetNorm = ((targetIndex * CARD_STEP) % (2 * Math.PI) + (2 * Math.PI)) % (2 * Math.PI);
-            let delta = targetNorm - currentNorm;
-            while (delta > Math.PI) delta -= 2 * Math.PI;
-            while (delta < -Math.PI) delta += 2 * Math.PI;
-            targetAngle = currentAngle + delta;
+        liveOrbitSelectCard = function(index) {
+            currentAngle = currentAngle % (2 * Math.PI);
+            if (currentAngle < 0) currentAngle += 2 * Math.PI;
+
+            let desired = -(index * CARD_STEP);
+            while (desired < 0) desired += 2 * Math.PI;
+
+            let diff = desired - currentAngle;
+            if (diff > Math.PI) diff -= 2 * Math.PI;
+            if (diff < -Math.PI) diff += 2 * Math.PI;
+
+            targetAngle = currentAngle + diff;
             lastStepTime = performance.now();
         };
 
