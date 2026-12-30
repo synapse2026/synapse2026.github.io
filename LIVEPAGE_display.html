@@ -10,7 +10,7 @@
 
     <title>TECHNOVA 3.0 | LIVE HUD</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 
 <style>
 
@@ -410,37 +410,1054 @@
 
 
 
-    /* --- TIMELINE SCHEDULE --- */
+    /* ==========================================================================
+       3D ROTATING EVENT TREE (CENTRAL GLOWING POLE + 3D ORBIT + LASER BRANCHES)
+       ========================================================================== */
 
-    #timeline-scroll-container { height: calc(100vh - 350px); overflow-y: scroll; margin-top: 100px; padding-bottom: 500px; scrollbar-width: none; position: relative; }
+    #timeline-scroll-container { 
+        height: calc(100vh - 340px); 
+        overflow-y: scroll; 
+        margin-top: 40px; 
+        padding-bottom: 500px; 
+        scrollbar-width: none; 
+        position: relative; 
+        perspective: 1400px;
+        transform-style: preserve-3d;
+    }
 
     #timeline-scroll-container::-webkit-scrollbar { display: none; }
 
-    .timeline { position: relative; max-width: 1200px; margin: 0 auto; padding: 50px 0; }
+.timeline {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto 0 auto;
+            perspective: 1400px;
+            transform-style: preserve-3d;
+            overflow: visible;
+        }
 
-    .timeline::after { content: ''; position: absolute; width: 6px; background: linear-gradient(to bottom, var(--poster-blue), var(--poster-pink), var(--poster-purple)); top: 0; bottom: 0; left: 50%; margin-left: -3px; border-radius: 10px; }
+        /* Central Glowing Trunk with flowing data stream - the central vertical pole axis */
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(180deg, 
+                var(--poster-blue) 0%, 
+                var(--poster-pink) 25%, 
+                #a3e635 50%, 
+                var(--poster-blue) 75%, 
+                var(--poster-pink) 100%);
+            background-size: 100% 400%;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 6px;
+            box-shadow: 0 0 16px rgba(0, 229, 255, 0.8), 0 0 32px rgba(0, 255, 136, 0.4);
+            animation: trunkFlow 6s linear infinite;
+            transform: translateZ(0);
+            z-index: 1;
+        }
 
-    .timeline-item { padding: 40px 0; position: relative; width: 50%; opacity: 0; transition: 1s; display: flex; align-items: center; box-sizing: border-box; }
+        @keyframes trunkFlow {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 400%; }
+        }
 
-    .timeline-item.left { left: 0; padding-right: 80px; justify-content: flex-end; transform: translateX(-50px); }
+        /* Branches rotating 360° horizontally through the central vertical pole axis */
+        .timeline-item {
+            padding: 24px 0;
+            position: relative;
+            width: 50%;
+            opacity: 1;
+            transform-style: preserve-3d;
+            overflow: visible;
+            animation: poleOrbit 16s linear infinite;
+        }
 
-    .timeline-item.right { left: 50%; padding-left: 80px; justify-content: flex-start; transform: translateX(50px); }
+        .timeline-item.left {
+            left: 0;
+            padding-right: 40px;
+            transform-origin: 100% 50%;
+        }
 
-    .slide.active .timeline-item { opacity: 1; transform: translateX(0); }
+        .timeline-item.right {
+            left: 50%;
+            padding-left: 40px;
+            transform-origin: 0% 50%;
+        }
 
-    .timeline-dot { position: absolute; background: #07060f; border: 5px solid; top: 50%; transform: translateY(-50%); border-radius: 50%; z-index: 10; width: 22px; height: 22px; }
+        .timeline-item.in-view {
+            opacity: 1;
+            animation: poleOrbit 16s linear infinite;
+        }
 
-    .timeline-item.left .timeline-dot { right: -74px; border-color: var(--poster-blue); }
+        /* Hover & interaction pauses rotation solidly via controlled 5-second timer */
+        .timeline-item.is-paused,
+        .timeline-item.is-hovered,
+        .timeline-item.paused-manual {
+            animation-play-state: paused !important;
+            z-index: 50;
+        }
 
-    .timeline-item.right .timeline-dot { left: -74px; border-color: var(--poster-pink); }
+        /* Counter-orbit keeps cards 100% forward-facing at all angles (no mirroring or flipping) */
+        .timeline-item .schedule-card, .timeline-item.in-view .schedule-card {
+            animation: counterOrbit 16s linear infinite;
+        }
 
-    .schedule-card { background: var(--glass); border: 2px solid rgba(255, 255, 255, 0.2); border-radius: 20px; padding: 25px; width: 450px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .timeline-item.is-paused .schedule-card,
+        .timeline-item.is-hovered .schedule-card,
+        .timeline-item.paused-manual .schedule-card {
+            animation-play-state: paused !important;
+        }
 
-    .schedule-time { color: var(--gold); font-family: 'Orbitron'; font-size: 1.3rem; font-weight: 900; display: block; margin-bottom: 10px; letter-spacing: 1px; }
+        /* Staggered spiral flow of branches around the central pole */
+        .timeline-item:nth-child(1) { animation-delay: 0.0s; }
+        .timeline-item:nth-child(2) { animation-delay: -0.76s; }
+        .timeline-item:nth-child(3) { animation-delay: -1.52s; }
+        .timeline-item:nth-child(4) { animation-delay: -2.29s; }
+        .timeline-item:nth-child(5) { animation-delay: -3.05s; }
+        .timeline-item:nth-child(6) { animation-delay: -3.81s; }
+        .timeline-item:nth-child(7) { animation-delay: -4.57s; }
+        .timeline-item:nth-child(8) { animation-delay: -5.33s; }
+        .timeline-item:nth-child(9) { animation-delay: -6.1s; }
+        .timeline-item:nth-child(10) { animation-delay: -6.86s; }
+        .timeline-item:nth-child(11) { animation-delay: -7.62s; }
+        .timeline-item:nth-child(12) { animation-delay: -8.38s; }
+        .timeline-item:nth-child(13) { animation-delay: -9.14s; }
+        .timeline-item:nth-child(14) { animation-delay: -9.9s; }
+        .timeline-item:nth-child(15) { animation-delay: -10.67s; }
+        .timeline-item:nth-child(16) { animation-delay: -11.43s; }
+        .timeline-item:nth-child(17) { animation-delay: -12.19s; }
+        .timeline-item:nth-child(18) { animation-delay: -12.95s; }
+        .timeline-item:nth-child(19) { animation-delay: -13.71s; }
+        .timeline-item:nth-child(20) { animation-delay: -14.48s; }
+        .timeline-item:nth-child(21) { animation-delay: -15.24s; }
 
-    .schedule-title { font-family: 'Orbitron'; font-size: 2.2rem; color: #fff; margin: 0; line-height: 1.2; }
+        .timeline-item:nth-child(1) .schedule-card { animation-delay: 0.0s; }
+        .timeline-item:nth-child(2) .schedule-card { animation-delay: -0.76s; }
+        .timeline-item:nth-child(3) .schedule-card { animation-delay: -1.52s; }
+        .timeline-item:nth-child(4) .schedule-card { animation-delay: -2.29s; }
+        .timeline-item:nth-child(5) .schedule-card { animation-delay: -3.05s; }
+        .timeline-item:nth-child(6) .schedule-card { animation-delay: -3.81s; }
+        .timeline-item:nth-child(7) .schedule-card { animation-delay: -4.57s; }
+        .timeline-item:nth-child(8) .schedule-card { animation-delay: -5.33s; }
+        .timeline-item:nth-child(9) .schedule-card { animation-delay: -6.1s; }
+        .timeline-item:nth-child(10) .schedule-card { animation-delay: -6.86s; }
+        .timeline-item:nth-child(11) .schedule-card { animation-delay: -7.62s; }
+        .timeline-item:nth-child(12) .schedule-card { animation-delay: -8.38s; }
+        .timeline-item:nth-child(13) .schedule-card { animation-delay: -9.14s; }
+        .timeline-item:nth-child(14) .schedule-card { animation-delay: -9.9s; }
+        .timeline-item:nth-child(15) .schedule-card { animation-delay: -10.67s; }
+        .timeline-item:nth-child(16) .schedule-card { animation-delay: -11.43s; }
+        .timeline-item:nth-child(17) .schedule-card { animation-delay: -12.19s; }
+        .timeline-item:nth-child(18) .schedule-card { animation-delay: -12.95s; }
+        .timeline-item:nth-child(19) .schedule-card { animation-delay: -13.71s; }
+        .timeline-item:nth-child(20) .schedule-card { animation-delay: -14.48s; }
+        .timeline-item:nth-child(21) .schedule-card { animation-delay: -15.24s; }
+
+        @keyframes poleOrbit {
+            0% {
+                transform: rotateY(0deg);
+            }
+            100% {
+                transform: rotateY(360deg);
+            }
+        }
+
+        @keyframes counterOrbit {
+            0% {
+                transform: rotateY(0deg);
+            }
+            100% {
+                transform: rotateY(-360deg);
+            }
+        }
+
+        /* Horizontal Cyber Branches connecting trunk directly to cards */
+        .timeline-branch {
+            position: absolute;
+            height: 3px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            overflow: visible;
+        }
+
+        .left .timeline-branch { 
+            right: 0; 
+            width: 40px; 
+            background: linear-gradient(90deg, rgba(0, 229, 255, 0.2), var(--poster-blue));
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+        }
+
+        .right .timeline-branch { 
+            left: 0; 
+            width: 40px; 
+            background: linear-gradient(90deg, var(--poster-pink), rgba(0, 255, 136, 0.2));
+            box-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
+        }
+
+        /* High-speed Laser Energy Pulse streaming horizontally along the branch */
+        .timeline-branch::after {
+            content: '';
+            position: absolute;
+            top: -1.5px;
+            height: 6px;
+            width: 14px;
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        .left .timeline-branch::after {
+            background: linear-gradient(90deg, transparent, #ffffff, var(--poster-blue));
+            box-shadow: 0 0 10px #ffffff, 0 0 16px var(--poster-blue);
+            animation: laserStreamLeft 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .right .timeline-branch::after {
+            background: linear-gradient(90deg, var(--poster-pink), #ffffff, transparent);
+            box-shadow: 0 0 10px #ffffff, 0 0 16px var(--poster-pink);
+            animation: laserStreamRight 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes laserStreamLeft {
+            0% { right: -5px; opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { right: 35px; opacity: 0; }
+        }
+
+        @keyframes laserStreamRight {
+            0% { left: -5px; opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { left: 35px; opacity: 0; }
+        }
 
 
+
+        /* Schedule Card inside the rotating branch */
+        .schedule-card {
+            position: relative;
+            z-index: 3;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            transition: box-shadow 0.3s ease, filter 0.3s ease;
+            overflow: visible;
+        }
+
+        .schedule-card:hover,
+        .timeline-item.is-hovered .schedule-card,
+        .timeline-item.is-paused .schedule-card {
+            box-shadow: 0 0 35px rgba(0, 229, 255, 0.45), 0 0 50px rgba(0, 255, 136, 0.35);
+            filter: brightness(1.06);
+        }
+
+        .schedule-card:hover .schedule-card-face,
+        .timeline-item.is-hovered .schedule-card-face,
+        .timeline-item.is-paused .schedule-card-face {
+            border-color: rgba(0, 229, 255, 0.6);
+        }
+
+        /* Dual-Faced 3D Rectangle Card Faces */
+        .schedule-card-face {
+            border-radius: 16px;
+            padding: 22px;
+            backface-visibility: hidden !important;
+            -webkit-backface-visibility: hidden !important;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 229, 255, 0.28);
+            position: relative;
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+        }
+
+        .schedule-card-front {
+            position: relative;
+            background: rgba(7, 14, 22, 0.96);
+            transform: none;
+            -webkit-transform: none;
+        }
+
+        .schedule-card-back {
+            display: none !important;
+        }
+
+        /* Dynamic Holographic Specular Light Sheen - naturally clipped by border-radius without overflow:hidden */
+        .schedule-card-face::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            pointer-events: none;
+            z-index: 3;
+            background: linear-gradient(
+                120deg,
+                transparent 0%,
+                transparent 35%,
+                rgba(0, 229, 255, 0.08) 42%,
+                rgba(255, 255, 255, 0.7) 50%,
+                rgba(0, 255, 136, 0.25) 58%,
+                transparent 65%,
+                transparent 100%
+            );
+            background-size: 260% 260%;
+            background-position: 160% 160%;
+            opacity: 0;
+            animation: holoSheen 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes holoSheen {
+            0%, 15% {
+                background-position: 160% 160%;
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.85;
+            }
+            45% {
+                background-position: -40% -40%;
+                opacity: 0.85;
+            }
+            50%, 100% {
+                background-position: -40% -40%;
+                opacity: 0;
+            }
+        }
+
+        /* Different Holographic Light Sheen Timings on Different Boxes */
+        .timeline-item:nth-child(1) .schedule-card-face::after { animation-duration: 4.5s; animation-delay: 0.9s; }
+        .timeline-item:nth-child(2) .schedule-card-face::after { animation-duration: 5.2s; animation-delay: 1.8s; }
+        .timeline-item:nth-child(3) .schedule-card-face::after { animation-duration: 5.9s; animation-delay: 2.7s; }
+        .timeline-item:nth-child(4) .schedule-card-face::after { animation-duration: 4.1s; animation-delay: 3.6s; }
+        .timeline-item:nth-child(5) .schedule-card-face::after { animation-duration: 4.8s; animation-delay: 0.3s; }
+        .timeline-item:nth-child(6) .schedule-card-face::after { animation-duration: 5.5s; animation-delay: 1.2s; }
+        .timeline-item:nth-child(7) .schedule-card-face::after { animation-duration: 6.2s; animation-delay: 2.1s; }
+        .timeline-item:nth-child(8) .schedule-card-face::after { animation-duration: 4.4s; animation-delay: 3.0s; }
+        .timeline-item:nth-child(9) .schedule-card-face::after { animation-duration: 5.1s; animation-delay: 3.9s; }
+        .timeline-item:nth-child(10) .schedule-card-face::after { animation-duration: 5.8s; animation-delay: 0.6s; }
+        .timeline-item:nth-child(11) .schedule-card-face::after { animation-duration: 4.0s; animation-delay: 1.5s; }
+        .timeline-item:nth-child(12) .schedule-card-face::after { animation-duration: 4.7s; animation-delay: 2.4s; }
+        .timeline-item:nth-child(13) .schedule-card-face::after { animation-duration: 5.4s; animation-delay: 3.3s; }
+        .timeline-item:nth-child(14) .schedule-card-face::after { animation-duration: 6.1s; animation-delay: 4.2s; }
+        .timeline-item:nth-child(15) .schedule-card-face::after { animation-duration: 4.3s; animation-delay: 0.9s; }
+        .timeline-item:nth-child(16) .schedule-card-face::after { animation-duration: 5.0s; animation-delay: 1.8s; }
+        .timeline-item:nth-child(17) .schedule-card-face::after { animation-duration: 5.7s; animation-delay: 2.7s; }
+        .timeline-item:nth-child(18) .schedule-card-face::after { animation-duration: 3.9s; animation-delay: 3.6s; }
+        .timeline-item:nth-child(19) .schedule-card-face::after { animation-duration: 4.6s; animation-delay: 0.3s; }
+        .timeline-item:nth-child(20) .schedule-card-face::after { animation-duration: 5.3s; animation-delay: 1.2s; }
+        .timeline-item:nth-child(21) .schedule-card-face::after { animation-duration: 6.0s; animation-delay: 2.1s; }
+
+        /* Reverse Face Sheen Timing Offsets */
+        .timeline-item:nth-child(1) .schedule-card-back::after { animation-delay: 3.0s; }
+        .timeline-item:nth-child(2) .schedule-card-back::after { animation-delay: 3.9s; }
+        .timeline-item:nth-child(3) .schedule-card-back::after { animation-delay: 4.8s; }
+        .timeline-item:nth-child(4) .schedule-card-back::after { animation-delay: 5.7s; }
+        .timeline-item:nth-child(5) .schedule-card-back::after { animation-delay: 2.4s; }
+        .timeline-item:nth-child(6) .schedule-card-back::after { animation-delay: 3.3s; }
+        .timeline-item:nth-child(7) .schedule-card-back::after { animation-delay: 4.2s; }
+        .timeline-item:nth-child(8) .schedule-card-back::after { animation-delay: 5.1s; }
+        .timeline-item:nth-child(9) .schedule-card-back::after { animation-delay: 6.0s; }
+        .timeline-item:nth-child(10) .schedule-card-back::after { animation-delay: 2.7s; }
+        .timeline-item:nth-child(11) .schedule-card-back::after { animation-delay: 3.6s; }
+        .timeline-item:nth-child(12) .schedule-card-back::after { animation-delay: 4.5s; }
+        .timeline-item:nth-child(13) .schedule-card-back::after { animation-delay: 5.4s; }
+        .timeline-item:nth-child(14) .schedule-card-back::after { animation-delay: 6.3s; }
+        .timeline-item:nth-child(15) .schedule-card-back::after { animation-delay: 3.0s; }
+        .timeline-item:nth-child(16) .schedule-card-back::after { animation-delay: 3.9s; }
+        .timeline-item:nth-child(17) .schedule-card-back::after { animation-delay: 4.8s; }
+        .timeline-item:nth-child(18) .schedule-card-back::after { animation-delay: 5.7s; }
+        .timeline-item:nth-child(19) .schedule-card-back::after { animation-delay: 2.4s; }
+        .timeline-item:nth-child(20) .schedule-card-back::after { animation-delay: 3.3s; }
+        .timeline-item:nth-child(21) .schedule-card-back::after { animation-delay: 4.2s; }
+
+        /* Subtle glowing top accent lines */
+        .schedule-card-front::before, .schedule-card-back::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 12%;
+            right: 12%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--poster-blue), #ffffff, var(--poster-blue), transparent);
+            opacity: 0.85;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
+            transition: 0.3s;
+            z-index: 4;
+            pointer-events: none !important;
+        }
+
+        .schedule-card-back::before {
+            background: linear-gradient(90deg, transparent, var(--poster-pink), #ffffff, var(--poster-pink), transparent);
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+        }
+
+
+        .card-back-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #04070c;
+            background: linear-gradient(135deg, var(--poster-pink), var(--poster-blue));
+            padding: 5px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            width: fit-content;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.35);
+            transition: 0.2s;
+        }
+
+        .card-back-action:hover {
+            color: #04070c;
+            box-shadow: 0 0 16px rgba(0, 229, 255, 0.7);
+        }
+
+        .schedule-time {
+            position: relative;
+            z-index: 6;
+            color: var(--poster-pink);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.28);
+            padding: 5px 12px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Live beacon dot inside schedule-time */
+        .schedule-time::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--poster-pink);
+            box-shadow: 0 0 8px var(--poster-pink);
+            animation: beaconBlink 1.4s ease-in-out infinite;
+        }
+
+        @keyframes beaconBlink {
+            0%, 100% { opacity: 0.3; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .schedule-title {
+            position: relative;
+            z-index: 6;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .schedule-venue {
+            position: relative;
+            z-index: 6;
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .venue-icon {
+            width: 14px;
+            height: 14px;
+            fill: var(--poster-blue);
+        }
+
+        /* Schedule Card Header & Icon */
+        .schedule-card-header {
+            position: relative;
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            gap: 12px;
+        }
+
+        .schedule-header-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .schedule-header-meta .schedule-time {
+            margin-bottom: 0;
+        }
+
+        .schedule-icon-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.25);
+            color: var(--poster-cyan, #00e5ff);
+            flex-shrink: 0;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+        }
+
+        .schedule-card:hover .schedule-icon-badge,
+        .timeline-item.is-hovered .schedule-icon-badge,
+        .timeline-item.is-paused .schedule-icon-badge {
+            transform: scale(1.08);
+            border-color: var(--poster-mint, #00ff88);
+            color: var(--poster-mint, #00ff88);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.45);
+        }
+
+        .schedule-icon-badge svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .schedule-day-badge {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .schedule-day-badge.day-1 {
+            background: rgba(0, 229, 255, 0.15);
+            color: #00e5ff;
+            border: 1px solid rgba(0, 229, 255, 0.45);
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.3);
+        }
+
+        .schedule-day-badge.day-2 {
+            background: rgba(0, 255, 136, 0.15);
+            color: #00ff88;
+            border: 1px solid rgba(0, 255, 136, 0.45);
+            box-shadow: 0 0 8px rgba(0, 255, 136, 0.3);
+        }
+
+        .schedule-tagline {
+            position: relative;
+            z-index: 6;
+            color: #a3e635;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-top: -4px;
+            margin-bottom: 8px;
+            letter-spacing: 0.4px;
+            line-height: 1.25;
+        }
+
+/* --- 1. CYAN THEME (Prayukthi, Sci-Nova, WebNova) --- */
+        .timeline-item[data-theme="cyan"] .schedule-card-face {
+            background: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.18) 0%, transparent 68%),
+                        linear-gradient(145deg, rgba(8, 22, 44, 0.95), rgba(4, 10, 24, 0.98)) !important;
+            border-color: rgba(0, 240, 255, 0.45) !important;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(0, 240, 255, 0.10) !important;
+        }
+        .timeline-item[data-theme="cyan"] .schedule-card-front::before {
+            background: linear-gradient(90deg, transparent, #00f0ff, #ffffff, #00f0ff, transparent) !important;
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.85) !important;
+        }
+        .timeline-item[data-theme="cyan"] .schedule-icon-badge {
+            background: rgba(0, 240, 255, 0.14) !important;
+            border-color: rgba(0, 240, 255, 0.50) !important;
+            color: #00f0ff !important;
+            box-shadow: 0 0 14px rgba(0, 240, 255, 0.35) !important;
+        }
+        .timeline-item[data-theme="cyan"] .schedule-card:hover .schedule-icon-badge,
+        .timeline-item[data-theme="cyan"].is-hovered .schedule-icon-badge,
+        .timeline-item[data-theme="cyan"].is-paused .schedule-icon-badge {
+            border-color: #00f0ff !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.85) !important;
+        }
+        .timeline-item[data-theme="cyan"] .schedule-day-badge {
+            background: rgba(0, 240, 255, 0.18) !important;
+            color: #00f0ff !important;
+            border: 1px solid rgba(0, 240, 255, 0.55) !important;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.35) !important;
+        }
+        .timeline-item[data-theme="cyan"] .schedule-time {
+            color: #00f0ff !important;
+            background: rgba(0, 240, 255, 0.12) !important;
+            border-color: rgba(0, 240, 255, 0.40) !important;
+        }
+        .timeline-item[data-theme="cyan"] .schedule-time::before {
+            background-color: #00f0ff !important;
+            box-shadow: 0 0 8px #00f0ff !important;
+        }
+        .timeline-item[data-theme="cyan"] .schedule-tagline {
+            color: #67e8f9 !important;
+        }
+        .timeline-item[data-theme="cyan"] .venue-icon {
+            fill: #00f0ff !important;
+        }
+        .timeline-item[data-theme="cyan"] .card-back-action {
+            background: linear-gradient(135deg, #00f0ff, #0088ff) !important;
+            color: #04070c !important;
+            border: 1px solid rgba(0, 240, 255, 0.6) !important;
+            box-shadow: 0 0 16px rgba(0, 240, 255, 0.55) !important;
+        }
+        .timeline-item[data-theme="cyan"] .card-back-action:hover {
+            color: #04070c !important;
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.90) !important;
+        }
+        .timeline-item[data-theme="cyan"] .schedule-card:hover,
+        .timeline-item[data-theme="cyan"].is-hovered .schedule-card,
+        .timeline-item[data-theme="cyan"].is-paused .schedule-card {
+            box-shadow: 0 0 35px rgba(0, 240, 255, 0.55), 0 0 55px rgba(0, 200, 255, 0.35) !important;
+        }
+        .timeline-item[data-theme="cyan"] .schedule-card:hover .schedule-card-face,
+        .timeline-item[data-theme="cyan"].is-hovered .schedule-card-face,
+        .timeline-item[data-theme="cyan"].is-paused .schedule-card-face {
+            border-color: rgba(0, 240, 255, 0.85) !important;
+        }
+        .timeline-item[data-theme="cyan"].left .timeline-branch {
+            background: linear-gradient(90deg, rgba(0, 240, 255, 0.2), #00f0ff) !important;
+            box-shadow: 0 0 8px rgba(0, 240, 255, 0.65) !important;
+        }
+        .timeline-item[data-theme="cyan"].left .timeline-branch::after {
+            background: linear-gradient(90deg, transparent, #ffffff, #00f0ff) !important;
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #00f0ff !important;
+        }
+        .timeline-item[data-theme="cyan"].right .timeline-branch {
+            background: linear-gradient(90deg, #00f0ff, rgba(0, 240, 255, 0.2)) !important;
+            box-shadow: 0 0 8px rgba(0, 240, 255, 0.65) !important;
+        }
+        .timeline-item[data-theme="cyan"].right .timeline-branch::after {
+            background: linear-gradient(90deg, #00f0ff, #ffffff, transparent) !important;
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #00f0ff !important;
+        }
+
+        /* --- 2. EMERALD THEME (PyQuest, CirQStorm) --- */
+        .timeline-item[data-theme="emerald"] .schedule-card-face {
+            background: radial-gradient(circle at 50% 0%, rgba(0, 255, 178, 0.18) 0%, transparent 68%),
+                        linear-gradient(145deg, rgba(6, 32, 28, 0.95), rgba(4, 18, 18, 0.98)) !important;
+            border-color: rgba(0, 255, 178, 0.45) !important;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(0, 255, 178, 0.10) !important;
+        }
+        .timeline-item[data-theme="emerald"] .schedule-card-front::before {
+            background: linear-gradient(90deg, transparent, #00ffb2, #ffffff, #00ffb2, transparent) !important;
+            box-shadow: 0 0 12px rgba(0, 255, 178, 0.85) !important;
+        }
+        .timeline-item[data-theme="emerald"] .schedule-icon-badge {
+            background: rgba(0, 255, 178, 0.14) !important;
+            border-color: rgba(0, 255, 178, 0.50) !important;
+            color: #00ffb2 !important;
+            box-shadow: 0 0 14px rgba(0, 255, 178, 0.35) !important;
+        }
+        .timeline-item[data-theme="emerald"] .schedule-card:hover .schedule-icon-badge,
+        .timeline-item[data-theme="emerald"].is-hovered .schedule-icon-badge,
+        .timeline-item[data-theme="emerald"].is-paused .schedule-icon-badge {
+            border-color: #00ffb2 !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 24px rgba(0, 255, 178, 0.85) !important;
+        }
+        .timeline-item[data-theme="emerald"] .schedule-day-badge {
+            background: rgba(0, 255, 178, 0.18) !important;
+            color: #00ffb2 !important;
+            border: 1px solid rgba(0, 255, 178, 0.55) !important;
+            box-shadow: 0 0 10px rgba(0, 255, 178, 0.35) !important;
+        }
+        .timeline-item[data-theme="emerald"] .schedule-time {
+            color: #00ffb2 !important;
+            background: rgba(0, 255, 178, 0.12) !important;
+            border-color: rgba(0, 255, 178, 0.40) !important;
+        }
+        .timeline-item[data-theme="emerald"] .schedule-time::before {
+            background-color: #00ffb2 !important;
+            box-shadow: 0 0 8px #00ffb2 !important;
+        }
+        .timeline-item[data-theme="emerald"] .schedule-tagline {
+            color: #6ee7b7 !important;
+        }
+        .timeline-item[data-theme="emerald"] .venue-icon {
+            fill: #00ffb2 !important;
+        }
+        .timeline-item[data-theme="emerald"] .card-back-action {
+            background: linear-gradient(135deg, #00ffb2, #00b377) !important;
+            color: #04070c !important;
+            border: 1px solid rgba(0, 255, 178, 0.6) !important;
+            box-shadow: 0 0 16px rgba(0, 255, 178, 0.55) !important;
+        }
+        .timeline-item[data-theme="emerald"] .card-back-action:hover {
+            color: #04070c !important;
+            box-shadow: 0 0 24px rgba(0, 255, 178, 0.90) !important;
+        }
+        .timeline-item[data-theme="emerald"] .schedule-card:hover,
+        .timeline-item[data-theme="emerald"].is-hovered .schedule-card,
+        .timeline-item[data-theme="emerald"].is-paused .schedule-card {
+            box-shadow: 0 0 35px rgba(0, 255, 178, 0.55), 0 0 55px rgba(0, 230, 160, 0.35) !important;
+        }
+        .timeline-item[data-theme="emerald"] .schedule-card:hover .schedule-card-face,
+        .timeline-item[data-theme="emerald"].is-hovered .schedule-card-face,
+        .timeline-item[data-theme="emerald"].is-paused .schedule-card-face {
+            border-color: rgba(0, 255, 178, 0.85) !important;
+        }
+        .timeline-item[data-theme="emerald"].left .timeline-branch {
+            background: linear-gradient(90deg, rgba(0, 255, 178, 0.2), #00ffb2) !important;
+            box-shadow: 0 0 8px rgba(0, 255, 178, 0.65) !important;
+        }
+        .timeline-item[data-theme="emerald"].left .timeline-branch::after {
+            background: linear-gradient(90deg, transparent, #ffffff, #00ffb2) !important;
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #00ffb2 !important;
+        }
+        .timeline-item[data-theme="emerald"].right .timeline-branch {
+            background: linear-gradient(90deg, #00ffb2, rgba(0, 255, 178, 0.2)) !important;
+            box-shadow: 0 0 8px rgba(0, 255, 178, 0.65) !important;
+        }
+        .timeline-item[data-theme="emerald"].right .timeline-branch::after {
+            background: linear-gradient(90deg, #00ffb2, #ffffff, transparent) !important;
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #00ffb2 !important;
+        }
+
+        /* --- 3. GOLD THEME (ExecORA, Mic Drop, ExecORA Finale, Idea Spark) --- */
+        .timeline-item[data-theme="gold"] .schedule-card-face {
+            background: radial-gradient(circle at 50% 0%, rgba(255, 195, 45, 0.18) 0%, transparent 68%),
+                        linear-gradient(145deg, rgba(40, 24, 8, 0.95), rgba(18, 12, 4, 0.98)) !important;
+            border-color: rgba(255, 195, 45, 0.45) !important;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(255, 195, 45, 0.10) !important;
+        }
+        .timeline-item[data-theme="gold"] .schedule-card-front::before {
+            background: linear-gradient(90deg, transparent, #ffc32d, #ffffff, #ffc32d, transparent) !important;
+            box-shadow: 0 0 12px rgba(255, 195, 45, 0.85) !important;
+        }
+        .timeline-item[data-theme="gold"] .schedule-icon-badge {
+            background: rgba(255, 195, 45, 0.14) !important;
+            border-color: rgba(255, 195, 45, 0.50) !important;
+            color: #ffc32d !important;
+            box-shadow: 0 0 14px rgba(255, 195, 45, 0.35) !important;
+        }
+        .timeline-item[data-theme="gold"] .schedule-card:hover .schedule-icon-badge,
+        .timeline-item[data-theme="gold"].is-hovered .schedule-icon-badge,
+        .timeline-item[data-theme="gold"].is-paused .schedule-icon-badge {
+            border-color: #ffc32d !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 24px rgba(255, 195, 45, 0.85) !important;
+        }
+        .timeline-item[data-theme="gold"] .schedule-day-badge {
+            background: rgba(255, 195, 45, 0.18) !important;
+            color: #ffc32d !important;
+            border: 1px solid rgba(255, 195, 45, 0.55) !important;
+            box-shadow: 0 0 10px rgba(255, 195, 45, 0.35) !important;
+        }
+        .timeline-item[data-theme="gold"] .schedule-time {
+            color: #ffc32d !important;
+            background: rgba(255, 195, 45, 0.12) !important;
+            border-color: rgba(255, 195, 45, 0.40) !important;
+        }
+        .timeline-item[data-theme="gold"] .schedule-time::before {
+            background-color: #ffc32d !important;
+            box-shadow: 0 0 8px #ffc32d !important;
+        }
+        .timeline-item[data-theme="gold"] .schedule-tagline {
+            color: #fde047 !important;
+        }
+        .timeline-item[data-theme="gold"] .venue-icon {
+            fill: #ffc32d !important;
+        }
+        .timeline-item[data-theme="gold"] .card-back-action {
+            background: linear-gradient(135deg, #ffc32d, #ff9100) !important;
+            color: #04070c !important;
+            border: 1px solid rgba(255, 195, 45, 0.6) !important;
+            box-shadow: 0 0 16px rgba(255, 195, 45, 0.55) !important;
+        }
+        .timeline-item[data-theme="gold"] .card-back-action:hover {
+            color: #04070c !important;
+            box-shadow: 0 0 24px rgba(255, 195, 45, 0.90) !important;
+        }
+        .timeline-item[data-theme="gold"] .schedule-card:hover,
+        .timeline-item[data-theme="gold"].is-hovered .schedule-card,
+        .timeline-item[data-theme="gold"].is-paused .schedule-card {
+            box-shadow: 0 0 35px rgba(255, 195, 45, 0.55), 0 0 55px rgba(255, 160, 20, 0.35) !important;
+        }
+        .timeline-item[data-theme="gold"] .schedule-card:hover .schedule-card-face,
+        .timeline-item[data-theme="gold"].is-hovered .schedule-card-face,
+        .timeline-item[data-theme="gold"].is-paused .schedule-card-face {
+            border-color: rgba(255, 195, 45, 0.85) !important;
+        }
+        .timeline-item[data-theme="gold"].left .timeline-branch {
+            background: linear-gradient(90deg, rgba(255, 195, 45, 0.2), #ffc32d) !important;
+            box-shadow: 0 0 8px rgba(255, 195, 45, 0.65) !important;
+        }
+        .timeline-item[data-theme="gold"].left .timeline-branch::after {
+            background: linear-gradient(90deg, transparent, #ffffff, #ffc32d) !important;
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #ffc32d !important;
+        }
+        .timeline-item[data-theme="gold"].right .timeline-branch {
+            background: linear-gradient(90deg, #ffc32d, rgba(255, 195, 45, 0.2)) !important;
+            box-shadow: 0 0 8px rgba(255, 195, 45, 0.65) !important;
+        }
+        .timeline-item[data-theme="gold"].right .timeline-branch::after {
+            background: linear-gradient(90deg, #ffc32d, #ffffff, transparent) !important;
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #ffc32d !important;
+        }
+
+        /* --- 4. PURPLE THEME (TechVista, QuBiX, SolvX) --- */
+        .timeline-item[data-theme="purple"] .schedule-card-face {
+            background: radial-gradient(circle at 50% 0%, rgba(195, 110, 255, 0.20) 0%, transparent 68%),
+                        linear-gradient(145deg, rgba(32, 12, 54, 0.95), rgba(12, 6, 26, 0.98)) !important;
+            border-color: rgba(195, 110, 255, 0.45) !important;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(195, 110, 255, 0.10) !important;
+        }
+        .timeline-item[data-theme="purple"] .schedule-card-front::before {
+            background: linear-gradient(90deg, transparent, #c36eff, #ffffff, #c36eff, transparent) !important;
+            box-shadow: 0 0 12px rgba(195, 110, 255, 0.85) !important;
+        }
+        .timeline-item[data-theme="purple"] .schedule-icon-badge {
+            background: rgba(195, 110, 255, 0.14) !important;
+            border-color: rgba(195, 110, 255, 0.50) !important;
+            color: #c36eff !important;
+            box-shadow: 0 0 14px rgba(195, 110, 255, 0.35) !important;
+        }
+        .timeline-item[data-theme="purple"] .schedule-card:hover .schedule-icon-badge,
+        .timeline-item[data-theme="purple"].is-hovered .schedule-icon-badge,
+        .timeline-item[data-theme="purple"].is-paused .schedule-icon-badge {
+            border-color: #c36eff !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 24px rgba(195, 110, 255, 0.85) !important;
+        }
+        .timeline-item[data-theme="purple"] .schedule-day-badge {
+            background: rgba(195, 110, 255, 0.18) !important;
+            color: #c36eff !important;
+            border: 1px solid rgba(195, 110, 255, 0.55) !important;
+            box-shadow: 0 0 10px rgba(195, 110, 255, 0.35) !important;
+        }
+        .timeline-item[data-theme="purple"] .schedule-time {
+            color: #c36eff !important;
+            background: rgba(195, 110, 255, 0.12) !important;
+            border-color: rgba(195, 110, 255, 0.40) !important;
+        }
+        .timeline-item[data-theme="purple"] .schedule-time::before {
+            background-color: #c36eff !important;
+            box-shadow: 0 0 8px #c36eff !important;
+        }
+        .timeline-item[data-theme="purple"] .schedule-tagline {
+            color: #d8b4fe !important;
+        }
+        .timeline-item[data-theme="purple"] .venue-icon {
+            fill: #c36eff !important;
+        }
+        .timeline-item[data-theme="purple"] .card-back-action {
+            background: linear-gradient(135deg, #c36eff, #8a2be2) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(195, 110, 255, 0.6) !important;
+            box-shadow: 0 0 16px rgba(195, 110, 255, 0.55) !important;
+        }
+        .timeline-item[data-theme="purple"] .card-back-action:hover {
+            color: #ffffff !important;
+            box-shadow: 0 0 24px rgba(195, 110, 255, 0.90) !important;
+        }
+        .timeline-item[data-theme="purple"] .schedule-card:hover,
+        .timeline-item[data-theme="purple"].is-hovered .schedule-card,
+        .timeline-item[data-theme="purple"].is-paused .schedule-card {
+            box-shadow: 0 0 35px rgba(195, 110, 255, 0.55), 0 0 55px rgba(170, 70, 255, 0.35) !important;
+        }
+        .timeline-item[data-theme="purple"] .schedule-card:hover .schedule-card-face,
+        .timeline-item[data-theme="purple"].is-hovered .schedule-card-face,
+        .timeline-item[data-theme="purple"].is-paused .schedule-card-face {
+            border-color: rgba(195, 110, 255, 0.85) !important;
+        }
+        .timeline-item[data-theme="purple"].left .timeline-branch {
+            background: linear-gradient(90deg, rgba(195, 110, 255, 0.2), #c36eff) !important;
+            box-shadow: 0 0 8px rgba(195, 110, 255, 0.65) !important;
+        }
+        .timeline-item[data-theme="purple"].left .timeline-branch::after {
+            background: linear-gradient(90deg, transparent, #ffffff, #c36eff) !important;
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #c36eff !important;
+        }
+        .timeline-item[data-theme="purple"].right .timeline-branch {
+            background: linear-gradient(90deg, #c36eff, rgba(195, 110, 255, 0.2)) !important;
+            box-shadow: 0 0 8px rgba(195, 110, 255, 0.65) !important;
+        }
+        .timeline-item[data-theme="purple"].right .timeline-branch::after {
+            background: linear-gradient(90deg, #c36eff, #ffffff, transparent) !important;
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #c36eff !important;
+        }
+
+        /* --- 5. ROSE THEME (Prompt 2 Play, Fame Mirror, Bug Busters) --- */
+        .timeline-item[data-theme="rose"] .schedule-card-face {
+            background: radial-gradient(circle at 50% 0%, rgba(255, 75, 135, 0.18) 0%, transparent 68%),
+                        linear-gradient(145deg, rgba(44, 10, 28, 0.95), rgba(24, 6, 18, 0.98)) !important;
+            border-color: rgba(255, 75, 135, 0.45) !important;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(255, 75, 135, 0.10) !important;
+        }
+        .timeline-item[data-theme="rose"] .schedule-card-front::before {
+            background: linear-gradient(90deg, transparent, #ff4b87, #ffffff, #ff4b87, transparent) !important;
+            box-shadow: 0 0 12px rgba(255, 75, 135, 0.85) !important;
+        }
+        .timeline-item[data-theme="rose"] .schedule-icon-badge {
+            background: rgba(255, 75, 135, 0.14) !important;
+            border-color: rgba(255, 75, 135, 0.50) !important;
+            color: #ff4b87 !important;
+            box-shadow: 0 0 14px rgba(255, 75, 135, 0.35) !important;
+        }
+        .timeline-item[data-theme="rose"] .schedule-card:hover .schedule-icon-badge,
+        .timeline-item[data-theme="rose"].is-hovered .schedule-icon-badge,
+        .timeline-item[data-theme="rose"].is-paused .schedule-icon-badge {
+            border-color: #ff4b87 !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 24px rgba(255, 75, 135, 0.85) !important;
+        }
+        .timeline-item[data-theme="rose"] .schedule-day-badge {
+            background: rgba(255, 75, 135, 0.18) !important;
+            color: #ff4b87 !important;
+            border: 1px solid rgba(255, 75, 135, 0.55) !important;
+            box-shadow: 0 0 10px rgba(255, 75, 135, 0.35) !important;
+        }
+        .timeline-item[data-theme="rose"] .schedule-time {
+            color: #ff4b87 !important;
+            background: rgba(255, 75, 135, 0.12) !important;
+            border-color: rgba(255, 75, 135, 0.40) !important;
+        }
+        .timeline-item[data-theme="rose"] .schedule-time::before {
+            background-color: #ff4b87 !important;
+            box-shadow: 0 0 8px #ff4b87 !important;
+        }
+        .timeline-item[data-theme="rose"] .schedule-tagline {
+            color: #fda4af !important;
+        }
+        .timeline-item[data-theme="rose"] .venue-icon {
+            fill: #ff4b87 !important;
+        }
+        .timeline-item[data-theme="rose"] .card-back-action {
+            background: linear-gradient(135deg, #ff4b87, #ff1744) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 75, 135, 0.6) !important;
+            box-shadow: 0 0 16px rgba(255, 75, 135, 0.55) !important;
+        }
+        .timeline-item[data-theme="rose"] .card-back-action:hover {
+            color: #ffffff !important;
+            box-shadow: 0 0 24px rgba(255, 75, 135, 0.90) !important;
+        }
+        .timeline-item[data-theme="rose"] .schedule-card:hover,
+        .timeline-item[data-theme="rose"].is-hovered .schedule-card,
+        .timeline-item[data-theme="rose"].is-paused .schedule-card {
+            box-shadow: 0 0 35px rgba(255, 75, 135, 0.55), 0 0 55px rgba(245, 45, 115, 0.35) !important;
+        }
+        .timeline-item[data-theme="rose"] .schedule-card:hover .schedule-card-face,
+        .timeline-item[data-theme="rose"].is-hovered .schedule-card-face,
+        .timeline-item[data-theme="rose"].is-paused .schedule-card-face {
+            border-color: rgba(255, 75, 135, 0.85) !important;
+        }
+        .timeline-item[data-theme="rose"].left .timeline-branch {
+            background: linear-gradient(90deg, rgba(255, 75, 135, 0.2), #ff4b87) !important;
+            box-shadow: 0 0 8px rgba(255, 75, 135, 0.65) !important;
+        }
+        .timeline-item[data-theme="rose"].left .timeline-branch::after {
+            background: linear-gradient(90deg, transparent, #ffffff, #ff4b87) !important;
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #ff4b87 !important;
+        }
+        .timeline-item[data-theme="rose"].right .timeline-branch {
+            background: linear-gradient(90deg, #ff4b87, rgba(255, 75, 135, 0.2)) !important;
+            box-shadow: 0 0 8px rgba(255, 75, 135, 0.65) !important;
+        }
+        .timeline-item[data-theme="rose"].right .timeline-branch::after {
+            background: linear-gradient(90deg, #ff4b87, #ffffff, transparent) !important;
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #ff4b87 !important;
+        }
+
+        /* --- 6. BLUE THEME (TechnoBots, Tech-Forum, SparQ) --- */
+        .timeline-item[data-theme="blue"] .schedule-card-face {
+            background: radial-gradient(circle at 50% 0%, rgba(65, 165, 255, 0.20) 0%, transparent 68%),
+                        linear-gradient(145deg, rgba(10, 25, 60, 0.95), rgba(5, 12, 32, 0.98)) !important;
+            border-color: rgba(65, 165, 255, 0.45) !important;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(65, 165, 255, 0.10) !important;
+        }
+        .timeline-item[data-theme="blue"] .schedule-card-front::before {
+            background: linear-gradient(90deg, transparent, #41a5ff, #ffffff, #41a5ff, transparent) !important;
+            box-shadow: 0 0 12px rgba(65, 165, 255, 0.85) !important;
+        }
+        .timeline-item[data-theme="blue"] .schedule-icon-badge {
+            background: rgba(65, 165, 255, 0.14) !important;
+            border-color: rgba(65, 165, 255, 0.50) !important;
+            color: #41a5ff !important;
+            box-shadow: 0 0 14px rgba(65, 165, 255, 0.35) !important;
+        }
+        .timeline-item[data-theme="blue"] .schedule-card:hover .schedule-icon-badge,
+        .timeline-item[data-theme="blue"].is-hovered .schedule-icon-badge,
+        .timeline-item[data-theme="blue"].is-paused .schedule-icon-badge {
+            border-color: #41a5ff !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 24px rgba(65, 165, 255, 0.85) !important;
+        }
+        .timeline-item[data-theme="blue"] .schedule-day-badge {
+            background: rgba(65, 165, 255, 0.18) !important;
+            color: #41a5ff !important;
+            border: 1px solid rgba(65, 165, 255, 0.55) !important;
+            box-shadow: 0 0 10px rgba(65, 165, 255, 0.35) !important;
+        }
+        .timeline-item[data-theme="blue"] .schedule-time {
+            color: #41a5ff !important;
+            background: rgba(65, 165, 255, 0.12) !important;
+            border-color: rgba(65, 165, 255, 0.40) !important;
+        }
+        .timeline-item[data-theme="blue"] .schedule-time::before {
+            background-color: #41a5ff !important;
+            box-shadow: 0 0 8px #41a5ff !important;
+        }
+        .timeline-item[data-theme="blue"] .schedule-tagline {
+            color: #93c5fd !important;
+        }
+        .timeline-item[data-theme="blue"] .venue-icon {
+            fill: #41a5ff !important;
+        }
+        .timeline-item[data-theme="blue"] .card-back-action {
+            background: linear-gradient(135deg, #41a5ff, #0066ff) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(65, 165, 255, 0.6) !important;
+            box-shadow: 0 0 16px rgba(65, 165, 255, 0.55) !important;
+        }
+        .timeline-item[data-theme="blue"] .card-back-action:hover {
+            color: #ffffff !important;
+            box-shadow: 0 0 24px rgba(65, 165, 255, 0.90) !important;
+        }
+        .timeline-item[data-theme="blue"] .schedule-card:hover,
+        .timeline-item[data-theme="blue"].is-hovered .schedule-card,
+        .timeline-item[data-theme="blue"].is-paused .schedule-card {
+            box-shadow: 0 0 35px rgba(65, 165, 255, 0.55), 0 0 55px rgba(45, 130, 255, 0.35) !important;
+        }
+        .timeline-item[data-theme="blue"] .schedule-card:hover .schedule-card-face,
+        .timeline-item[data-theme="blue"].is-hovered .schedule-card-face,
+        .timeline-item[data-theme="blue"].is-paused .schedule-card-face {
+            border-color: rgba(65, 165, 255, 0.85) !important;
+        }
+        .timeline-item[data-theme="blue"].left .timeline-branch {
+            background: linear-gradient(90deg, rgba(65, 165, 255, 0.2), #41a5ff) !important;
+            box-shadow: 0 0 8px rgba(65, 165, 255, 0.65) !important;
+        }
+        .timeline-item[data-theme="blue"].left .timeline-branch::after {
+            background: linear-gradient(90deg, transparent, #ffffff, #41a5ff) !important;
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #41a5ff !important;
+        }
+        .timeline-item[data-theme="blue"].right .timeline-branch {
+            background: linear-gradient(90deg, #41a5ff, rgba(65, 165, 255, 0.2)) !important;
+            box-shadow: 0 0 8px rgba(65, 165, 255, 0.65) !important;
+        }
+        .timeline-item[data-theme="blue"].right .timeline-branch::after {
+            background: linear-gradient(90deg, #41a5ff, #ffffff, transparent) !important;
+            box-shadow: 0 0 10px #ffffff, 0 0 16px #41a5ff !important;
+        }
 
     /* --- AIRPORT BOARD (50% SIZE INCREASE + GLOW) --- */
 
@@ -1914,151 +2931,415 @@
 
             <div id="timeline-scroll-container">
 
-                <div class="timeline" id="hud-timeline">
-    <div class="timeline-item left"><div class="timeline-dot"></div><div class="schedule-card">
-        <span class="schedule-time">Day 1 • 28 Jan • 10:45 AM</span>
-        <h3 class="schedule-title">Prayukthi</h3>
-        <div class="schedule-venue">
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-            Central Space
-        </div>
-    </div></div>
+                <div class="timeline" id="hud-timeline" data-active-day="day-1">
+<div class="timeline-item left" data-day="day-1" data-event-id="prayukthi" data-theme="cyan">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <div class="schedule-card-header">
+                                <div class="schedule-icon-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c0-3.5 2.5-6 6-6a5 5 0 0 1 5-5c2.8 0 5 2.2 5 5 0 2.2-1.3 4.1-3.2 4.7L15 22H9l-.5-3.5"/><circle cx="15" cy="8" r="2"/><path d="M15 5v1m0 4v1m-3-3h1m4 0h1"/></svg>
+                                </div>
+                                <div class="schedule-header-meta">
+                                    <span class="schedule-day-badge day-1">DAY 1 • 28 JAN</span>
+                                    <span class="schedule-time">10:45 AM</span>
+                                </div>
+                            </div>
+                            <div class="schedule-title">Prayukthi</div>
+                            <div class="schedule-tagline">Project Demo Contest</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Central Space
+                            </div>
+                            <a href="events.html?event=prayukthi" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="timeline-item right"><div class="timeline-dot"></div><div class="schedule-card">
-        <span class="schedule-time">Day 1 • 28 Jan • 10:45 AM</span>
-        <h3 class="schedule-title">PyQuest</h3>
-        <div class="schedule-venue">
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-            Software Lab 1
-        </div>
-    </div></div>
+                <div class="timeline-item right" data-day="day-1" data-event-id="pyquest" data-theme="emerald">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <div class="schedule-card-header">
+                                <div class="schedule-icon-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4 0-5 1.5-5 3.5V8h5v1.5H6.5C4 9.5 2 11 2 13.5S3.5 18 6.5 18H8v-2.5c0-2 1.5-3.5 3.5-3.5H16c1.5 0 2.5-1 2.5-2.5V6.5C18.5 4.5 16.5 3 12 3z"/><path d="M12 21c4 0 5-1.5 5-3.5V16h-5v-1.5h5.5c2.5 0 4.5-1.5 4.5-4s-1.5-4.5-4.5-4.5H16v2.5c0 2-1.5 3.5-3.5 3.5H8c-1.5 0-2.5 1-2.5 2.5v3c0 2 2 3.5 6.5 3.5z"/><circle cx="9.5" cy="5.5" r="0.8" fill="currentColor"/><circle cx="14.5" cy="18.5" r="0.8" fill="currentColor"/></svg>
+                                </div>
+                                <div class="schedule-header-meta">
+                                    <span class="schedule-day-badge day-1">DAY 1 • 28 JAN</span>
+                                    <span class="schedule-time">10:45 AM</span>
+                                </div>
+                            </div>
+                            <div class="schedule-title">PyQuest</div>
+                            <div class="schedule-tagline">Python Coding Contest</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Software Lab 1
+                            </div>
+                            <a href="events.html?event=pyquest" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="timeline-item left"><div class="timeline-dot"></div><div class="schedule-card">
-        <span class="schedule-time">Day 1 • 28 Jan • 10:45 AM</span>
-        <h3 class="schedule-title">ExecORA</h3>
-        <div class="schedule-venue">
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-            Seminar Hall
-        </div>
-    </div></div>
+                <div class="timeline-item left" data-day="day-1" data-event-id="execora" data-theme="gold">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <div class="schedule-card-header">
+                                <div class="schedule-icon-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-2 4H10L8 3z"/><path d="M10 7l-2 8 4 6 4-6-2-8z"/></svg>
+                                </div>
+                                <div class="schedule-header-meta">
+                                    <span class="schedule-day-badge day-1">DAY 1 • 28 JAN</span>
+                                    <span class="schedule-time">10:45 AM</span>
+                                </div>
+                            </div>
+                            <div class="schedule-title">ExecORA</div>
+                            <div class="schedule-tagline">Best Manager (Prelims)</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Seminar Hall
+                            </div>
+                            <a href="events.html?event=execora" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="timeline-item right"><div class="timeline-dot"></div><div class="schedule-card">
-        <span class="schedule-time">Day 1 • 28 Jan • 11:00 AM</span>
-        <h3 class="schedule-title">TechVista</h3>
-        <div class="schedule-venue">
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-            Main Stage
-        </div>
-    </div></div>
+                <div class="timeline-item right" data-day="day-1" data-event-id="techvista" data-theme="purple">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <div class="schedule-card-header">
+                                <div class="schedule-icon-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="13" cy="12" r="1" fill="currentColor"/><circle cx="17" cy="12" r="1" fill="currentColor"/></svg>
+                                </div>
+                                <div class="schedule-header-meta">
+                                    <span class="schedule-day-badge day-1">DAY 1 • 28 JAN</span>
+                                    <span class="schedule-time">11:00 AM</span>
+                                </div>
+                            </div>
+                            <div class="schedule-title">TechVista</div>
+                            <div class="schedule-tagline">Tech Talk for School Students</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Main Stage
+                            </div>
+                            <a href="events.html?event=techvista" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="timeline-item left"><div class="timeline-dot"></div><div class="schedule-card">
-        <span class="schedule-time">Day 1 • 28 Jan • 01:30 PM</span>
-        <h3 class="schedule-title">Sci-Nova</h3>
-        <div class="schedule-venue">
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-            Seminar Hall
-        </div>
-    </div></div>
+                <div class="timeline-item left" data-day="day-1" data-event-id="sci-nova" data-theme="cyan">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <div class="schedule-card-header">
+                                <div class="schedule-icon-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v5L4 18a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3L14 7V2"/><line x1="8.5" y1="2" x2="15.5" y2="2"/><path d="M7 16h10"/><circle cx="10" cy="13" r="1" fill="currentColor"/><circle cx="13" cy="11" r="0.8" fill="currentColor"/></svg>
+                                </div>
+                                <div class="schedule-header-meta">
+                                    <span class="schedule-day-badge day-1">DAY 1 • 28 JAN</span>
+                                    <span class="schedule-time">01:30 PM</span>
+                                </div>
+                            </div>
+                            <div class="schedule-title">Sci-Nova</div>
+                            <div class="schedule-tagline">Science Quiz for School Students</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Seminar Hall
+                            </div>
+                            <a href="events.html?event=sci-nova" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="timeline-item right"><div class="timeline-dot"></div><div class="schedule-card">
-        <span class="schedule-time">Day 1 • 28 Jan • 01:30 PM</span>
-        <h3 class="schedule-title">Prompt 2 Play</h3>
-        <div class="schedule-venue">
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-            Software Lab 2
-        </div>
-    </div></div>
+                <div class="timeline-item right" data-day="day-1" data-event-id="prompt-2-play" data-theme="rose">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <div class="schedule-card-header">
+                                <div class="schedule-icon-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4m-2-2v4"/><circle cx="15.5" cy="10.5" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/></svg>
+                                </div>
+                                <div class="schedule-header-meta">
+                                    <span class="schedule-day-badge day-1">DAY 1 • 28 JAN</span>
+                                    <span class="schedule-time">01:30 PM</span>
+                                </div>
+                            </div>
+                            <div class="schedule-title">Prompt 2 Play</div>
+                            <div class="schedule-tagline">Game Design Using AI</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Software Lab 2
+                            </div>
+                            <a href="events.html?event=prompt-2-play" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="timeline-item left"><div class="timeline-dot"></div><div class="schedule-card">
-        <span class="schedule-time">Day 1 • 28 Jan • 01:30 PM</span>
-        <h3 class="schedule-title">Mic Drop</h3>
-        <div class="schedule-venue">
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-            Main Stage
-        </div>
-    </div></div>
+                <div class="timeline-item left" data-day="day-1" data-event-id="mic-drop" data-theme="gold">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <div class="schedule-card-header">
+                                <div class="schedule-icon-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 2 6.5 2 12c0 4.5 3 8.3 7 9.5V20c0-1.5 1.5-2.5 3-2.5s3 1 3 2.5v1.5c4-1.2 7-5 7-9.5 0-5.5-4.5-10-10-10z"/><circle cx="8.5" cy="10.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="10.5" r="1.5" fill="currentColor"/><path d="M8 14.5c1.2 1.8 2.8 2.5 4 2.5s2.8-.7 4-2.5"/></svg>
+                                </div>
+                                <div class="schedule-header-meta">
+                                    <span class="schedule-day-badge day-1">DAY 1 • 28 JAN</span>
+                                    <span class="schedule-time">01:30 PM</span>
+                                </div>
+                            </div>
+                            <div class="schedule-title">Mic Drop</div>
+                            <div class="schedule-tagline">Stand-Up Comedy Contest</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Main Stage
+                            </div>
+                            <a href="events.html?event=mic-drop" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="timeline-item right"><div class="timeline-dot"></div><div class="schedule-card">
-        <span class="schedule-time">Day 2 • 29 Jan • 10:00 AM</span>
-        <h3 class="schedule-title">QuBiX</h3>
-        <div class="schedule-venue">
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-            Central Space
-        </div>
-    </div></div>
+                <div class="timeline-item right" data-day="day-1" data-event-id="execora-finale" data-theme="gold">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <div class="schedule-card-header">
+                                <div class="schedule-icon-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 8 21 9 17 14 18 20 12 17 6 20 7 14 3 9 9 8 12 2"/><path d="M10 11l2 5 2-5"/></svg>
+                                </div>
+                                <div class="schedule-header-meta">
+                                    <span class="schedule-day-badge day-1">DAY 1 • 28 JAN</span>
+                                    <span class="schedule-time">02:30 PM</span>
+                                </div>
+                            </div>
+                            <div class="schedule-title">ExecORA: Grand Finale</div>
+                            <div class="schedule-tagline">Best Manager Final Round</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Main Stage
+                            </div>
+                            <a href="events.html?event=execora-finale" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="timeline-item left"><div class="timeline-dot"></div><div class="schedule-card">
-        <span class="schedule-time">Day 2 • 29 Jan • 10:00 AM</span>
-        <h3 class="schedule-title">TechnoBots</h3>
-        <div class="schedule-venue">
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-            Central Space
-        </div>
-    </div></div>
+                <div class="timeline-item left" data-day="day-2" data-event-id="qubix" data-theme="purple">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <div class="schedule-card-header">
+                                <div class="schedule-icon-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                                </div>
+                                <div class="schedule-header-meta">
+                                    <span class="schedule-day-badge day-2">DAY 2 • 29 JAN</span>
+                                    <span class="schedule-time">10:00 AM</span>
+                                </div>
+                            </div>
+                            <div class="schedule-title">QuBiX</div>
+                            <div class="schedule-tagline">Project Contest for School Students</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Central Space
+                            </div>
+                            <a href="events.html?event=qubix" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="timeline-item right"><div class="timeline-dot"></div><div class="schedule-card">
-        <span class="schedule-time">Day 2 • 29 Jan • 10:00 AM</span>
-        <h3 class="schedule-title">Idea Spark</h3>
-        <div class="schedule-venue">
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-            Main Stage
-        </div>
-    </div></div>
+                <div class="timeline-item right" data-day="day-2" data-event-id="technobots" data-theme="blue">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <div class="schedule-card-header">
+                                <div class="schedule-icon-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="8" cy="13" r="2" fill="currentColor"/><circle cx="16" cy="13" r="2" fill="currentColor"/><line x1="12" y1="2" x2="12" y2="7"/><circle cx="12" cy="2" r="1.5" fill="currentColor"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+                                </div>
+                                <div class="schedule-header-meta">
+                                    <span class="schedule-day-badge day-2">DAY 2 • 29 JAN</span>
+                                    <span class="schedule-time">10:00 AM</span>
+                                </div>
+                            </div>
+                            <div class="schedule-title">TechnoBots</div>
+                            <div class="schedule-tagline">Robo Demo Contest for School Students</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Central Space
+                            </div>
+                            <a href="events.html?event=technobots" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="timeline-item left"><div class="timeline-dot"></div><div class="schedule-card">
-        <span class="schedule-time">Day 2 • 29 Jan • 10:00 AM</span>
-        <h3 class="schedule-title">WebNova</h3>
-        <div class="schedule-venue">
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-            Software Lab 1
-        </div>
-    </div></div>
+                <div class="timeline-item left" data-day="day-2" data-event-id="idea-spark" data-theme="gold">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <div class="schedule-card-header">
+                                <div class="schedule-icon-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-4 3h2"/><path d="M12 2a7 7 0 0 0-7 7c0 2.5 1.4 4.7 3.5 6h7c2.1-1.3 3.5-3.5 3.5-6a7 7 0 0 0-7-7z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="10" y1="11" x2="14" y2="11"/></svg>
+                                </div>
+                                <div class="schedule-header-meta">
+                                    <span class="schedule-day-badge day-2">DAY 2 • 29 JAN</span>
+                                    <span class="schedule-time">10:00 AM</span>
+                                </div>
+                            </div>
+                            <div class="schedule-title">Idea Spark</div>
+                            <div class="schedule-tagline">Startup Idea Pitching (Ideathon)</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Main Stage
+                            </div>
+                            <a href="events.html?event=idea-spark" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="timeline-item right"><div class="timeline-dot"></div><div class="schedule-card">
-        <span class="schedule-time">Day 2 • 29 Jan • 10:00 AM</span>
-        <h3 class="schedule-title">Tech-Forum</h3>
-        <div class="schedule-venue">
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-            Seminar Hall
-        </div>
-    </div></div>
+                <div class="timeline-item right" data-day="day-2" data-event-id="webnova" data-theme="cyan">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <div class="schedule-card-header">
+                                <div class="schedule-icon-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                </div>
+                                <div class="schedule-header-meta">
+                                    <span class="schedule-day-badge day-2">DAY 2 • 29 JAN</span>
+                                    <span class="schedule-time">10:00 AM</span>
+                                </div>
+                            </div>
+                            <div class="schedule-title">WebNova</div>
+                            <div class="schedule-tagline">Web Designing Contest</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Software Lab 1
+                            </div>
+                            <a href="events.html?event=webnova" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="timeline-item left"><div class="timeline-dot"></div><div class="schedule-card">
-        <span class="schedule-time">Day 2 • 29 Jan • 10:00 AM</span>
-        <h3 class="schedule-title">CirQstorm</h3>
-        <div class="schedule-venue">
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-            Circuits Lab
-        </div>
-    </div></div>
+                <div class="timeline-item left" data-day="day-2" data-event-id="tech-forum" data-theme="blue">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <div class="schedule-card-header">
+                                <div class="schedule-icon-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20v11H2z"/><path d="M8 21l4-7 4 7"/><line x1="6" y1="21" x2="18" y2="21"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/><path d="M12 9h6m-4 3h4"/></svg>
+                                </div>
+                                <div class="schedule-header-meta">
+                                    <span class="schedule-day-badge day-2">DAY 2 • 29 JAN</span>
+                                    <span class="schedule-time">10:00 AM</span>
+                                </div>
+                            </div>
+                            <div class="schedule-title">Tech-Forum</div>
+                            <div class="schedule-tagline">National Seminar Contest</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Seminar Hall
+                            </div>
+                            <a href="events.html?event=tech-forum" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="timeline-item right"><div class="timeline-dot"></div><div class="schedule-card">
-        <span class="schedule-time">Day 2 • 29 Jan • 11:30 AM</span>
-        <h3 class="schedule-title">Fame Mirror</h3>
-        <div class="schedule-venue">
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-            Main Stage
-        </div>
-    </div></div>
+                <div class="timeline-item right" data-day="day-2" data-event-id="cirqstorm" data-theme="emerald">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <div class="schedule-card-header">
+                                <div class="schedule-icon-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="5"/><line x1="15" y1="1" x2="15" y2="5"/><line x1="9" y1="19" x2="9" y2="23"/><line x1="15" y1="19" x2="15" y2="23"/><line x1="1" y1="9" x2="5" y2="9"/><line x1="1" y1="15" x2="5" y2="15"/><line x1="19" y1="9" x2="23" y2="9"/><line x1="19" y1="15" x2="23" y2="15"/></svg>
+                                </div>
+                                <div class="schedule-header-meta">
+                                    <span class="schedule-day-badge day-2">DAY 2 • 29 JAN</span>
+                                    <span class="schedule-time">10:00 AM</span>
+                                </div>
+                            </div>
+                            <div class="schedule-title">CirQStorm</div>
+                            <div class="schedule-tagline">Circuit Making Contest</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Circuits Lab
+                            </div>
+                            <a href="events.html?event=cirqstorm" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="timeline-item left"><div class="timeline-dot"></div><div class="schedule-card">
-        <span class="schedule-time">Day 2 • 29 Jan • 12:00 PM</span>
-        <h3 class="schedule-title">Bug Busters</h3>
-        <div class="schedule-venue">
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-            Software Lab 2
-        </div>
-    </div></div>
+                <div class="timeline-item left" data-day="day-2" data-event-id="fame-mirror" data-theme="rose">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <div class="schedule-card-header">
+                                <div class="schedule-icon-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="11" rx="4"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="9" x2="16" y2="9"/></svg>
+                                </div>
+                                <div class="schedule-header-meta">
+                                    <span class="schedule-day-badge day-2">DAY 2 • 29 JAN</span>
+                                    <span class="schedule-time">11:30 AM</span>
+                                </div>
+                            </div>
+                            <div class="schedule-title">Fame Mirror</div>
+                            <div class="schedule-tagline">Press Conference Imitation Contest</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Main Stage
+                            </div>
+                            <a href="events.html?event=fame-mirror" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="timeline-item right"><div class="timeline-dot"></div><div class="schedule-card">
-        <span class="schedule-time">Day 2 • 29 Jan • 01:30 PM</span>
-        <h3 class="schedule-title">SparQ</h3>
-        <div class="schedule-venue">
-            <svg class="venue-icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-            Main Stage
-        </div>
-    </div></div>
-</div>
+                <div class="timeline-item right" data-day="day-2" data-event-id="bug-busters" data-theme="rose">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <div class="schedule-card-header">
+                                <div class="schedule-icon-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><polyline points="7 9 5 11 7 13"/><polyline points="13 9 15 11 13 13"/><line x1="11" y1="8" x2="9" y2="14"/></svg>
+                                </div>
+                                <div class="schedule-header-meta">
+                                    <span class="schedule-day-badge day-2">DAY 2 • 29 JAN</span>
+                                    <span class="schedule-time">12:00 PM</span>
+                                </div>
+                            </div>
+                            <div class="schedule-title">Bug Busters</div>
+                            <div class="schedule-tagline">Debugging Contest</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Software Lab 2
+                            </div>
+                            <a href="events.html?event=bug-busters" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item left" data-day="day-2" data-event-id="sparq" data-theme="blue">
+                    <div class="timeline-branch"></div>
+                    <div class="schedule-card">
+                        <div class="schedule-card-face schedule-card-front">
+                            <div class="schedule-card-header">
+                                <div class="schedule-icon-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4a3.5 3.5 0 0 0-3.5 3.5c0 .7.2 1.4.6 2A4 4 0 0 0 4 13a4 4 0 0 0 3 3.9v.1a4 4 0 0 0 4 4c.6 0 1.2-.1 1.7-.4m1.6-16.6a3.5 3.5 0 0 1 3.5 3.5c0 .7-.2 1.4-.6 2A4 4 0 0 1 20 13a4 4 0 0 1-3 3.9v.1a4 4 0 0 1-4 4c-.6 0-1.2-.1-1.7-.4"/><path d="M12 4v16"/><path d="M8 8a2 2 0 0 1 2 2m4-2a2 2 0 0 1-2 2m-2 5a2 2 0 0 1 2 2m4-2a2 2 0 0 1-2 2"/></svg>
+                                </div>
+                                <div class="schedule-header-meta">
+                                    <span class="schedule-day-badge day-2">DAY 2 • 29 JAN</span>
+                                    <span class="schedule-time">01:30 PM</span>
+                                </div>
+                            </div>
+                            <div class="schedule-title">SparQ</div>
+                            <div class="schedule-tagline">The Grand Quiz Contest</div>
+                            <div class="schedule-venue">
+                                <svg class="venue-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                Main Stage
+                            </div>
+                            <a href="events.html?event=sparq" class="card-back-action">EXPLORE EVENT &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                </div>
 
             </div>
 
@@ -2954,7 +4235,7 @@ async function rotateSlides() {
 
         case 'slide-schedule': {
             scrollPos = -50; // Reset scroll position for timeline
-            scheduleNextSlide(20000);
+            scheduleNextSlide(35000);
             break;
         }
 
