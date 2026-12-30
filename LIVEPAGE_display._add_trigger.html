@@ -3859,18 +3859,19 @@
 
 <div id="now-playing" class="now-playing">
     <div class="np-info-content">
-        <div class="np-label">⚡ SYNAPSE LIVE TOP PICK</div>
+        <div class="np-label">⚡ TECHNOVA LIVE TOP PICK</div>
         <div id="np-song">LOADING...</div>
         <div id="np-artist">ARTIST</div>
+        <div id="npSpotifyEmbed" class="np-spotify-embed" style="margin-top: 10px; min-height: 152px;"></div>
         <div class="np-time">
-            <span style="font-family: 'Orbitron';">STATUS: PLAYING NOW</span>
+            <span style="font-family: 'Orbitron';" id="npStatusText">STATUS: 🎵 PLAYING LIVE ON TV</span>
             <span id="np-votes" style="color: var(--gold); font-weight: bold;">🏆 0 VOTES</span>
         </div>
     </div>
 
     <div class="np-qr-container">
         <div style="color:#000; font-size:0.9rem; font-weight:bold; margin-bottom:5px;">VOTE FOR NEXT</div>
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://synapse2026.github.io/vote_your_song.html" alt="Vote QR">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://technova2027.github.io/vote_your_song.html" alt="Vote QR">
         <div class="np-qr-label">SCAN ME</div>
     </div>
 </div>
@@ -4159,7 +4160,7 @@
 
         <div class="qr-card" style="margin-top: 50px;">
 
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://synapse2026.github.io/vote_your_song.html" alt="QR">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://technova2027.github.io/vote_your_song.html" alt="QR">
 
             <div class="qr-text" style="color:#000; font-family:Orbitron; font-weight:900; margin-top:10px; text-align:center;">SCAN TO VOTE</div>
 
@@ -5764,40 +5765,87 @@ setInterval(syncVolumeWithSpotify, 5000);
 
 
 
-    function checkMusicSignal() {
+    let isDjActive = false;
+    let currentDjUri = null;
 
-        fetch(`${scriptURL}?action=checkMusicSignal`).then(res => res.json()).then(data => {
+    function triggerLiveSpotifyPlayback(data) {
+        if (!data || !data.uri || data.uri === "none") return;
+        const songUri = data.uri.trim();
+        const trackId = songUri.replace('spotify:track:', '').trim();
+        if (!trackId) return;
 
-            if (data.signalTime && data.signalTime > lastSignalReceived) {
+        isDjActive = true;
+        currentDjUri = songUri;
 
-                if (lastSignalReceived !== 0) forceShowNowPlaying();
+        const songEl = document.getElementById('np-song');
+        const artistEl = document.getElementById('np-artist');
+        const votesEl = document.getElementById('np-votes');
+        const statusEl = document.getElementById('npStatusText');
 
-                lastSignalReceived = data.signalTime;
+        if (songEl) songEl.innerText = data.name || "Crowd Favorite";
+        if (artistEl) artistEl.innerText = data.artist || "Technova Crowd Pick";
+        if (votesEl) votesEl.innerText = `🏆 ${data.votes} VOTES`;
+        if (statusEl) statusEl.innerText = "STATUS: 🎵 PLAYING LIVE ON TV";
 
-            }
+        const embedContainer = document.getElementById('npSpotifyEmbed');
+        if (embedContainer) {
+            embedContainer.innerHTML = `
+                <iframe id="spotifyLivePlayer" 
+                    src="https://open.spotify.com/embed/track/${trackId}?utm_source=generator&theme=0&autoplay=1" 
+                    width="100%" 
+                    height="152" 
+                    frameBorder="0" 
+                    allowfullscreen="" 
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                    loading="lazy" 
+                    style="border-radius: 12px; border: 1px solid var(--poster-blue); margin-top: 10px;">
+                </iframe>
+            `;
+        }
 
-        });
-
-    }
-
-
-
-    function forceShowNowPlaying() {
-    fetch(`${scriptURL}?action=getTopSong`).then(res => res.json()).then(data => {
-        if (data.uri !== "none" && data.votes > 0) {
-            document.getElementById('np-song').innerText = data.name;
-            document.getElementById('np-artist').innerText = data.artist || "Music Juke Box Pick";
-            document.getElementById('np-votes').innerText = `🏆 ${data.votes} VOTES`;
-            
-            const card = document.getElementById('now-playing');
+        const card = document.getElementById('now-playing');
+        if (card) {
             card.classList.add('active');
             triggerFullConfetti();
-            
-            // Stay for 20 seconds instead of 15 to give people more time to scan
-            setTimeout(() => card.classList.remove('active'), 20000); 
+            setTimeout(() => {
+                if (card) card.classList.remove('active');
+            }, 25000);
         }
-    });
-}
+
+        fetch(`${scriptURL}?action=setMusicState&state=playing`).catch(() => {});
+        fetch(`${scriptURL}?action=resetVotes&uri=${encodeURIComponent(songUri)}`).catch(() => {});
+
+        setTimeout(() => {
+            isDjActive = false;
+            fetch(`${scriptURL}?action=setMusicState&state=idle`).catch(() => {});
+        }, 150000);
+    }
+
+    function checkMusicSignal() {
+        fetch(`${scriptURL}?action=checkMusicSignal`).then(res => res.json()).then(data => {
+            if (data.signalTime && data.signalTime > lastSignalReceived) {
+                if (lastSignalReceived !== 0) forceShowNowPlaying();
+                lastSignalReceived = data.signalTime;
+            }
+        });
+    }
+
+    function forceShowNowPlaying() {
+        fetch(`${scriptURL}?action=getTopSong`).then(res => res.json()).then(data => {
+            if (data.uri !== "none" && data.votes > 0) {
+                triggerLiveSpotifyPlayback(data);
+            }
+        }).catch(err => console.warn("Error in forceShowNowPlaying:", err));
+    }
+
+    function checkAutonomousDJEngine() {
+        if (isDjActive) return;
+        fetch(`${scriptURL}?action=getTopSong`).then(res => res.json()).then(data => {
+            if (data && data.uri && data.uri !== "none" && data.votes > 0) {
+                triggerLiveSpotifyPlayback(data);
+            }
+        }).catch(err => console.warn("Autonomous DJ poll error:", err));
+    }
 
 
 
@@ -6436,6 +6484,7 @@ const slides = [
     setInterval(fetchLiveData, 10000);
 
     setInterval(checkMusicSignal, 3000);
+    setInterval(checkAutonomousDJEngine, 25000);
 
    // Remove the old setInterval(rotateSlides, 25000);
 

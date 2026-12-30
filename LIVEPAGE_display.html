@@ -4546,8 +4546,9 @@
             <span class="viz-bar"></span><span class="viz-bar"></span><span class="viz-bar"></span><span class="viz-bar"></span>
             <span class="viz-bar"></span><span class="viz-bar"></span><span class="viz-bar"></span><span class="viz-bar"></span>
         </div>
+        <div id="npSpotifyEmbed" class="np-spotify-embed" style="margin-top: 10px; min-height: 152px;"></div>
         <div class="np-time">
-            <span style="font-family: 'Orbitron';">STATUS: PLAYING NOW</span>
+            <span style="font-family: 'Orbitron';" id="npStatusText">STATUS: 🎵 PLAYING LIVE ON TV</span>
             <span id="np-votes" style="color: var(--gold); font-weight: bold;">🏆 0 VOTES</span>
         </div>
     </div>
@@ -6419,40 +6420,92 @@ setInterval(syncVolumeWithSpotify, 5000);
 
 
 
-    function checkMusicSignal() {
+    let isDjActive = false;
+    let currentDjUri = null;
 
-        fetch(`${scriptURL}?action=checkMusicSignal`).then(res => res.json()).then(data => {
+    function triggerLiveSpotifyPlayback(data) {
+        if (!data || !data.uri || data.uri === "none") return;
+        const songUri = data.uri.trim();
+        const trackId = songUri.replace('spotify:track:', '').trim();
+        if (!trackId) return;
 
-            if (data.signalTime && data.signalTime > lastSignalReceived) {
+        isDjActive = true;
+        currentDjUri = songUri;
 
-                if (lastSignalReceived !== 0) forceShowNowPlaying();
+        const songEl = document.getElementById('np-song');
+        const artistEl = document.getElementById('np-artist');
+        const votesEl = document.getElementById('np-votes');
+        const statusEl = document.getElementById('npStatusText');
 
-                lastSignalReceived = data.signalTime;
+        if (songEl) songEl.innerText = data.name || "Crowd Favorite";
+        if (artistEl) artistEl.innerText = data.artist || "Technova Crowd Pick";
+        if (votesEl) votesEl.innerText = `🏆 ${data.votes} VOTES`;
+        if (statusEl) statusEl.innerText = "STATUS: 🎵 PLAYING LIVE ON TV";
 
-            }
+        // Inject Spotify Embed Player for direct TV audio output
+        const embedContainer = document.getElementById('npSpotifyEmbed');
+        if (embedContainer) {
+            embedContainer.innerHTML = `
+                <iframe id="spotifyLivePlayer" 
+                    src="https://open.spotify.com/embed/track/${trackId}?utm_source=generator&theme=0&autoplay=1" 
+                    width="100%" 
+                    height="152" 
+                    frameBorder="0" 
+                    allowfullscreen="" 
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                    loading="lazy" 
+                    style="border-radius: 12px; border: 1px solid var(--poster-blue); margin-top: 10px;">
+                </iframe>
+            `;
+        }
 
-        });
-
-    }
-
-
-
-    function forceShowNowPlaying() {
-    fetch(`${scriptURL}?action=getTopSong`).then(res => res.json()).then(data => {
-        if (data.uri !== "none" && data.votes > 0) {
-            document.getElementById('np-song').innerText = data.name;
-            document.getElementById('np-artist').innerText = data.artist || "Music Juke Box Pick";
-            document.getElementById('np-votes').innerText = `🏆 ${data.votes} VOTES`;
-            
-            const card = document.getElementById('now-playing');
+        const card = document.getElementById('now-playing');
+        if (card) {
             card.classList.add('active');
             triggerFullConfetti();
-            
-            // Stay for 20 seconds instead of 15 to give people more time to scan
-            setTimeout(() => card.classList.remove('active'), 20000); 
+            // Keep banner on screen for 25s, then slide out while audio continues playing in the background
+            setTimeout(() => {
+                if (card) card.classList.remove('active');
+            }, 25000);
         }
-    });
-}
+
+        // Notify backend of playing state and reset votes for this track in Google Sheets so next round can start
+        fetch(`${scriptURL}?action=setMusicState&state=playing`).catch(() => {});
+        fetch(`${scriptURL}?action=resetVotes&uri=${encodeURIComponent(songUri)}`).catch(() => {});
+
+        // 2.5 minutes (150 seconds) song cycle duration before unlocking next song winner
+        setTimeout(() => {
+            isDjActive = false;
+            fetch(`${scriptURL}?action=setMusicState&state=idle`).catch(() => {});
+        }, 150000);
+    }
+
+    function checkMusicSignal() {
+        fetch(`${scriptURL}?action=checkMusicSignal`).then(res => res.json()).then(data => {
+            if (data.signalTime && data.signalTime > lastSignalReceived) {
+                if (lastSignalReceived !== 0) forceShowNowPlaying();
+                lastSignalReceived = data.signalTime;
+            }
+        });
+    }
+
+    function forceShowNowPlaying() {
+        fetch(`${scriptURL}?action=getTopSong`).then(res => res.json()).then(data => {
+            if (data.uri !== "none" && data.votes > 0) {
+                triggerLiveSpotifyPlayback(data);
+            }
+        }).catch(err => console.warn("Error in forceShowNowPlaying:", err));
+    }
+
+    // Autonomous Crowd DJ Engine: Automatically plays crowd vote winner directly from browser without needing any laptop Python script
+    function checkAutonomousDJEngine() {
+        if (isDjActive) return;
+        fetch(`${scriptURL}?action=getTopSong`).then(res => res.json()).then(data => {
+            if (data && data.uri && data.uri !== "none" && data.votes > 0) {
+                triggerLiveSpotifyPlayback(data);
+            }
+        }).catch(err => console.warn("Autonomous DJ poll error:", err));
+    }
 
 
 
@@ -7149,6 +7202,7 @@ async function rotateSlides() {
 fetchLiveData();
 setInterval(fetchLiveData, 10000);
 setInterval(checkMusicSignal, 3000);
+setInterval(checkAutonomousDJEngine, 25000);
 
 // Kick off slide sequence
 scheduleNextSlide(25000);
