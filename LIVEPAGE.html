@@ -1420,51 +1420,153 @@
         flex-shrink: 0;
     }
 
-    .status-badge {
+        .status-badge {
         font-family: 'Orbitron', sans-serif;
-        padding: 10px 22px;
-        border-radius: 8px;
-        font-size: 1.22rem;
+        padding: 10px 24px;
+        border-radius: 10px;
+        font-size: 1.15rem;
         text-align: center;
         font-weight: 900;
-        letter-spacing: 1.2px;
+        letter-spacing: 1.5px;
         width: auto;
-        min-width: 230px;
+        min-width: 235px;
         box-sizing: border-box;
         white-space: nowrap;
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        gap: 10px;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        transition: all 0.3s ease;
     }
 
+    /* Top Laser Scanning Beam */
+    .status-badge::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 60%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #ffffff, transparent);
+        animation: badgeLaserScan 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        opacity: 0.85;
+    }
+
+    @keyframes badgeLaserScan {
+        0% { left: -100%; opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { left: 160%; opacity: 0; }
+    }
+
+    /* Pulsing Beacon Radar Dot */
+    .status-beacon-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+        position: relative;
+        flex-shrink: 0;
+    }
+
+    .status-beacon-dot::after {
+        content: "";
+        position: absolute;
+        top: -3px; left: -3px; right: -3px; bottom: -3px;
+        border-radius: 50%;
+        border: 1.5px solid currentColor;
+        animation: radarPing 2s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+        opacity: 0;
+    }
+
+    @keyframes radarPing {
+        0% { transform: scale(0.8); opacity: 1; }
+        70% { transform: scale(2.2); opacity: 0; }
+        100% { transform: scale(2.4); opacity: 0; }
+    }
+
+    /* 1. SCHEDULED (Warm Amber Gold HUD Glow) */
     .status-scheduled {
         color: #ffd700;
-        border: 1.5px solid #ffd700;
-        background: rgba(255, 215, 0, 0.1);
-        box-shadow: 0 0 15px rgba(255, 215, 0, 0.25);
+        border: 1.5px solid rgba(255, 215, 0, 0.65);
+        background: radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.22) 0%, transparent 75%),
+                    linear-gradient(135deg, rgba(28, 22, 4, 0.92) 0%, rgba(14, 10, 2, 0.96) 100%);
+        box-shadow: 0 0 25px rgba(255, 215, 0, 0.35), inset 0 0 15px rgba(255, 215, 0, 0.14);
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+        animation: badgeGlowAmber 3s ease-in-out infinite alternate;
+    }
+    .status-scheduled .status-beacon-dot {
+        background: #ffd700;
+        box-shadow: 0 0 10px #ffd700;
+        color: #ffd700;
+    }
+    @keyframes badgeGlowAmber {
+        0% { box-shadow: 0 0 18px rgba(255, 215, 0, 0.25), inset 0 0 10px rgba(255, 215, 0, 0.1); }
+        100% { box-shadow: 0 0 32px rgba(255, 215, 0, 0.5), inset 0 0 20px rgba(255, 215, 0, 0.22); }
     }
 
+    /* 2. ENTRY STARTED (Electric Cyan Live HUD) */
     .status-entry {
-        color: var(--poster-blue);
-        border: 1.5px solid var(--poster-blue);
-        background: rgba(31, 193, 209, 0.1);
-        animation: blink 2s infinite;
+        color: #00f0ff;
+        border: 1.5px solid rgba(0, 240, 255, 0.75);
+        background: radial-gradient(circle at 20% 50%, rgba(0, 240, 255, 0.25) 0%, transparent 75%),
+                    linear-gradient(135deg, rgba(2, 24, 38, 0.92) 0%, rgba(2, 12, 22, 0.96) 100%);
+        box-shadow: 0 0 30px rgba(0, 240, 255, 0.42), inset 0 0 18px rgba(0, 240, 255, 0.18);
+        text-shadow: 0 0 12px rgba(0, 240, 255, 0.9);
+        animation: badgeGlowCyan 2.2s ease-in-out infinite alternate;
+    }
+    .status-entry .status-beacon-dot {
+        background: #00f0ff;
+        box-shadow: 0 0 12px #00f0ff;
+        color: #00f0ff;
+    }
+    @keyframes badgeGlowCyan {
+        0% { box-shadow: 0 0 20px rgba(0, 240, 255, 0.3), inset 0 0 12px rgba(0, 240, 255, 0.12); }
+        100% { box-shadow: 0 0 38px rgba(0, 240, 255, 0.6), inset 0 0 22px rgba(0, 240, 255, 0.28); }
     }
 
+    /* 3. EVENT ONGOING (High-Octane Magenta/Hot Pink HUD) */
     .status-ongoing {
-        color: var(--poster-pink);
-        border: 1.5px solid var(--poster-pink);
-        background: rgba(209, 31, 183, 0.1);
-        animation: blink 1s infinite;
-        text-shadow: 0 0 8px var(--poster-pink);
-        box-shadow: 0 0 15px rgba(209, 31, 183, 0.3);
+        color: #ff007f;
+        border: 1.5px solid rgba(255, 0, 127, 0.85);
+        background: radial-gradient(circle at 20% 50%, rgba(255, 0, 127, 0.28) 0%, transparent 75%),
+                    linear-gradient(135deg, rgba(38, 2, 22, 0.92) 0%, rgba(20, 2, 12, 0.96) 100%);
+        box-shadow: 0 0 35px rgba(255, 0, 127, 0.5), inset 0 0 20px rgba(255, 0, 127, 0.22);
+        text-shadow: 0 0 14px rgba(255, 0, 127, 0.95);
+        animation: badgeGlowMagenta 1.8s ease-in-out infinite alternate;
+    }
+    .status-ongoing .status-beacon-dot {
+        background: #ff007f;
+        box-shadow: 0 0 12px #ff007f;
+        color: #ff007f;
+    }
+    @keyframes badgeGlowMagenta {
+        0% { box-shadow: 0 0 22px rgba(255, 0, 127, 0.35), inset 0 0 14px rgba(255, 0, 127, 0.15); }
+        100% { box-shadow: 0 0 42px rgba(255, 0, 127, 0.7), inset 0 0 25px rgba(255, 0, 127, 0.35); }
     }
 
+    /* 4. WINNER ANNOUNCED (Champion Pure Gold HUD) */
     .status-completed {
-        color: var(--gold);
-        border: 1.5px solid var(--gold);
-        background: rgba(255, 234, 0, 0.12);
-        box-shadow: 0 0 15px rgba(255, 234, 0, 0.25);
+        color: #ffe600;
+        border: 1.5px solid rgba(255, 230, 0, 0.75);
+        background: radial-gradient(circle at 20% 50%, rgba(255, 230, 0, 0.24) 0%, transparent 75%),
+                    linear-gradient(135deg, rgba(32, 28, 2, 0.92) 0%, rgba(16, 14, 2, 0.96) 100%);
+        box-shadow: 0 0 30px rgba(255, 230, 0, 0.42), inset 0 0 18px rgba(255, 230, 0, 0.18);
+        text-shadow: 0 0 12px rgba(255, 230, 0, 0.9);
+        animation: badgeGlowGold 2.5s ease-in-out infinite alternate;
+    }
+    .status-completed .status-beacon-dot {
+        background: #ffe600;
+        box-shadow: 0 0 12px #ffe600;
+        color: #ffe600;
+    }
+    @keyframes badgeGlowGold {
+        0% { box-shadow: 0 0 20px rgba(255, 230, 0, 0.3), inset 0 0 12px rgba(255, 230, 0, 0.12); }
+        100% { box-shadow: 0 0 38px rgba(255, 230, 0, 0.6), inset 0 0 22px rgba(255, 230, 0, 0.28); }
     }
 
     .activity-scroller {
@@ -4105,7 +4207,7 @@ function fetchLiveData() {
 
                 if (evt.completed) {
                     rowClass = 'row-completed';
-                    statusHtml = '<div class="status-badge status-completed">WINNER ANNOUNCED</div>';
+                    statusHtml = '<div class="status-badge status-completed"><span class="status-beacon-dot"></span>WINNER ANNOUNCED</div>';
                     const winners = cachedData?.winnerDetails?.filter(w => w.toLowerCase().includes(evt.name.toLowerCase())) || [];
                     activityHtml = winners.length > 0 
                         ? `🏆 WINNER: ${winners.join(" • ")}` 
@@ -4113,19 +4215,19 @@ function fetchLiveData() {
                 } 
                 else if (evt.started) {
                     rowClass = 'row-ongoing';
-                    statusHtml = '<div class="status-badge status-ongoing">EVENT ONGOING</div>';
+                    statusHtml = '<div class="status-badge status-ongoing"><span class="status-beacon-dot"></span>EVENT ONGOING</div>';
                     const checkins = evt.attendees && evt.attendees.length > 0 ? ` • PARTICIPANTS: ${evt.attendees.join(" • ")}` : '';
                     activityHtml = `⚡ EVENT ONGOING • VENUE: ${evt.venue.toUpperCase()}${checkins}`;
                 }
                 else if (evt.entry) {
                     rowClass = 'row-entry';
-                    statusHtml = '<div class="status-badge status-entry">ENTRY STARTED</div>';
+                    statusHtml = '<div class="status-badge status-entry"><span class="status-beacon-dot"></span>ENTRY STARTED</div>';
                     const checkins = evt.attendees && evt.attendees.length > 0 ? ` • CHECK-INS: ${evt.attendees.join(" • ")}` : ' • PLEASE REPORT WITH QR PASS';
                     activityHtml = `🟢 ENTRY STARTED • VENUE: ${evt.venue.toUpperCase()}${checkins}`;
                 }
                 else {
                     rowClass = 'row-scheduled';
-                    statusHtml = '<div class="status-badge status-scheduled">SCHEDULED</div>';
+                    statusHtml = '<div class="status-badge status-scheduled"><span class="status-beacon-dot"></span>SCHEDULED</div>';
                     activityHtml = `SCHEDULED AT ${evt.time} • VENUE: ${evt.venue.toUpperCase()} (${evt.day}) • PREPARING FOR ENTRY`;
                 }
 
