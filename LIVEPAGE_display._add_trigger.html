@@ -2412,6 +2412,680 @@
     color: #fff;
     text-align: center;
 }
+/* ==========================================================================
+       DEDICATED SLIDE: FESTIVAL NEXUS & SPLIT-FLAP COUNTDOWN HERO
+       ========================================================================== */
+    body:has(#slide-nexus.active) .stats-overlay {
+        opacity: 0 !important;
+        pointer-events: none !important;
+        transition: opacity 0.4s ease;
+    }
+
+    #slide-nexus {
+        padding: 40px 60px 30px;
+        overflow: hidden;
+    }
+
+    .nexus-live-stage {
+        display: grid;
+        grid-template-columns: 820px 1fr;
+        gap: 50px;
+        width: 100%;
+        height: 100%;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* LEFT WING: COUNTDOWN HERO */
+    .nexus-hero-wing {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 16px;
+        position: relative;
+        z-index: 5;
+    }
+
+    .nexus-college-presents {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 1.15rem;
+        letter-spacing: 3px;
+        color: #a2b4c7;
+        text-transform: uppercase;
+        line-height: 1.4;
+    }
+    .nexus-presents-sub {
+        color: var(--poster-mint);
+        font-weight: bold;
+        font-size: 1.25rem;
+        letter-spacing: 4px;
+        text-shadow: 0 0 10px rgba(0, 255, 136, 0.6);
+    }
+
+    .nexus-national-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 22px;
+        border-radius: 25px;
+        background: rgba(0, 229, 255, 0.12);
+        border: 1.5px solid rgba(0, 229, 255, 0.65);
+        color: #00f0ff;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.98rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        box-shadow: 0 0 22px rgba(0, 229, 255, 0.35);
+        text-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
+    }
+
+    .nexus-glitch-title {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 4.4rem;
+        font-weight: 900;
+        color: #ffffff;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        margin: 0;
+        line-height: 1.1;
+        text-shadow: 0 0 25px rgba(0, 229, 255, 0.6), 0 0 55px rgba(0, 229, 255, 0.3);
+    }
+    .neon-text-cyan {
+        background: linear-gradient(135deg, #00e5ff 0%, #00ff88 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .nexus-date-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #ffd700;
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 1.25rem;
+        letter-spacing: 2.5px;
+        padding: 7px 22px;
+        background: rgba(255, 215, 0, 0.1);
+        border: 1.5px solid rgba(255, 215, 0, 0.55);
+        border-radius: 8px;
+        box-shadow: 0 0 18px rgba(255, 215, 0, 0.25);
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+    }
+
+    /* 3D Split-Flap Countdown Box */
+    .nexus-countdown-board {
+        border: 2px solid rgba(0, 229, 255, 0.45);
+        border-radius: 16px;
+        padding: 18px 24px 16px;
+        background: rgba(5, 12, 24, 0.88);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85),
+                    0 0 25px rgba(0, 229, 255, 0.2),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        margin-top: 6px;
+    }
+    .nexus-countdown-label-bar {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 0.82rem;
+        letter-spacing: 2px;
+        color: #8da2b5;
+        text-align: center;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+        padding-bottom: 6px;
+    }
+
+    .airport-flaps-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+    .airport-unit {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* 3D Split-Flap Card */
+    #slide-nexus .split-card {
+        position: relative;
+        width: 82px;
+        height: 126px;
+        perspective: 700px;
+        border-radius: 8px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 229, 255, 0.15);
+    }
+
+    #slide-nexus .flap {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 50%;
+        overflow: hidden;
+        box-sizing: border-box;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+    }
+
+    #slide-nexus .flap-content {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 200%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Bebas Neue', 'Share Tech Mono', sans-serif;
+        font-size: 5.2rem;
+        font-weight: 700;
+        line-height: 1;
+        color: #00ff88;
+        text-shadow: 0 0 10px rgba(0, 255, 136, 0.9), 
+                     0 0 20px rgba(0, 255, 136, 0.5), 
+                     0 0 35px rgba(0, 229, 255, 0.35);
+        letter-spacing: 2px;
+        pointer-events: none;
+        user-select: none;
+    }
+
+    #slide-nexus .flap.top-base {
+        top: 0;
+        background: linear-gradient(180deg, #222b3b 0%, #171e29 70%, #11161f 100%);
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        border: 1px solid rgba(0, 229, 255, 0.4);
+        border-bottom: none;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -3px 6px rgba(0, 0, 0, 0.4);
+    }
+    #slide-nexus .flap.top-base .flap-content { top: 0; }
+
+    #slide-nexus .flap.bottom-base {
+        top: 50%;
+        background: linear-gradient(180deg, #0c1017 0%, #121822 40%, #1a222f 100%);
+        border-bottom-left-radius: 8px;
+        border-bottom-right-radius: 8px;
+        border: 1px solid rgba(0, 229, 255, 0.4);
+        border-top: none;
+        box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+    }
+    #slide-nexus .flap.bottom-base .flap-content { top: -100%; }
+
+    #slide-nexus .split-leaf {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 50%;
+        transform-origin: bottom center;
+        transform-style: preserve-3d;
+        z-index: 10;
+        display: none;
+    }
+
+    #slide-nexus .split-leaf.flipping {
+        display: block;
+        animation: flipDownward 0.52s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+
+    #slide-nexus .leaf-face {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        box-sizing: border-box;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+    }
+
+    #slide-nexus .leaf-face.front {
+        background: linear-gradient(180deg, #222b3b 0%, #171e29 70%, #11161f 100%);
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        border: 1px solid rgba(0, 229, 255, 0.45);
+        border-bottom: none;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+    #slide-nexus .leaf-face.front .flap-content { top: 0; }
+
+    #slide-nexus .leaf-face.front::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.85) 100%);
+        opacity: 0;
+        pointer-events: none;
+    }
+    #slide-nexus .split-leaf.flipping .leaf-face.front::after {
+        animation: frontShade 0.52s ease-in forwards;
+    }
+
+    #slide-nexus .leaf-face.back {
+        background: linear-gradient(180deg, #0c1017 0%, #121822 40%, #1a222f 100%);
+        border-bottom-left-radius: 8px;
+        border-bottom-right-radius: 8px;
+        border: 1px solid rgba(0, 229, 255, 0.45);
+        border-top: none;
+        transform: rotateX(180deg);
+        box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.5);
+    }
+    #slide-nexus .leaf-face.back .flap-content { top: -100%; }
+
+    @keyframes flipDownward {
+        0% { transform: rotateX(0deg); }
+        45% { transform: rotateX(-90deg); filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.95)); }
+        76% { transform: rotateX(-186deg); }
+        88% { transform: rotateX(-177deg); }
+        100% { transform: rotateX(-180deg); }
+    }
+    @keyframes frontShade {
+        0% { opacity: 0; }
+        50% { opacity: 0.9; }
+        100% { opacity: 1; }
+    }
+
+    #slide-nexus .split-slit {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        height: 1.5px;
+        background: #020508;
+        transform: translateY(-50%);
+        z-index: 20;
+        box-shadow: 0 -0.5px 0.5px rgba(255, 255, 255, 0.1), 0 0.5px 1.5px rgba(0, 0, 0, 0.95);
+    }
+
+    #slide-nexus .hinge-pin {
+        position: absolute;
+        top: 50%;
+        width: 4px;
+        height: 10px;
+        background: #06090e;
+        border: 1px solid rgba(0, 229, 255, 0.4);
+        border-radius: 2px;
+        transform: translateY(-50%);
+        z-index: 25;
+    }
+    #slide-nexus .hinge-pin.left { left: -2px; }
+    #slide-nexus .hinge-pin.right { right: -2px; }
+
+    #slide-nexus .airport-sep {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 3.6rem;
+        font-weight: 700;
+        color: #00ff88;
+        text-shadow: 0 0 12px rgba(0, 255, 136, 0.8);
+        padding: 0 2px;
+        line-height: 1;
+        margin-top: -24px;
+    }
+
+    #slide-nexus .airport-label {
+        margin-top: 8px;
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 0.85rem;
+        color: #8da2b5;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-weight: bold;
+    }
+
+    /* RIGHT WING: 3D UNIVERSAL ORBIT & AI BRAIN NEXUS */
+    .nexus-orbit-wing {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        z-index: 5;
+        height: 100%;
+    }
+
+    #slide-nexus .nexus-orbit-arena {
+        position: relative;
+        width: 100%;
+        max-width: 950px;
+        height: 520px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        perspective: 1200px;
+        transform-style: preserve-3d;
+        margin: 0 auto;
+        z-index: 10;
+    }
+
+    #slide-nexus .nexus-orbital-rings-system {
+        position: absolute;
+        top: 50%; left: 50%;
+        width: 760px; height: 310px;
+        transform: translate(-50%, -50%) rotateX(68deg) rotateZ(-12deg);
+        transform-style: preserve-3d;
+        pointer-events: none;
+        z-index: 4;
+    }
+    #slide-nexus .nexus-orbital-rings-system .orbital-ring {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+    #slide-nexus .orbital-ring-primary {
+        width: 100%; height: 100%;
+        border: 2px dashed rgba(0, 229, 255, 0.38);
+        box-shadow: 0 0 30px rgba(0, 229, 255, 0.25), inset 0 0 30px rgba(176, 38, 255, 0.2);
+        animation: ringSpinForward 28s linear infinite;
+    }
+    #slide-nexus .orbital-ring-secondary {
+        width: 86%; height: 86%;
+        border: 1px solid rgba(176, 38, 255, 0.3);
+        box-shadow: 0 0 20px rgba(176, 38, 255, 0.2);
+        animation: ringSpinReverse 20s linear infinite;
+    }
+    #slide-nexus .orbital-horizon-glow {
+        position: absolute;
+        top: 50%; left: 50%;
+        width: 90%; height: 40px;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(ellipse at center, rgba(0, 229, 255, 0.3) 0%, rgba(176, 38, 255, 0.15) 50%, transparent 80%);
+        filter: blur(15px);
+    }
+
+    /* Central 3D Glowing Cyber Brain Core */
+    #slide-nexus .nexus-brain-centerpiece {
+        position: absolute;
+        top: 48%; left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        transform-style: preserve-3d;
+    }
+    #slide-nexus .brain-ambient-halo {
+        position: absolute;
+        top: 50%; left: 50%;
+        width: 520px; height: 520px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(0, 229, 255, 0.48) 0%, rgba(176, 38, 255, 0.38) 38%, rgba(0, 255, 136, 0.18) 58%, transparent 72%);
+        filter: blur(48px);
+        animation: brainHaloBreathing 4.5s ease-in-out infinite alternate;
+        z-index: 1;
+        pointer-events: none;
+    }
+    #slide-nexus .brain-hud-reticle {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        pointer-events: none;
+        transform-style: preserve-3d;
+        z-index: 2;
+    }
+    #slide-nexus .brain-hud-reticle.reticle-outer {
+        width: 480px; height: 480px;
+        border: 1.5px dashed rgba(0, 229, 255, 0.35);
+        box-shadow: 0 0 28px rgba(0, 229, 255, 0.22);
+        animation: reticleSpinCW 32s linear infinite;
+    }
+    #slide-nexus .brain-hud-reticle.reticle-inner {
+        width: 390px; height: 390px;
+        border: 1px dotted rgba(176, 38, 255, 0.45);
+        box-shadow: 0 0 22px rgba(176, 38, 255, 0.22);
+        animation: reticleSpinCCW 22s linear infinite;
+    }
+
+    #slide-nexus .brain-electric-wave {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        width: 370px; height: 370px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 2;
+    }
+    #slide-nexus .brain-electric-wave.wave-1 {
+        border: 1.5px solid rgba(0, 229, 255, 0.72);
+        box-shadow: 0 0 35px rgba(0, 229, 255, 0.55);
+        animation: electricShockwave 3.4s cubic-bezier(0.12, 0.72, 0.2, 1) infinite;
+    }
+    #slide-nexus .brain-electric-wave.wave-2 {
+        border: 1.5px solid rgba(176, 38, 255, 0.65);
+        box-shadow: 0 0 32px rgba(176, 38, 255, 0.5);
+        animation: electricShockwave 3.4s cubic-bezier(0.12, 0.72, 0.2, 1) infinite 1.15s;
+    }
+    #slide-nexus .brain-electric-wave.wave-3 {
+        border: 1.5px solid rgba(0, 255, 136, 0.6);
+        box-shadow: 0 0 30px rgba(0, 255, 136, 0.45);
+        animation: electricShockwave 3.4s cubic-bezier(0.12, 0.72, 0.2, 1) infinite 2.3s;
+    }
+
+    #slide-nexus .brain-lightning-canvas {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        width: 520px; height: 520px;
+        pointer-events: none;
+        z-index: 4;
+    }
+
+    #slide-nexus .brain-visual-container {
+        position: relative;
+        width: 440px;
+        max-width: 80vw;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 5;
+        transform-style: preserve-3d;
+        will-change: transform;
+        transition: transform 0.15s cubic-bezier(0.1, 0.8, 0.2, 1);
+    }
+    #slide-nexus .nexus-brain-image {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        display: block;
+        mask-image: radial-gradient(circle at 50% 50%, #000 25%, transparent 68%);
+        -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 25%, transparent 68%);
+        mix-blend-mode: screen;
+        filter: drop-shadow(0 0 40px rgba(0, 229, 255, 0.95)) 
+                drop-shadow(0 0 85px rgba(176, 38, 255, 0.75))
+                drop-shadow(0 0 135px rgba(0, 255, 136, 0.45));
+    }
+    #slide-nexus .brain-laser-scanline {
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, transparent 0%, rgba(0, 229, 255, 0.8) 25%, #ffffff 50%, rgba(176, 38, 255, 0.8) 75%, transparent 100%);
+        box-shadow: 0 0 18px #00e5ff, 0 0 35px #00e5ff;
+        opacity: 0.85;
+        animation: laserScanSweep 3.2s ease-in-out infinite;
+        pointer-events: none;
+    }
+    #slide-nexus .brain-ion-glow {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at 50% 45%, rgba(0, 229, 255, 0.22) 0%, rgba(176, 38, 255, 0.16) 45%, transparent 70%);
+        mix-blend-mode: screen;
+        pointer-events: none;
+        animation: ionPulse 2.8s ease-in-out infinite alternate;
+    }
+    #slide-nexus .brain-status-pill {
+        margin-top: 10px;
+        background: rgba(4, 12, 24, 0.9);
+        border: 1px solid rgba(0, 229, 255, 0.5);
+        padding: 4px 14px;
+        border-radius: 20px;
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 0.72rem;
+        letter-spacing: 1.5px;
+        color: #00e5ff;
+        box-shadow: 0 0 15px rgba(0, 229, 255, 0.35);
+        backdrop-filter: blur(8px);
+        z-index: 6;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    /* 5 Circulating 3D Orbit Nodes */
+    #slide-nexus .nexus-orbit-carousel {
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        width: 100%; height: 100%;
+        pointer-events: none;
+        transform-style: preserve-3d;
+    }
+    #slide-nexus .nexus-orbit-card {
+        position: absolute;
+        top: 50%; left: 50%;
+        width: 140px;
+        transform-style: preserve-3d;
+        will-change: transform, opacity, z-index;
+        cursor: pointer;
+        pointer-events: auto;
+        user-select: none;
+    }
+    #slide-nexus .nexus-capsule-glass {
+        position: relative;
+        padding: 8px 4px;
+        text-align: center;
+        transition: transform 0.3s ease;
+    }
+    #slide-nexus .nexus-orbit-card:hover .nexus-capsule-glass,
+    #slide-nexus .nexus-orbit-card.is-front-node .nexus-capsule-glass {
+        transform: scale(1.12);
+    }
+    #slide-nexus .capsule-icon-glow {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        margin-bottom: 5px;
+        position: relative;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    #slide-nexus .capsule-icon-glow.icon-gold {
+        background: radial-gradient(circle, rgba(255, 184, 0, 0.3) 0%, rgba(255, 184, 0, 0.05) 70%);
+        border: 1px solid rgba(255, 184, 0, 0.6);
+        color: #ffb800;
+        box-shadow: 0 0 16px rgba(255, 184, 0, 0.5);
+    }
+    #slide-nexus .capsule-icon-glow.icon-green {
+        background: radial-gradient(circle, rgba(0, 255, 136, 0.3) 0%, rgba(0, 255, 136, 0.05) 70%);
+        border: 1px solid rgba(0, 255, 136, 0.6);
+        color: #00ff88;
+        box-shadow: 0 0 16px rgba(0, 255, 136, 0.5);
+    }
+    #slide-nexus .capsule-icon-glow.icon-cyan {
+        background: radial-gradient(circle, rgba(0, 229, 255, 0.3) 0%, rgba(0, 229, 255, 0.05) 70%);
+        border: 1px solid rgba(0, 229, 255, 0.6);
+        color: #00e5ff;
+        box-shadow: 0 0 16px rgba(0, 229, 255, 0.5);
+    }
+    #slide-nexus .capsule-icon-glow.icon-purple {
+        background: radial-gradient(circle, rgba(176, 38, 255, 0.3) 0%, rgba(176, 38, 255, 0.05) 70%);
+        border: 1px solid rgba(176, 38, 255, 0.6);
+        color: #b026ff;
+        box-shadow: 0 0 16px rgba(176, 38, 255, 0.5);
+    }
+    #slide-nexus .capsule-icon-glow.icon-pink {
+        background: radial-gradient(circle, rgba(255, 42, 109, 0.3) 0%, rgba(255, 42, 109, 0.05) 70%);
+        border: 1px solid rgba(255, 42, 109, 0.6);
+        color: #ff2a6d;
+        box-shadow: 0 0 16px rgba(255, 42, 109, 0.5);
+    }
+    #slide-nexus .metric-hud-icon {
+        font-size: 1.4rem;
+        display: inline-block;
+    }
+    #slide-nexus .metric-hud-num {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.32rem !important;
+        font-weight: 800;
+        color: #ffffff;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 14px rgba(0, 229, 255, 0.7);
+        letter-spacing: 0.5px;
+        line-height: 1.15;
+        margin: 2px 0 3px;
+    }
+    #slide-nexus .metric-hud-title {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 0.72rem;
+        color: #cbd5e1;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        font-weight: 600;
+        white-space: nowrap;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Telemetry Navigation Buttons */
+    #slide-nexus .nexus-nav-bar {
+        position: relative;
+        z-index: 15;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        max-width: 820px;
+        margin-top: 10px;
+    }
+    #slide-nexus .nexus-nav-btn {
+        background: rgba(6, 16, 30, 0.85);
+        border: 1px solid rgba(0, 229, 255, 0.3);
+        color: #8da2b5;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        padding: 7px 16px;
+        border-radius: 25px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        backdrop-filter: blur(8px);
+        text-transform: uppercase;
+    }
+    #slide-nexus .nexus-nav-btn.active,
+    #slide-nexus .nexus-nav-btn:hover {
+        background: rgba(0, 229, 255, 0.18);
+        border-color: #00e5ff;
+        color: #00e5ff;
+        box-shadow: 0 0 20px rgba(0, 229, 255, 0.45);
+    }
+
+    @media (max-width: 1024px) {
+        .nexus-live-stage {
+            grid-template-columns: 1fr;
+            gap: 30px;
+            overflow-y: auto;
+        }
+        #slide-nexus .nexus-orbit-arena {
+            height: 420px;
+        }
+    }
+
+
 </style>
 
 
@@ -3235,7 +3909,221 @@
 
         </div>
 
-        <div class="slide active" id="slide-status">
+        <!-- DEDICATED SLIDE: TECHNOVA COUNTDOWN HERO & 3D AI NEURAL BRAIN NEXUS -->
+    <div class="slide active" id="slide-nexus">
+        <div class="nexus-live-stage">
+            <!-- LEFT WING: NATIONAL LEVEL TECH FEST COUNTDOWN HERO -->
+            <div class="nexus-hero-wing">
+                <div class="nexus-college-presents">
+                    EKNM Govt Polytechnic College Thrikkarippur <br>
+                    <span class="nexus-presents-sub">PRESENTS</span>
+                </div>
+
+                <div class="nexus-national-badge">
+                    <span class="status-beacon-dot"></span>
+                    <span class="badge-text">⚡ NATIONAL LEVEL TECH FEST</span>
+                </div>
+
+                <h1 class="nexus-glitch-title">TECHNOVA <span class="neon-text-cyan">3.0</span></h1>
+
+                <div class="nexus-date-pill">
+                    <span>📅 28 &amp; 29 JANUARY 2027</span>
+                </div>
+
+                <!-- 3D SPLIT-FLAP AIRPORT COUNTDOWN -->
+                <div class="nexus-countdown-board">
+                    <div class="nexus-countdown-label-bar">
+                        <span>FESTIVAL COMMENCEMENT COUNTDOWN</span>
+                    </div>
+                    <div class="airport-flaps-row">
+                        <!-- DAYS -->
+                        <div class="airport-unit">
+                            <div class="split-card" id="nexus-card-days">
+                                <div class="flap top-base"><div class="flap-content"><span id="nexus-days">00</span></div></div>
+                                <div class="flap bottom-base"><div class="flap-content">00</div></div>
+                                <div class="split-leaf">
+                                    <div class="leaf-face front"><div class="flap-content">00</div></div>
+                                    <div class="leaf-face back"><div class="flap-content">00</div></div>
+                                </div>
+                                <div class="split-slit"></div>
+                                <div class="hinge-pin left"></div>
+                                <div class="hinge-pin right"></div>
+                            </div>
+                            <div class="airport-label">DAYS</div>
+                        </div>
+
+                        <div class="airport-sep">:</div>
+
+                        <!-- HOURS -->
+                        <div class="airport-unit">
+                            <div class="split-card" id="nexus-card-hours">
+                                <div class="flap top-base"><div class="flap-content"><span id="nexus-hours">00</span></div></div>
+                                <div class="flap bottom-base"><div class="flap-content">00</div></div>
+                                <div class="split-leaf">
+                                    <div class="leaf-face front"><div class="flap-content">00</div></div>
+                                    <div class="leaf-face back"><div class="flap-content">00</div></div>
+                                </div>
+                                <div class="split-slit"></div>
+                                <div class="hinge-pin left"></div>
+                                <div class="hinge-pin right"></div>
+                            </div>
+                            <div class="airport-label">HOURS</div>
+                        </div>
+
+                        <div class="airport-sep">:</div>
+
+                        <!-- MINUTES -->
+                        <div class="airport-unit">
+                            <div class="split-card" id="nexus-card-minutes">
+                                <div class="flap top-base"><div class="flap-content"><span id="nexus-minutes">00</span></div></div>
+                                <div class="flap bottom-base"><div class="flap-content">00</div></div>
+                                <div class="split-leaf">
+                                    <div class="leaf-face front"><div class="flap-content">00</div></div>
+                                    <div class="leaf-face back"><div class="flap-content">00</div></div>
+                                </div>
+                                <div class="split-slit"></div>
+                                <div class="hinge-pin left"></div>
+                                <div class="hinge-pin right"></div>
+                            </div>
+                            <div class="airport-label">MINUTES</div>
+                        </div>
+
+                        <div class="airport-sep">:</div>
+
+                        <!-- SECONDS -->
+                        <div class="airport-unit">
+                            <div class="split-card" id="nexus-card-seconds">
+                                <div class="flap top-base"><div class="flap-content"><span id="nexus-seconds">00</span></div></div>
+                                <div class="flap bottom-base"><div class="flap-content">00</div></div>
+                                <div class="split-leaf">
+                                    <div class="leaf-face front"><div class="flap-content">00</div></div>
+                                    <div class="leaf-face back"><div class="flap-content">00</div></div>
+                                </div>
+                                <div class="split-slit"></div>
+                                <div class="hinge-pin left"></div>
+                                <div class="hinge-pin right"></div>
+                            </div>
+                            <div class="airport-label">SECONDS</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT WING: 3D AI NEURAL BRAIN NEXUS & UNIVERSAL ORBIT CAROUSEL -->
+            <div class="nexus-orbit-wing">
+                <div class="nexus-orbit-arena" id="nexusOrbitArena">
+                    <!-- 3D Tilted Planetary Rings -->
+                    <div class="nexus-orbital-rings-system">
+                        <div class="orbital-ring orbital-ring-primary"></div>
+                        <div class="orbital-ring orbital-ring-secondary"></div>
+                        <div class="orbital-horizon-glow"></div>
+                    </div>
+
+                    <!-- Central 3D Glowing Cyber Brain / AI Core -->
+                    <div class="nexus-brain-centerpiece" id="nexusBrainCenter">
+                        <div class="brain-ambient-halo"></div>
+                        <div class="brain-hud-reticle reticle-outer"></div>
+                        <div class="brain-hud-reticle reticle-inner"></div>
+                        <div class="brain-electric-wave wave-1"></div>
+                        <div class="brain-electric-wave wave-2"></div>
+                        <div class="brain-electric-wave wave-3"></div>
+                        <canvas id="brainLightningCanvas" class="brain-lightning-canvas" width="600" height="600"></canvas>
+                        
+                        <div class="brain-visual-container" id="brainVisualContainer">
+                            <img src="assets/technova_brain_theme.png" alt="Technova 2027 Neural Brain Core" class="nexus-brain-image" id="nexusBrainImage" loading="eager">
+                            <div class="brain-laser-scanline"></div>
+                            <div class="brain-ion-glow"></div>
+                        </div>
+
+                        <div class="brain-status-pill">
+                            <span class="status-pulse-dot"></span>
+                            ⚡ TECHNOVA 3.0 SYNAPSE CORE
+                        </div>
+                    </div>
+
+                    <!-- Circulating 3D Orbit Nodes -->
+                    <div class="nexus-orbit-carousel" id="nexusOrbitCarousel">
+                        <!-- Node 1: COMPETITIONS -->
+                        <div class="nexus-orbit-card metric-hud-card" data-orbit-index="0" onclick="selectLiveOrbitCard(0)">
+                            <div class="nexus-capsule-glass">
+                                <div class="capsule-icon-glow icon-gold">
+                                    <span class="metric-hud-icon">🏆</span>
+                                </div>
+                                <div class="metric-hud-num">17+</div>
+                                <div class="metric-hud-title">COMPETITIONS</div>
+                            </div>
+                        </div>
+
+                        <!-- Node 2: TOTAL PRIZE POOL -->
+                        <div class="nexus-orbit-card metric-hud-card" data-orbit-index="1" onclick="selectLiveOrbitCard(1)">
+                            <div class="nexus-capsule-glass">
+                                <div class="capsule-icon-glow icon-green">
+                                    <span class="metric-hud-icon">💰</span>
+                                </div>
+                                <div class="metric-hud-num">₹1,00,000</div>
+                                <div class="metric-hud-title">PRIZE POOL</div>
+                            </div>
+                        </div>
+
+                        <!-- Node 3: NON-STOP TECH -->
+                        <div class="nexus-orbit-card metric-hud-card" data-orbit-index="2" onclick="selectLiveOrbitCard(2)">
+                            <div class="nexus-capsule-glass">
+                                <div class="capsule-icon-glow icon-cyan">
+                                    <span class="metric-hud-icon">⚡</span>
+                                </div>
+                                <div class="metric-hud-num">2 DAYS</div>
+                                <div class="metric-hud-title">NON-STOP TECH</div>
+                            </div>
+                        </div>
+
+                        <!-- Node 4: PARTICIPANTS -->
+                        <div class="nexus-orbit-card metric-hud-card" data-orbit-index="3" onclick="selectLiveOrbitCard(3)">
+                            <div class="nexus-capsule-glass">
+                                <div class="capsule-icon-glow icon-purple">
+                                    <span class="metric-hud-icon">🚀</span>
+                                </div>
+                                <div class="metric-hud-num">500+</div>
+                                <div class="metric-hud-title">PARTICIPANTS</div>
+                            </div>
+                        </div>
+
+                        <!-- Node 5: FREE FOR SCHOOL STUDENTS -->
+                        <div class="nexus-orbit-card metric-hud-card" data-orbit-index="4" onclick="selectLiveOrbitCard(4)">
+                            <div class="nexus-capsule-glass">
+                                <div class="capsule-icon-glow icon-pink">
+                                    <span class="metric-hud-icon">🎓</span>
+                                </div>
+                                <div class="metric-hud-num">FREE ENTRY</div>
+                                <div class="metric-hud-title">FOR SCHOOL STUDENTS</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Telemetry Navigation Bar -->
+                <div class="nexus-nav-bar" id="nexusOrbitNav">
+                    <button type="button" class="nexus-nav-btn active" onclick="selectLiveOrbitCard(0)" data-nav="0">
+                        <span>🏆</span> <span>17+ Events</span>
+                    </button>
+                    <button type="button" class="nexus-nav-btn" onclick="selectLiveOrbitCard(1)" data-nav="1">
+                        <span>💰</span> <span>₹1 Lakh Prize</span>
+                    </button>
+                    <button type="button" class="nexus-nav-btn" onclick="selectLiveOrbitCard(2)" data-nav="2">
+                        <span>⚡</span> <span>2 Days Non-Stop</span>
+                    </button>
+                    <button type="button" class="nexus-nav-btn" onclick="selectLiveOrbitCard(3)" data-nav="3">
+                        <span>🚀</span> <span>500+ Techies</span>
+                    </button>
+                    <button type="button" class="nexus-nav-btn" onclick="selectLiveOrbitCard(4)" data-nav="4">
+                        <span>🎓</span> <span>Free Entry for Schools</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<div class="slide" id="slide-status">
 
     <div class="stage-title">LIVE EVENT TRACKER</div>
 
@@ -5426,6 +6314,7 @@ function fetchLiveData() {
 
 const slides = [
 
+    'slide-nexus',
     'slide-status',
 	
 
@@ -5511,6 +6400,9 @@ const slides = [
 
             await startWinnerMarathon();
 
+            break;
+
+        case 'slide-nexus':
             break;
 
         case 'slide-status':
@@ -5811,6 +6703,275 @@ startCustomRotation();
     window.addEventListener('load', () => {
         initCinemaOrbit();
     });
+/* =========================================================================
+       LIVE SLIDE: 3D SPLIT-FLAP COUNTDOWN & NEURAL ORBIT ENGINE
+       ========================================================================= */
+    function flipNexusAirportCard(cardId, newVal) {
+        const card = document.getElementById(cardId);
+        if (!card) return;
+        const topBase = card.querySelector('.top-base .flap-content');
+        const bottomBase = card.querySelector('.bottom-base .flap-content');
+        const leaf = card.querySelector('.split-leaf');
+        const leafFront = card.querySelector('.leaf-face.front .flap-content');
+        const leafBack = card.querySelector('.leaf-face.back .flap-content');
+
+        const currentVal = bottomBase.textContent.trim();
+        if (currentVal === newVal) return;
+
+        leafFront.textContent = currentVal;
+        leafBack.textContent = newVal;
+        topBase.textContent = newVal;
+
+        leaf.classList.remove('flipping');
+        void leaf.offsetWidth;
+        leaf.classList.add('flipping');
+
+        setTimeout(() => {
+            bottomBase.textContent = newVal;
+            leaf.classList.remove('flipping');
+        }, 520);
+    }
+
+    const nexusLaunchDate = new Date("2027-01-28T09:00:00+05:30").getTime();
+    let isFirstNexusRun = true;
+
+    function updateNexusCountdown() {
+        const now = new Date().getTime();
+        const distance = nexusLaunchDate - now;
+
+        if (distance <= 0) {
+            ['nexus-card-days', 'nexus-card-hours', 'nexus-card-minutes', 'nexus-card-seconds'].forEach(cid => {
+                const card = document.getElementById(cid);
+                if (card) {
+                    card.querySelector('.top-base .flap-content').textContent = '00';
+                    card.querySelector('.bottom-base .flap-content').textContent = '00';
+                }
+            });
+            return;
+        }
+
+        const d = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+        const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+        const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+        const s = Math.floor((distance % (1000 * 60)) / 1000).toString().padStart(2, '0');
+
+        if (isFirstNexusRun) {
+            const setFlapImmediate = (cardId, val) => {
+                const card = document.getElementById(cardId);
+                if (!card) return;
+                card.querySelector('.top-base .flap-content').textContent = val;
+                card.querySelector('.bottom-base .flap-content').textContent = val;
+            };
+            setFlapImmediate('nexus-card-days', d);
+            setFlapImmediate('nexus-card-hours', h);
+            setFlapImmediate('nexus-card-minutes', m);
+            setFlapImmediate('nexus-card-seconds', s);
+            isFirstNexusRun = false;
+        } else {
+            flipNexusAirportCard('nexus-card-days', d);
+            flipNexusAirportCard('nexus-card-hours', h);
+            flipNexusAirportCard('nexus-card-minutes', m);
+            flipNexusAirportCard('nexus-card-seconds', s);
+        }
+    }
+
+    setInterval(updateNexusCountdown, 1000);
+    updateNexusCountdown();
+
+    /* 3D Universal Orbit Engine for Live Page */
+    let liveOrbitSelectCard = null;
+
+    function initLiveOrbitEngine() {
+        const arena = document.getElementById('nexusOrbitArena');
+        const cards = document.querySelectorAll('#slide-nexus .nexus-orbit-card');
+        const navBtns = document.querySelectorAll('#slide-nexus .nexus-nav-btn');
+        const brainContainer = document.getElementById('brainVisualContainer');
+        if (!arena || !cards.length) return;
+
+        const totalCards = cards.length;
+        let currentAngle = 0;
+        let targetAngle = null;
+        let isHovered = false;
+        let lastStepTime = performance.now();
+        const DWELL_TIME = 2800;
+        const CARD_STEP = (2 * Math.PI) / totalCards;
+
+        function updateOrbitDims() {
+            const w = arena.clientWidth || 800;
+            const h = arena.clientHeight || 500;
+            const rx = Math.max(260, Math.min(380, w * 0.42));
+            const ry = 110;
+            const rz = 190;
+            return { rx, ry, rz };
+        }
+
+        function renderOrbit() {
+            const { rx, ry, rz } = updateOrbitDims();
+            const now = performance.now();
+
+            if (targetAngle !== null) {
+                const diff = targetAngle - currentAngle;
+                currentAngle += diff * 0.085;
+                if (Math.abs(diff) < 0.0015) {
+                    currentAngle = targetAngle;
+                    targetAngle = null;
+                    currentAngle = currentAngle % (2 * Math.PI);
+                    lastStepTime = now;
+                }
+            } else if (!isHovered) {
+                if (now - lastStepTime > DWELL_TIME) {
+                    targetAngle = currentAngle - CARD_STEP;
+                }
+            }
+
+            let closestCardIndex = -1;
+            let maxCosVal = -999;
+
+            cards.forEach((card, i) => {
+                const baseCardAngle = (i * CARD_STEP);
+                const theta = baseCardAngle + currentAngle;
+
+                const x = Math.sin(theta) * rx;
+                const y = -Math.cos(theta) * ry;
+                const z = Math.cos(theta) * rz;
+
+                const normZ = (Math.cos(theta) + 1) / 2;
+                const scale = 0.82 + (normZ * 0.36);
+                const opacity = 0.45 + (normZ * 0.55);
+
+                const zIndexVal = Math.round(normZ * 100) + 15;
+                card.style.zIndex = zIndexVal;
+                card.style.opacity = opacity.toFixed(2);
+                card.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), ${z.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+
+                if (Math.cos(theta) > maxCosVal) {
+                    maxCosVal = Math.cos(theta);
+                    closestCardIndex = i;
+                }
+            });
+
+            cards.forEach((c, idx) => {
+                c.classList.toggle('is-front-node', idx === closestCardIndex);
+            });
+
+            navBtns.forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === closestCardIndex);
+            });
+
+            requestAnimationFrame(renderOrbit);
+        }
+
+        liveOrbitSelectCard = function(targetIndex) {
+            const currentNorm = ((currentAngle % (2 * Math.PI)) + (2 * Math.PI)) % (2 * Math.PI);
+            const targetNorm = ((targetIndex * CARD_STEP) % (2 * Math.PI) + (2 * Math.PI)) % (2 * Math.PI);
+            let delta = targetNorm - currentNorm;
+            while (delta > Math.PI) delta -= 2 * Math.PI;
+            while (delta < -Math.PI) delta += 2 * Math.PI;
+            targetAngle = currentAngle + delta;
+            lastStepTime = performance.now();
+        };
+
+        arena.addEventListener('pointerenter', () => { isHovered = true; });
+        arena.addEventListener('pointerleave', () => { isHovered = false; lastStepTime = performance.now(); });
+
+        renderOrbit();
+    }
+
+    function selectLiveOrbitCard(idx) {
+        if (typeof liveOrbitSelectCard === 'function') {
+            liveOrbitSelectCard(idx);
+        }
+    }
+
+    /* Brain Lightning Canvas */
+    function initLiveBrainLightning() {
+        const canvas = document.getElementById('brainLightningCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const size = 600;
+        canvas.width = size;
+        canvas.height = size;
+        const cx = size / 2;
+        const cy = size / 2;
+
+        let arcs = [];
+
+        function spawnArc() {
+            const angle1 = Math.random() * Math.PI * 2;
+            const angle2 = angle1 + (Math.random() * 1.5 - 0.75) + Math.PI;
+            const r1 = 80 + Math.random() * 110;
+            const r2 = 120 + Math.random() * 140;
+
+            const x1 = cx + Math.cos(angle1) * r1;
+            const y1 = cy + Math.sin(angle1) * r1;
+            const x2 = cx + Math.cos(angle2) * r2;
+            const y2 = cy + Math.sin(angle2) * r2;
+
+            const segments = 10;
+            const points = [{x: x1, y: y1}];
+            for (let i = 1; i < segments; i++) {
+                const t = i / segments;
+                const px = x1 + (x2 - x1) * t + (Math.random() - 0.5) * 45;
+                const py = y1 + (y2 - y1) * t + (Math.random() - 0.5) * 45;
+                points.push({x: px, y: py});
+            }
+            points.push({x: x2, y: y2});
+
+            const colors = ['#00e5ff', '#b026ff', '#00ff88'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+
+            arcs.push({
+                points: points,
+                life: 1.0,
+                decay: 0.05 + Math.random() * 0.08,
+                color: color,
+                width: 1.5 + Math.random() * 1.5
+            });
+        }
+
+        function drawLightning() {
+            ctx.clearRect(0, 0, size, size);
+
+            if (Math.random() < 0.28) {
+                spawnArc();
+            }
+
+            for (let i = arcs.length - 1; i >= 0; i--) {
+                const arc = arcs[i];
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(arc.points[0].x, arc.points[0].y);
+                for (let p = 1; p < arc.points.length; p++) {
+                    ctx.lineTo(arc.points[p].x, arc.points[p].y);
+                }
+                ctx.strokeStyle = arc.color;
+                ctx.lineWidth = arc.width * arc.life;
+                ctx.shadowColor = arc.color;
+                ctx.shadowBlur = 15;
+                ctx.globalAlpha = arc.life;
+                ctx.stroke();
+                ctx.restore();
+
+                arc.life -= arc.decay;
+                if (arc.life <= 0) {
+                    arcs.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(drawLightning);
+        }
+
+        drawLightning();
+    }
+
+    setTimeout(() => {
+        initLiveOrbitEngine();
+        initLiveBrainLightning();
+    }, 400);
+
+
 </script>
 </body>
 
