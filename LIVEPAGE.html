@@ -1459,12 +1459,46 @@
         white-space: nowrap;
         overflow: hidden;
         position: relative;
+        min-width: 0;
+        width: 100%;
+        box-sizing: border-box;
     }
 
     .scroll-text {
         display: inline-block;
-        animation: airportTicker 20s linear infinite;
-        padding-left: 20px;
+        white-space: nowrap;
+        padding-left: 100%;
+        animation: airportTicker 16s linear infinite;
+        -webkit-animation: airportTicker 16s linear infinite;
+        will-change: transform;
+    }
+
+    @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.3; }
+    }
+    @-webkit-keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.3; }
+    }
+
+    @keyframes airportTicker {
+        0% {
+            transform: translateX(0);
+            -webkit-transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-100%);
+            -webkit-transform: translateX(-100%);
+        }
+    }
+    @-webkit-keyframes airportTicker {
+        0% {
+            -webkit-transform: translateX(0);
+        }
+        100% {
+            -webkit-transform: translateX(-100%);
+        }
     }
 
     /* --- FOOTER SCROLLER --- */
