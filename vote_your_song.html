@@ -203,6 +203,17 @@
     <div class="container mt-4 mb-5">
         <h2 class="hero-title animate__animated animate__fadeInDown">CROWD DJ Control</h2>
         
+        <!-- Live Now Playing On Stage Card (Shows current winner on mobile voting page too) -->
+        <div id="phone-now-playing" style="display:none; background:rgba(10,15,30,0.92); border:2px solid var(--poster-blue); border-radius:16px; padding:18px 20px; margin-bottom:25px; box-shadow:0 0 30px rgba(31,193,209,0.35);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span style="font-family:'Orbitron'; font-size:0.8rem; color:var(--poster-pink); letter-spacing:1px; font-weight:700;">🎵 NOW PLAYING LIVE ON STAGE</span>
+                <span id="phone-np-votes" style="font-family:'Orbitron'; font-size:0.85rem; color:#ffd700; font-weight:bold;">🏆 0 VOTES</span>
+            </div>
+            <div id="phone-np-title" style="font-family:'Orbitron'; font-size:1.2rem; color:#fff; font-weight:bold; margin-bottom:2px;">Song Name</div>
+            <div id="phone-np-artist" style="color:var(--poster-blue); font-size:0.85rem; margin-bottom:10px;">Artist</div>
+            <div id="phone-np-embed"></div>
+        </div>
+
         <div id="registration-container" class="animate__animated animate__zoomIn">
             <p class="text-center text-info font-monospace mb-4">⚡ ENTER THE BOOTH ⚡</p>
             
@@ -407,6 +418,37 @@
                 alert("Connection lost. Please try voting again.");
             }
         }
+
+        // Check and display currently playing top song directly on mobile screen
+        async function checkPhoneNowPlaying() {
+            try {
+                const res = await fetch(`${SCRIPT_URL}?action=getTopSong`);
+                const data = await res.json();
+                const card = document.getElementById('phone-now-playing');
+                if (data && data.uri && data.uri !== "none" && parseInt(data.votes, 10) > 0) {
+                    const trackId = data.uri.replace('spotify:track:', '').trim();
+                    document.getElementById('phone-np-title').innerText = data.name;
+                    document.getElementById('phone-np-artist').innerText = data.artist;
+                    document.getElementById('phone-np-votes').innerText = `🏆 ${data.votes} VOTES`;
+                    const embedEl = document.getElementById('phone-np-embed');
+                    if (embedEl && !embedEl.innerHTML) {
+                        embedEl.innerHTML = `
+                            <iframe src="https://open.spotify.com/embed/track/${trackId}?utm_source=generator&theme=0&autoplay=1" 
+                                width="100%" height="80" frameBorder="0" 
+                                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                                loading="lazy" style="border-radius:10px; margin-top:6px;">
+                            </iframe>
+                        `;
+                    }
+                    if (card) card.style.display = 'block';
+                }
+            } catch(e) {
+                console.warn("checkPhoneNowPlaying error:", e);
+            }
+        }
+
+        checkPhoneNowPlaying();
+        setInterval(checkPhoneNowPlaying, 8000);
 
         // Auto-refresh vote counts every 15 seconds if voting list is visible
         setInterval(() => {
