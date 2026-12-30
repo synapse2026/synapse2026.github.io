@@ -1677,181 +1677,200 @@
             box-shadow: 0 0 10px #ffffff, 0 0 16px #41a5ff !important;
         }
 
-    /* --- AIRPORT BOARD (50% SIZE INCREASE + GLOW) --- */
+    /* --- AIRPORT FLIGHT DEPARTURE BOARD --- */
+    .airport-board {
+        margin-top: 100px;
+        padding: 0 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
 
-   .airport-board {
-    margin-top: 60px;
-    padding: 0 40px;
-    display: flex;
-    flex-direction: column;
-    gap: 35px; /* Increased gap to fill vertical space better */
-}
+    .airport-board-header {
+        display: grid;
+        grid-template-columns: 550px 260px 1fr;
+        padding: 0 45px 8px 45px;
+        border-bottom: 2px solid rgba(0, 240, 255, 0.3);
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.85rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        color: var(--poster-blue);
+        text-transform: uppercase;
+    }
 
-
-
-.event-row {
-    background: rgba(0, 0, 0, 0.8);
-    border: 1px solid #333;
-    border-radius: 15px;
-    display: grid;
-    /* Adjusted columns: 550px for name, 280px for badge, remaining for activity */
-    grid-template-columns: 550px 280px 1fr; 
-    align-items: center;
-    padding: 40px 45px; /* Increased padding to make rows chunkier */
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 0 20px rgba(0,0,0,0.5);
-}
-
-
+    .event-row {
+        background: rgba(4, 12, 24, 0.88);
+        border: 1.5px solid rgba(0, 240, 255, 0.25);
+        border-radius: 16px;
+        display: grid;
+        grid-template-columns: 550px 260px 1fr;
+        align-items: center;
+        padding: 28px 45px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+        transition: all 0.3s ease;
+    }
 
     .event-row::before {
-
         content: "";
-
         position: absolute;
-
         left: 0; top: 0; bottom: 0;
-
         width: 8px;
-
         background: var(--poster-blue);
-
+        box-shadow: 0 0 15px var(--poster-blue);
     }
 
-
-
-   .event-name-cell {
-    font-family: 'Orbitron';
-    font-size: 2.2rem; /* Balanced size for 3 rows */
-    color: #fff;
-    font-weight: 900;
-    text-transform: uppercase;
-    /* Neon Glow */
-    text-shadow: 0 0 10px var(--poster-blue), 0 0 20px var(--poster-blue);
-    animation: textGlowPulse 3s ease-in-out infinite alternate;
-}
-
-@keyframes textGlowPulse {
-    from {
-        text-shadow: 
-            0 0 5px #fff,
-            0 0 10px var(--poster-blue),
-            0 0 20px var(--poster-blue);
-        opacity: 0.9;
+    .event-row.row-ongoing::before {
+        background: var(--poster-pink);
+        box-shadow: 0 0 15px var(--poster-pink);
     }
-    to {
-        text-shadow: 
-            0 0 10px #fff,
-            0 0 20px var(--poster-blue),
-            0 0 30px var(--poster-blue),
-            0 0 50px var(--poster-blue),
-            0 0 80px var(--poster-blue);
-        opacity: 1;
+
+    .event-row.row-completed::before {
+        background: var(--gold);
+        box-shadow: 0 0 15px var(--gold);
     }
-}
 
+    .event-row.row-scheduled::before {
+        background: #ffd700;
+        box-shadow: 0 0 15px #ffd700;
+    }
 
+    .event-name-cell {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .flight-title-line {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .flight-code-badge {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 1.25rem;
+        font-weight: 900;
+        color: #ffd700;
+        background: rgba(255, 215, 0, 0.14);
+        border: 1.5px solid rgba(255, 215, 0, 0.55);
+        padding: 2px 10px;
+        border-radius: 6px;
+        letter-spacing: 1.5px;
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    }
+
+    .event-name-text {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2.05rem;
+        color: #fff;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        text-shadow: 0 0 10px var(--poster-blue), 0 0 20px var(--poster-blue);
+    }
+
+    .airport-meta-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 8px;
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 1.05rem;
+    }
+
+    .airport-time-chip {
+        color: #00f0ff;
+        background: rgba(0, 240, 255, 0.12);
+        border: 1px solid rgba(0, 240, 255, 0.4);
+        padding: 3px 10px;
+        border-radius: 5px;
+        font-weight: bold;
+    }
+
+    .airport-gate-chip {
+        color: #e2e8f0;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 3px 10px;
+        border-radius: 5px;
+    }
+
+    .airport-day-chip {
+        color: #00ffaa;
+        background: rgba(0, 255, 170, 0.12);
+        border: 1px solid rgba(0, 255, 170, 0.4);
+        padding: 3px 10px;
+        border-radius: 5px;
+    }
 
     .status-badge {
-
-        font-family: 'Orbitron';
-
-        padding: 8px 22px;
-
-        border-radius: 6px;
-
-        font-size: 1.35rem;
-
+        font-family: 'Orbitron', sans-serif;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 1.25rem;
         text-align: center;
-
-        font-weight: bold;
-
-        width: 210px;
-
+        font-weight: 900;
+        letter-spacing: 1.5px;
+        width: 230px;
+        box-sizing: border-box;
     }
 
+    .status-scheduled {
+        color: #ffd700;
+        border: 1.5px solid #ffd700;
+        background: rgba(255, 215, 0, 0.1);
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.35);
+        text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+    }
 
-
-    .status-not-started { color: #555; border: 1px solid #333; }
-
-
+    .status-not-started {
+        color: #ffd700;
+        border: 1.5px solid #ffd700;
+        background: rgba(255, 215, 0, 0.1);
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.35);
+    }
 
     .status-entry {
-
         color: var(--poster-blue);
-
         border: 1.5px solid var(--poster-blue);
-
+        background: rgba(31, 193, 209, 0.12);
+        box-shadow: 0 0 20px rgba(31, 193, 209, 0.35);
         animation: blink 2s infinite;
-
     }
-
-
 
     .status-ongoing {
-
         color: var(--poster-pink);
-
         border: 1.5px solid var(--poster-pink);
-
+        background: rgba(209, 31, 183, 0.12);
         animation: blink 1s infinite;
-
         text-shadow: 0 0 8px var(--poster-pink);
-
-        box-shadow: 0 0 15px rgba(209, 31, 183, 0.3);
-
+        box-shadow: 0 0 20px rgba(209, 31, 183, 0.4);
     }
-
-
 
     .status-completed {
-
         color: var(--gold);
-
         border: 1.5px solid var(--gold);
-
-        background: rgba(255, 234, 0, 0.1);
-
+        background: rgba(255, 234, 0, 0.12);
+        box-shadow: 0 0 20px rgba(255, 234, 0, 0.35);
     }
-
-
 
     .activity-scroller {
-
-        font-family: 'Share Tech Mono';
-
-        font-size: 1.8rem;
-
-        color: #aaa;
-
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 1.55rem;
+        color: #cbd5e1;
         white-space: nowrap;
-
         overflow: hidden;
-
         position: relative;
-
     }
-
-
 
     .scroll-text {
-
         display: inline-block;
-
-        animation: airportTicker 15s linear infinite;
-
-        padding-left: 100%;
-
+        animation: airportTicker 22s linear infinite;
+        padding-left: 20px;
     }
-
-
-
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-
-    @keyframes airportTicker { from { transform: translateX(0); } to { transform: translateX(-100%); } }
-
-
 
     /* --- FOOTER SCROLLER --- */
 
@@ -5245,6 +5264,27 @@ async function startSponsorMarathon() {
     rotateSlides(); 
 }
 
+
+const airportEventsCatalogue = [
+    { code: "TN-101", name: "Prayukthi", time: "10:45 AM", day: "28 JAN", venue: "Central Space" },
+    { code: "TN-102", name: "PyQuest", time: "10:45 AM", day: "28 JAN", venue: "Software Lab 1" },
+    { code: "TN-103", name: "ExecORA", time: "10:45 AM", day: "28 JAN", venue: "Seminar Hall" },
+    { code: "TN-104", name: "TechVista", time: "11:15 AM", day: "28 JAN", venue: "Tech Park" },
+    { code: "TN-105", name: "Sci-Nova", time: "11:30 AM", day: "28 JAN", venue: "Main Corridor" },
+    { code: "TN-106", name: "Prompt 2 Play", time: "11:45 AM", day: "28 JAN", venue: "Software Lab 2" },
+    { code: "TN-107", name: "Mic Drop", time: "12:00 PM", day: "28 JAN", venue: "Amphitheatre" },
+    { code: "TN-108", name: "ExecORA: Finale", time: "01:30 PM", day: "28 JAN", venue: "Main Auditorium" },
+    { code: "TN-201", name: "QuBiX", time: "10:00 AM", day: "29 JAN", venue: "CAD Lab" },
+    { code: "TN-202", name: "TechnoBots", time: "10:15 AM", day: "29 JAN", venue: "Open Courtyard" },
+    { code: "TN-203", name: "Idea Spark", time: "10:30 AM", day: "29 JAN", venue: "Conference Hall" },
+    { code: "TN-204", name: "WebNova", time: "11:00 AM", day: "29 JAN", venue: "Software Lab 1" },
+    { code: "TN-205", name: "Tech-Forum", time: "11:15 AM", day: "29 JAN", venue: "Seminar Hall" },
+    { code: "TN-206", name: "CirQstorm", time: "11:30 AM", day: "29 JAN", venue: "Electronics Lab" },
+    { code: "TN-207", name: "Fame Mirror", time: "11:45 AM", day: "29 JAN", venue: "Student Stage" },
+    { code: "TN-208", name: "Bug Busters", time: "12:00 PM", day: "29 JAN", venue: "Software Lab 2" },
+    { code: "TN-209", name: "SparQ", time: "01:30 PM", day: "29 JAN", venue: "Main Stage" }
+];
+
 const allEvents = [
     "Prayukthi",
     "PyQuest",
@@ -5894,18 +5934,27 @@ function fetchLiveData() {
         }
     });
 
-    // 2. Fetch Event Progress for the Airport Board (with Smooth Transition)
-    fetch(`${scriptURL}?action=getEventStatusBoard`).then(res => res.json()).then(statusData => {
+    // 2. Fetch Event Progress for the Airport Board (with Safe Fallback & Flight Departure Format)
+    function renderAirportBoardPage(statusDataList) {
         const board = document.getElementById('airport-board');
         if (!board) return;
-        
-        // Merge with master event list
-        const mergedEvents = allEvents.map(evtName => {
-            const found = statusData.find(s => s.name === evtName);
-            return found || { name: evtName, entry: false, started: false, completed: false, attendees: [] };
+
+        const liveList = Array.isArray(statusDataList) ? statusDataList : [];
+
+        // Merge airport catalogue with live status
+        const mergedEvents = airportEventsCatalogue.map(cat => {
+            const normCat = cat.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+            const found = liveList.find(s => s && s.name && s.name.toLowerCase().replace(/[^a-z0-9]/g, '') === normCat);
+            return {
+                ...cat,
+                entry: found ? found.entry : false,
+                started: found ? found.started : false,
+                completed: found ? found.completed : false,
+                attendees: found && found.attendees ? found.attendees : []
+            };
         });
 
-        // Pagination Logic (Now set to 3 events per page)
+        // Pagination Logic (3 chunky flight departure rows per page)
         const startIndex = currentEventPage * eventsPerPage;
         const pageEvents = mergedEvents.slice(startIndex, startIndex + eventsPerPage);
 
@@ -5915,39 +5964,63 @@ function fetchLiveData() {
             currentEventPage++;
         }
 
-        // --- START SMOOTH TRANSITION ---
         board.style.opacity = '0';
-        board.style.transition = 'opacity 0.3s ease-in-out';
+        board.style.transition = 'opacity 0.25s ease-in-out';
 
         setTimeout(() => {
-            board.innerHTML = ''; 
+            let boardHtml = `
+                <div class="airport-board-header">
+                    <div class="header-col"><span>✈</span> FLIGHT / EVENT</div>
+                    <div class="header-col">STATUS</div>
+                    <div class="header-col">FLIGHT REMARKS & LIVE TICKER</div>
+                </div>
+            `;
 
-            pageEvents.forEach(event => {
+            pageEvents.forEach(evt => {
                 let statusHtml = '';
                 let activityHtml = '';
+                let rowClass = 'row-scheduled';
 
-                if (event.completed) {
-                    statusHtml = '<div class="status-badge status-completed">COMPLETED</div>';
-                    const winners = cachedData?.winnerDetails?.filter(w => w.includes(event.name)) || [];
-                    activityHtml = winners.length > 0 ? `🏆 WINNERS: ${winners.join(" • ")}` : "RESULTS FINALIZED";
+                if (evt.completed) {
+                    rowClass = 'row-completed';
+                    statusHtml = '<div class="status-badge status-completed">🏆 COMPLETED</div>';
+                    const winners = cachedData?.winnerDetails?.filter(w => w.toLowerCase().includes(evt.name.toLowerCase())) || [];
+                    activityHtml = winners.length > 0 
+                        ? `🏆 FLIGHT ${evt.code} COMPLETED • WINNERS: ${winners.join(" • ")} • VALEDICTORY ON STAGE` 
+                        : `🏆 FLIGHT ${evt.code} CONCLUDED • RESULTS FINALIZED AT GATE: ${evt.venue.toUpperCase()}`;
                 } 
-                else if (event.started || event.entry) {
-                    statusHtml = event.started ? 
-                        '<div class="status-badge status-ongoing">ONGOING</div>' : 
-                        '<div class="status-badge status-entry">ENTRY OPEN</div>';
-                    
-                    activityHtml = event.attendees && event.attendees.length > 0 ? 
-                        `LATEST CHECK-INS: ${event.attendees.join(" • ")}` : 
-                        "AWAITING PARTICIPANTS TO REPORT...";
-                } 
+                else if (evt.started) {
+                    rowClass = 'row-ongoing';
+                    statusHtml = '<div class="status-badge status-ongoing">⚡ ONGOING</div>';
+                    const checkins = evt.attendees && evt.attendees.length > 0 ? `👥 PARTICIPANTS: ${evt.attendees.slice(0, 5).join(" • ")}` : "IN SESSION";
+                    activityHtml = `🔥 FLIGHT ${evt.code} LIVE IN PROGRESS • 📍 GATE: ${evt.venue.toUpperCase()} • 🕒 TIME: ${evt.time} • ${checkins} • COMPETING NOW`;
+                }
+                else if (evt.entry) {
+                    rowClass = 'row-entry';
+                    statusHtml = '<div class="status-badge status-entry">🟢 ENTRY OPEN</div>';
+                    const checkins = evt.attendees && evt.attendees.length > 0 ? `👥 REPORTED (${evt.attendees.length}): ${evt.attendees.slice(0, 5).join(" • ")}` : "AWAITING PARTICIPANTS";
+                    activityHtml = `🟢 BOARDING CALL / DESK CHECK-IN OPEN • 📍 GATE: ${evt.venue.toUpperCase()} • 🕒 SCHEDULED: ${evt.time} • ${checkins} • PLEASE REPORT WITH QR PASS`;
+                }
                 else {
-                    statusHtml = '<div class="status-badge status-not-started">NOT STARTED</div>';
-                    activityHtml = "WAITING FOR THE EVENT TO START...";
+                    // Scheduled flight departure
+                    rowClass = 'row-scheduled';
+                    statusHtml = '<div class="status-badge status-scheduled">✈ SCHEDULED</div>';
+                    activityHtml = `✈ FLIGHT ${evt.code} • 🕒 DEPARTURE TIME: ${evt.time} • 📍 GATE: ${evt.venue.toUpperCase()} (${evt.day}) • STATUS: SCHEDULED • ON TIME • REPORT 15 MINS PRIOR`;
                 }
 
-                board.innerHTML += `
-                    <div class="event-row">
-                        <div class="event-name-cell">${event.name.toUpperCase()}</div>
+                boardHtml += `
+                    <div class="event-row ${rowClass}">
+                        <div class="event-name-cell">
+                            <div class="flight-title-line">
+                                <span class="flight-code-badge">${evt.code}</span>
+                                <span class="event-name-text">${evt.name.toUpperCase()}</span>
+                            </div>
+                            <div class="airport-meta-row">
+                                <span class="airport-time-chip">🕒 ${evt.time}</span>
+                                <span class="airport-gate-chip">📍 GATE: ${evt.venue.toUpperCase()}</span>
+                                <span class="airport-day-chip">${evt.day}</span>
+                            </div>
+                        </div>
                         <div>${statusHtml}</div>
                         <div class="activity-scroller">
                             <div class="scroll-text">${activityHtml}</div>
@@ -5956,10 +6029,21 @@ function fetchLiveData() {
                 `;
             });
 
-            // Fade back in
+            board.innerHTML = boardHtml;
             board.style.opacity = '1';
-        }, 300);
-    });
+        }, 250);
+    }
+
+    // Try fetching status, with automatic safe fallback
+    fetch(`${scriptURL}?action=getEventStatusBoard`)
+        .then(res => res.json())
+        .then(statusData => {
+            renderAirportBoardPage(statusData);
+        })
+        .catch(err => {
+            // Graceful fallback: render scheduled flight departures
+            renderAirportBoardPage([]);
+        });
 }
 
 
