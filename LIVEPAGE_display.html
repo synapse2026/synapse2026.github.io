@@ -6428,6 +6428,7 @@ setInterval(syncVolumeWithSpotify, 5000);
         const songUri = data.uri.trim();
         const trackId = songUri.replace('spotify:track:', '').trim();
         if (!trackId) return;
+        if (isDjActive && currentDjUri === songUri) return;
 
         isDjActive = true;
         currentDjUri = songUri;
@@ -6482,16 +6483,16 @@ setInterval(syncVolumeWithSpotify, 5000);
 
     function checkMusicSignal() {
         fetch(`${scriptURL}?action=checkMusicSignal`).then(res => res.json()).then(data => {
-            if (data.signalTime && data.signalTime > lastSignalReceived) {
-                if (lastSignalReceived !== 0) forceShowNowPlaying();
+            if (data && data.signalTime && data.signalTime > lastSignalReceived) {
                 lastSignalReceived = data.signalTime;
+                forceShowNowPlaying();
             }
-        });
+        }).catch(err => console.warn("checkMusicSignal error:", err));
     }
 
     function forceShowNowPlaying() {
         fetch(`${scriptURL}?action=getTopSong`).then(res => res.json()).then(data => {
-            if (data.uri !== "none" && data.votes > 0) {
+            if (data && data.uri !== "none" && parseInt(data.votes, 10) > 0) {
                 triggerLiveSpotifyPlayback(data);
             }
         }).catch(err => console.warn("Error in forceShowNowPlaying:", err));
@@ -6501,7 +6502,7 @@ setInterval(syncVolumeWithSpotify, 5000);
     function checkAutonomousDJEngine() {
         if (isDjActive) return;
         fetch(`${scriptURL}?action=getTopSong`).then(res => res.json()).then(data => {
-            if (data && data.uri && data.uri !== "none" && data.votes > 0) {
+            if (data && data.uri && data.uri !== "none" && parseInt(data.votes, 10) > 0) {
                 triggerLiveSpotifyPlayback(data);
             }
         }).catch(err => console.warn("Autonomous DJ poll error:", err));
@@ -7201,8 +7202,10 @@ async function rotateSlides() {
 
 fetchLiveData();
 setInterval(fetchLiveData, 10000);
+checkAutonomousDJEngine();
+setInterval(checkAutonomousDJEngine, 8000);
+checkMusicSignal();
 setInterval(checkMusicSignal, 3000);
-setInterval(checkAutonomousDJEngine, 25000);
 
 // Kick off slide sequence
 scheduleNextSlide(25000);

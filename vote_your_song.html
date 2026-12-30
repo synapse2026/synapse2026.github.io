@@ -244,6 +244,12 @@
         </div>
     </div>
 
+    <!-- Live Vote Broadcast Confirmation Toast -->
+    <div id="voteToast" style="display:none; position:fixed; bottom:30px; left:50%; transform:translateX(-50%); background:rgba(10,15,30,0.96); border:2px solid var(--poster-pink); color:#fff; padding:16px 24px; border-radius:14px; z-index:99999; box-shadow:0 0 30px rgba(209,31,183,0.7); text-align:center; font-family:'Orbitron', sans-serif; max-width:90vw;">
+        <div style="font-weight:900; color:var(--poster-pink); font-size:1.15rem; margin-bottom:4px;">⚡ VOTE REGISTERED! ⚡</div>
+        <div style="color:var(--poster-blue); font-size:0.85rem; letter-spacing:1px;">Stage TV Signal Sent! Look at the Stage Screen!</div>
+    </div>
+
     <footer>
         <p>WEBSITE POWERED BY TEAM CT, EKNM GOVT. POLYTECHNIC COLLEGE, TRIKKARIPUR<br>
         DEVELOPED BY <a href="mailto:sarangsukumar@gmail.com" style="color:var(--poster-blue); text-decoration:none; font-weight:bold;">SARANGSUKUMAR@GMAIL.COM</a></p>
@@ -338,6 +344,25 @@
     }
 }
 
+        function showVoteNotification() {
+            const toast = document.getElementById('voteToast');
+            if (toast) {
+                toast.style.display = 'block';
+                if (typeof Animate !== 'undefined' || toast.classList) {
+                    toast.classList.remove('animate__fadeOutDown');
+                    toast.classList.add('animate__animated', 'animate__bounceInUp');
+                }
+                setTimeout(() => {
+                    toast.classList.remove('animate__bounceInUp');
+                    toast.classList.add('animate__fadeOutDown');
+                    setTimeout(() => {
+                        toast.style.display = 'none';
+                        toast.classList.remove('animate__fadeOutDown');
+                    }, 1000);
+                }, 5000);
+            }
+        }
+
         async function castVote(uri, btn, safeId) {
             if(userVoted) {
                 alert("Your vote has already been registered for this round!");
@@ -363,9 +388,16 @@
                     userVoted = true;
                     btn.innerHTML = "DONE";
                     const countEl = document.getElementById(`count-${safeId}`);
-                    countEl.innerText = parseInt(countEl.innerText) + 1;
-                    countEl.classList.add('pulse-up');
-                    setTimeout(() => loadSongs(true), 1000);
+                    if (countEl) {
+                        countEl.innerText = parseInt(countEl.innerText || 0) + 1;
+                        countEl.classList.add('pulse-up');
+                    }
+
+                    // Instantly trigger live music signal to TV display
+                    fetch(`${SCRIPT_URL}?action=setMusicSignal`).catch(() => {});
+
+                    showVoteNotification();
+                    setTimeout(() => loadSongs(true), 1200);
                 } else {
                     throw new Error("Failed to record vote");
                 }
