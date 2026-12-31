@@ -2587,9 +2587,10 @@
 
         .smart-qr-hub {
             bottom: 110px !important;
-            right: 25px !important;
-            width: 150px !important;
-            padding: 8px 10px !important;
+            left: 25px !important;
+            right: auto !important;
+            width: 175px !important;
+            padding: 10px 12px !important;
         }
         .qr-canvas-box {
             width: 115px !important;
@@ -2648,23 +2649,24 @@
        SYNAPSE 2026 NEXT-GEN STAGE DISPLAY ENHANCEMENTS
        ========================================================================== */
     
-    /* 1. ROTATING SMART QR CORNER HUB (PLACED AT BOTTOM RIGHT WITH SMOOTH PULSE POPUP ANIMATIONS) */
+    /* 1. ROTATING SMART QR CORNER HUB (PLACED AT BOTTOM LEFT WITH ENHANCED NEON ANIMATIONS) */
     .smart-qr-hub {
         position: absolute;
         bottom: 135px;
-        right: 45px;
+        left: 45px;
+        right: auto;
         z-index: 120;
-        background: rgba(8, 8, 18, 0.95);
+        background: rgba(6, 8, 18, 0.96);
         border: 2px solid var(--poster-blue);
-        border-radius: 18px;
-        padding: 12px 14px;
-        box-shadow: 0 0 35px rgba(31, 193, 209, 0.5), inset 0 0 15px rgba(31, 193, 209, 0.15);
-        backdrop-filter: blur(15px);
-        width: 185px;
+        border-radius: 20px;
+        padding: 14px 16px;
+        box-shadow: 0 0 40px rgba(0, 229, 255, 0.6), inset 0 0 18px rgba(0, 229, 255, 0.25);
+        backdrop-filter: blur(16px);
+        width: 215px;
         text-align: center;
         user-select: none;
         opacity: 0;
-        transform: translateY(30px) scale(0.9);
+        transform: translateY(40px) scale(0.88);
         pointer-events: none;
         transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.5s ease, box-shadow 0.5s ease;
     }
@@ -2685,8 +2687,9 @@
     }
 
     @keyframes hubNeonFloat {
-        0% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 15px rgba(31, 193, 209, 0.4)); }
-        100% { transform: translateY(-8px) scale(1.02); filter: drop-shadow(0 0 25px rgba(209, 31, 183, 0.6)); }
+        0% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 20px rgba(31, 193, 209, 0.5)); }
+        50% { transform: translateY(-10px) scale(1.03); filter: drop-shadow(0 0 32px rgba(209, 31, 183, 0.75)); }
+        100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 20px rgba(31, 193, 209, 0.5)); }
     }
 
     .smart-qr-hub:hover {
@@ -2722,15 +2725,33 @@
         position: relative;
         background: #ffffff;
         padding: 6px;
-        border-radius: 10px;
-        box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
+        overflow: hidden;
+    }
+    .qr-scan-beam {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #00f0ff, #ff007f, transparent);
+        box-shadow: 0 0 10px #00f0ff, 0 0 20px #ff007f;
+        animation: scanBeamAnim 2.4s ease-in-out infinite;
+        pointer-events: none;
+        z-index: 5;
+    }
+    @keyframes scanBeamAnim {
+        0% { top: 0%; opacity: 0.2; }
+        50% { top: 96%; opacity: 1; }
+        100% { top: 0%; opacity: 0.2; }
     }
     #qrDynamicImg {
-        width: 120px;
-        height: 120px;
+        width: 135px;
+        height: 135px;
         display: block;
         image-rendering: pixelated;
-        border-radius: 4px;
+        border-radius: 6px;
     }
     .qr-corner-bracket {
         position: absolute;
@@ -2773,11 +2794,12 @@
         transition: width 0.1s linear;
     }
 
-    /* 2. LIVE GATE ENTRY TOAST NOTIFICATIONS */
+    /* 2. LIVE GATE ENTRY TOAST NOTIFICATIONS (PLACED AT BOTTOM RIGHT TO AVOID QR HUB) */
     .gate-toast-container {
         position: absolute;
         bottom: 135px;
-        left: 25px;
+        right: 25px;
+        left: auto;
         z-index: 9998;
         display: flex;
         flex-direction: column;
@@ -7520,6 +7542,54 @@ scheduleNextSlide(25000);
         }
     }
 
+    // 1b. Stage Toast for Live Crowd DJ Votes with Student Selfie & Song
+    function showLiveVoterToast(vote) {
+        const container = document.getElementById('gateToastContainer');
+        if (!container) return;
+
+        const avatarSrc = vote.selfieData || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23080c18'/><circle cx='50' cy='42' r='20' fill='%231fc1d1'/><path d='M20 86 C20 64 34 58 50 58 C66 58 80 64 80 86 Z' fill='%23d11fb7'/></svg>";
+
+        const toast = document.createElement('div');
+        toast.className = 'gate-toast';
+        toast.style.borderColor = '#d11fb7';
+        toast.style.borderLeftColor = '#d11fb7';
+        toast.style.boxShadow = '0 0 35px rgba(209, 31, 183, 0.65)';
+        toast.innerHTML = `
+            <div style="width:52px; height:52px; border-radius:50%; border:2px solid #d11fb7; box-shadow:0 0 15px #d11fb7; overflow:hidden; flex-shrink:0; background:#000; margin-right:14px;">
+                <img src="${avatarSrc}" alt="Voter" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="toast-body">
+                <div class="toast-title" style="color:#ffd700;">🎵 NEW CROWD DJ VOTE CAST</div>
+                <div class="toast-name" style="font-size:1.15rem;">${vote.name} <small style="color:#1fc1d1; font-size:0.8rem;">(${vote.branch} ${vote.sem})</small></div>
+                <div class="toast-sub" style="color:#fff; font-weight:bold;">Voted for: <span style="color:#ffea00;">${vote.songTitle || 'Selected Track'}</span></div>
+            </div>
+        `;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+            toast.style.animation = 'toastOut 0.4s forwards';
+            setTimeout(() => toast.remove(), 400);
+        }, 6000);
+
+        while (container.children.length > 3) {
+            container.removeChild(container.firstChild);
+        }
+    }
+
+    if (typeof BroadcastChannel !== 'undefined') {
+        const djChannel = new BroadcastChannel('technova_dj_channel');
+        djChannel.onmessage = (e) => {
+            if (e.data && e.data.type === 'NEW_VOTE') {
+                showLiveVoterToast(e.data);
+            }
+        };
+    }
+    window.addEventListener('storage', (e) => {
+        if (e.key === 'technova_latest_vote' && e.newValue) {
+            try { showLiveVoterToast(JSON.parse(e.newValue)); } catch(err){}
+        }
+    });
+
     // 2. Dynamic Rotating Smart QR Corner Hub (Prioritizes Crowd DJ Song Voting QR)
     const DJ_VOTE_URL = "https://technova2027.github.io/vote_your_song.html";
 
@@ -7570,7 +7640,7 @@ scheduleNextSlide(25000);
 
     let currentQrIndex = 0;
     const QR_VISIBLE_MS = 12000;  // Visible for 12 seconds
-    const QR_HIDDEN_MS = 6000;    // Short 6s gap so attendees see it frequently
+    const QR_HIDDEN_MS = 20000;   // 20-second gap between popups (~32s full interval)
 
     function initSmartQrRotator() {
         const hubEl = document.getElementById('smartQrHub');
@@ -7938,6 +8008,7 @@ scheduleNextSlide(25000);
             <span id="qrActionCategory" class="qr-action-cat">CROWD DJ</span>
         </div>
         <div class="qr-canvas-box" id="qrBoxWrapper">
+            <div class="qr-scan-beam"></div>
             <img id="qrDynamicImg" src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://technova2027.github.io/vote_your_song.html" alt="Smart Stage QR">
             <div class="qr-corner-bracket tl"></div>
             <div class="qr-corner-bracket tr"></div>

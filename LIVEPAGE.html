@@ -3219,19 +3219,20 @@
     .smart-qr-hub {
         position: fixed;
         bottom: 135px;
-        right: 45px;
+        left: 45px;
+        right: auto;
         z-index: 120;
-        background: rgba(8, 8, 18, 0.95);
+        background: rgba(6, 8, 18, 0.96);
         border: 2px solid var(--poster-blue);
-        border-radius: 18px;
-        padding: 12px 14px;
-        box-shadow: 0 0 35px rgba(31, 193, 209, 0.5), inset 0 0 15px rgba(31, 193, 209, 0.15);
-        backdrop-filter: blur(15px);
-        width: 185px;
+        border-radius: 20px;
+        padding: 14px 16px;
+        box-shadow: 0 0 40px rgba(0, 229, 255, 0.6), inset 0 0 18px rgba(0, 229, 255, 0.25);
+        backdrop-filter: blur(16px);
+        width: 215px;
         text-align: center;
         user-select: none;
         opacity: 0;
-        transform: translateY(30px) scale(0.9);
+        transform: translateY(40px) scale(0.88);
         pointer-events: none;
         transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.5s ease, box-shadow 0.5s ease;
     }
@@ -3240,7 +3241,7 @@
         opacity: 1;
         transform: translateY(0) scale(1);
         pointer-events: auto;
-        animation: hubNeonFloat 4s ease-in-out infinite alternate;
+        animation: hubNeonFloat 3.8s ease-in-out infinite alternate;
     }
 
     #slide-music.active ~ #smartQrHub,
@@ -3251,8 +3252,9 @@
     }
 
     @keyframes hubNeonFloat {
-        0% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 15px rgba(31, 193, 209, 0.4)); }
-        100% { transform: translateY(-8px) scale(1.02); filter: drop-shadow(0 0 25px rgba(209, 31, 183, 0.6)); }
+        0% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 20px rgba(31, 193, 209, 0.5)); }
+        50% { transform: translateY(-10px) scale(1.03); filter: drop-shadow(0 0 32px rgba(209, 31, 183, 0.75)); }
+        100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 20px rgba(31, 193, 209, 0.5)); }
     }
 
     .smart-qr-hub:hover {
@@ -3288,15 +3290,33 @@
         position: relative;
         background: #ffffff;
         padding: 6px;
-        border-radius: 10px;
-        box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
+        overflow: hidden;
+    }
+    .qr-scan-beam {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #00f0ff, #ff007f, transparent);
+        box-shadow: 0 0 10px #00f0ff, 0 0 20px #ff007f;
+        animation: scanBeamAnim 2.4s ease-in-out infinite;
+        pointer-events: none;
+        z-index: 5;
+    }
+    @keyframes scanBeamAnim {
+        0% { top: 0%; opacity: 0.2; }
+        50% { top: 96%; opacity: 1; }
+        100% { top: 0%; opacity: 0.2; }
     }
     #qrDynamicImg {
-        width: 120px;
-        height: 120px;
+        width: 135px;
+        height: 135px;
         display: block;
         image-rendering: pixelated;
-        border-radius: 4px;
+        border-radius: 6px;
     }
     .qr-corner-bracket {
         position: absolute;
@@ -6066,7 +6086,7 @@ startCustomRotation();
 
     let currentQrIndex = 0;
     const QR_VISIBLE_MS = 12000;
-    const QR_HIDDEN_MS = 6000;
+    const QR_HIDDEN_MS = 20000;
 
     function initSmartQrRotator() {
         const hubEl = document.getElementById('smartQrHub');
@@ -6151,6 +6171,7 @@ startCustomRotation();
             <span id="qrActionCategory" class="qr-action-cat">CROWD DJ</span>
         </div>
         <div class="qr-canvas-box" id="qrBoxWrapper">
+            <div class="qr-scan-beam"></div>
             <img id="qrDynamicImg" src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://technova2027.github.io/vote_your_song.html" alt="Smart Stage QR">
             <div class="qr-corner-bracket tl"></div>
             <div class="qr-corner-bracket tr"></div>

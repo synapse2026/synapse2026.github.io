@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TECHNOVA 3.0 | Crowd DJ</title>
+    <title>TECHNOVA 3.0 | Crowd DJ Booth</title>
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     
     <style>
@@ -15,7 +15,7 @@
             --poster-blue: #1fc1d1;
             --poster-purple: #741fd1;
             --background-dark: #07060f;
-            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-bg: rgba(14, 18, 34, 0.88);
             --gold: #ffea00;
         }
 
@@ -38,80 +38,256 @@
             pointer-events: none;
         }
 
-        /* --- THEMED HEADER --- */
+        /* --- THEMED DJ HEADER --- */
         .navbar {
-            background: rgba(7, 6, 15, 0.85);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(31, 193, 209, 0.2);
+            background: rgba(7, 6, 15, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 2px solid rgba(31, 193, 209, 0.3);
             z-index: 1000;
             position: sticky;
             top: 0;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.8);
         }
 
         .navbar-brand {
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
             color: white !important;
-            text-shadow: 0 0 10px var(--poster-blue);
+            text-shadow: 0 0 12px var(--poster-blue);
             letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .equalizer-anim {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 18px;
+        }
+        .eq-bar {
+            width: 3px;
+            background: var(--poster-pink);
+            border-radius: 2px;
+            animation: eqBounce 1s ease-in-out infinite alternate;
+        }
+        .eq-bar:nth-child(1) { height: 60%; animation-delay: 0.1s; }
+        .eq-bar:nth-child(2) { height: 100%; animation-delay: 0.3s; }
+        .eq-bar:nth-child(3) { height: 40%; animation-delay: 0.2s; }
+        .eq-bar:nth-child(4) { height: 80%; animation-delay: 0.4s; }
+        @keyframes eqBounce {
+            0% { transform: scaleY(0.3); }
+            100% { transform: scaleY(1); }
         }
 
         .hero-title {
             font-family: 'Orbitron', sans-serif;
-            font-weight: 700;
-            color: var(--poster-pink);
+            font-weight: 900;
+            color: #fff;
             text-transform: uppercase;
-            letter-spacing: 4px;
+            letter-spacing: 3px;
             text-align: center;
-            margin-top: 30px;
-            text-shadow: 0 0 15px rgba(209, 31, 183, 0.5);
+            margin-top: 25px;
+            text-shadow: 0 0 20px rgba(31, 193, 209, 0.6);
+        }
+        .hero-sub {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--poster-blue);
+            letter-spacing: 1.5px;
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 25px;
         }
 
-        /* --- REGISTRATION CARD --- */
+        /* --- REGISTRATION BOOTH CONTAINER --- */
         #registration-container {
             position: relative;
             z-index: 100;
-            max-width: 450px;
-            margin: 40px auto;
+            max-width: 480px;
+            margin: 20px auto 40px auto;
             background: var(--card-bg);
-            padding: 30px;
-            border-radius: 20px;
+            padding: 26px 28px;
+            border-radius: 22px;
             border: 2px solid var(--poster-blue);
-            backdrop-filter: blur(15px);
-            box-shadow: 0 0 30px rgba(31, 193, 209, 0.2);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 35px rgba(31, 193, 209, 0.25), inset 0 0 15px rgba(31, 193, 209, 0.1);
+        }
+
+        .booth-tag {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--gold);
+            text-align: center;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            text-shadow: 0 0 10px rgba(255, 234, 0, 0.5);
         }
 
         .form-label {
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             color: var(--poster-blue);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             letter-spacing: 1px;
+            font-weight: 700;
         }
 
         .form-control, .form-select {
-            background: rgba(0, 0, 0, 0.6) !important;
-            border: 1px solid rgba(31, 193, 209, 0.3) !important;
+            background: rgba(0, 0, 0, 0.65) !important;
+            border: 1px solid rgba(31, 193, 209, 0.35) !important;
             color: #fff !important;
             font-family: 'Orbitron', sans-serif;
-            margin-bottom: 20px;
-            padding: 12px;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+            padding: 11px 14px;
+            border-radius: 10px;
         }
 
         .form-control:focus, .form-select:focus {
             border-color: var(--poster-pink) !important;
-            box-shadow: 0 0 15px var(--poster-pink) !important;
+            box-shadow: 0 0 18px var(--poster-pink) !important;
             outline: none;
         }
 
+        /* --- SELFIE BOOTH VIEWFINDER (FIXED FRAME SIZE) --- */
+        .selfie-studio-card {
+            background: rgba(5, 8, 18, 0.7);
+            border: 1px solid rgba(31, 193, 209, 0.3);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .selfie-frame-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .selfie-viewfinder {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            border-radius: 16px;
+            border: 2px solid var(--poster-blue);
+            background: #020308;
+            box-shadow: 0 0 25px rgba(31, 193, 209, 0.4), inset 0 0 15px rgba(31, 193, 209, 0.15);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .selfie-viewfinder video, 
+        .selfie-viewfinder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        .vf-corner {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-color: var(--poster-blue);
+            border-style: solid;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .vf-corner.tl { top: 6px; left: 6px; border-width: 3px 0 0 3px; }
+        .vf-corner.tr { top: 6px; right: 6px; border-width: 3px 3px 0 0; }
+        .vf-corner.bl { bottom: 6px; left: 6px; border-width: 0 0 3px 3px; }
+        .vf-corner.br { bottom: 6px; right: 6px; border-width: 0 3px 3px 0; }
+
+        .vf-scan-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #1fc1d1, #d11fb7, transparent);
+            box-shadow: 0 0 10px #1fc1d1;
+            animation: vfScan 2.2s linear infinite;
+            pointer-events: none;
+            z-index: 9;
+        }
+        @keyframes vfScan {
+            0% { top: 0%; opacity: 0.2; }
+            50% { top: 96%; opacity: 0.9; }
+            100% { top: 0%; opacity: 0.2; }
+        }
+
+        .vf-reticle {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border: 1px dashed rgba(31, 193, 209, 0.45);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 8;
+        }
+
+        .vf-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            color: var(--poster-blue);
+            letter-spacing: 1px;
+            margin-top: 8px;
+            font-weight: 700;
+        }
+
+        .cam-btn-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .btn-cam-action {
+            background: rgba(31, 193, 209, 0.15);
+            border: 1px solid var(--poster-blue);
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 7px 14px;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+        }
+        .btn-cam-action:hover {
+            background: var(--poster-blue);
+            color: #000;
+            box-shadow: 0 0 15px var(--poster-blue);
+        }
+
+        .btn-snap {
+            background: linear-gradient(135deg, #d11fb7, #741fd1);
+            border: none;
+            box-shadow: 0 0 18px rgba(209, 31, 183, 0.6);
+        }
+        .btn-snap:hover {
+            background: #ff007f;
+            color: #fff;
+            box-shadow: 0 0 25px #ff007f;
+        }
+
         /* --- SONG CARDS --- */
+        .search-box-wrapper {
+            max-width: 500px;
+            margin: 0 auto 20px auto;
+        }
+
         .song-card {
             background: var(--card-bg);
-            border: 1px solid rgba(31, 193, 209, 0.2);
-            border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 15px;
-            backdrop-filter: blur(10px);
+            border: 1px solid rgba(31, 193, 209, 0.22);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            backdrop-filter: blur(12px);
             transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
             position: relative;
             z-index: 10;
@@ -120,7 +296,16 @@
         .song-card:hover {
             border-color: var(--poster-pink);
             transform: translateY(-3px);
-            box-shadow: 0 0 20px rgba(209, 31, 183, 0.3);
+            box-shadow: 0 0 24px rgba(209, 31, 183, 0.35);
+        }
+
+        .song-rank-badge {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1rem;
+            color: var(--gold);
+            margin-right: 12px;
+            min-width: 28px;
         }
 
         .song-title {
@@ -128,44 +313,245 @@
             font-weight: 700;
             color: #fff;
             margin-bottom: 2px;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
         }
 
         .song-artist {
             color: var(--poster-blue);
-            font-size: 0.85rem;
-            letter-spacing: 1px;
+            font-size: 0.82rem;
+            letter-spacing: 0.8px;
         }
 
         .vote-count {
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
             color: var(--poster-pink);
-            font-size: 1.4rem;
+            font-size: 1.35rem;
         }
 
         /* --- VOTE BUTTON --- */
         .btn-vote {
             background: linear-gradient(135deg, var(--poster-blue), var(--poster-purple));
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             color: white;
             font-family: 'Orbitron', sans-serif;
             font-weight: 700;
-            padding: 10px 20px;
-            box-shadow: 0 0 15px rgba(31, 193, 209, 0.4);
+            padding: 10px 22px;
+            box-shadow: 0 0 16px rgba(31, 193, 209, 0.4);
             transition: 0.3s;
+            letter-spacing: 1px;
         }
 
         .btn-vote:hover:not(:disabled) {
-            box-shadow: 0 0 25px rgba(209, 31, 183, 0.6);
-            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(209, 31, 183, 0.65);
+            transform: scale(1.04);
+            color: #fff;
         }
 
         .btn-vote:disabled {
-            background: #444;
-            opacity: 0.7;
+            background: #333;
+            opacity: 0.6;
             box-shadow: none;
+        }
+
+        /* --- CELEBRATION VOTE SUCCESS POPUP MODAL (FIXED SIZE, EYE-CATCHING) --- */
+        .vote-modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(4, 5, 12, 0.85);
+            backdrop-filter: blur(14px);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .vote-modal-card {
+            background: rgba(10, 14, 28, 0.96);
+            border: 2px solid var(--poster-pink);
+            border-radius: 24px;
+            box-shadow: 0 0 50px rgba(209, 31, 183, 0.6), inset 0 0 20px rgba(209, 31, 183, 0.2);
+            width: 100%;
+            max-width: 360px;
+            padding: 26px 22px;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-badge {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+
+        .voter-avatar-glow {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 12px auto;
+            border-radius: 50%;
+            border: 3px solid var(--poster-blue);
+            box-shadow: 0 0 25px var(--poster-blue);
+            overflow: hidden;
+            background: #000;
+        }
+        .voter-avatar-glow img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .voter-modal-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .voter-modal-meta {
+            font-size: 0.8rem;
+            color: var(--poster-blue);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 14px;
+        }
+
+        .modal-vote-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(209, 31, 183, 0.6), transparent);
+            margin: 12px 0;
+        }
+
+        .modal-track-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .modal-song-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        .modal-song-artist {
+            color: var(--poster-blue);
+            font-size: 0.82rem;
+            margin-bottom: 12px;
+        }
+
+        .modal-stage-status {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            color: #00ff88;
+            letter-spacing: 1px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 8px;
+            padding: 6px 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #00ff88;
+            box-shadow: 0 0 8px #00ff88;
+            animation: pulseDotAnim 1s infinite alternate;
+        }
+        @keyframes pulseDotAnim {
+            from { opacity: 0.4; }
+            to { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* --- LIVE CROWD VOTES CORNER POPUP (COMPACT, NON-DISTURBING) --- */
+        .live-crowd-popup {
+            position: fixed;
+            bottom: 24px;
+            left: 20px;
+            background: rgba(8, 12, 24, 0.95);
+            border: 2px solid var(--poster-blue);
+            border-radius: 14px;
+            padding: 10px 14px;
+            box-shadow: 0 0 30px rgba(31, 193, 209, 0.5);
+            backdrop-filter: blur(16px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 330px;
+            transform: translateY(120px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .live-crowd-popup.show {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .crowd-popup-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 2px solid var(--poster-pink);
+            box-shadow: 0 0 12px var(--poster-pink);
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #000;
+        }
+        .crowd-popup-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .crowd-popup-body {
+            overflow: hidden;
+        }
+
+        .crowd-popup-tag {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.62rem;
+            color: var(--gold);
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .crowd-popup-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .crowd-popup-song {
+            font-size: 0.72rem;
+            color: var(--poster-blue);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         /* --- ANIMATIONS --- */
@@ -181,7 +567,7 @@
 
         footer {
             text-align: center;
-            padding: 40px 20px;
+            padding: 30px 20px;
             font-size: 0.7rem;
             color: #6c757d;
             letter-spacing: 2px;
@@ -196,77 +582,180 @@
 
     <nav class="navbar">
         <div class="container justify-content-center">
-            <span class="navbar-brand">TECHNOVA <span style="color:var(--poster-pink)">3.0</span></span>
+            <span class="navbar-brand">
+                <div class="equalizer-anim">
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                </div>
+                TECHNOVA <span style="color:var(--poster-pink)">3.0</span> | CROWD DJ
+            </span>
         </div>
     </nav>
 
-    <div class="container mt-4 mb-5">
-        <h2 class="hero-title animate__animated animate__fadeInDown">CROWD DJ Control</h2>
+    <div class="container mt-3 mb-5">
+        <h2 class="hero-title animate__animated animate__fadeInDown">CROWD DJ BOOTH</h2>
+        <div class="hero-sub">⚡ YOUR SONG • YOUR SELFIE • LIVE ON MAIN STAGE ⚡</div>
         
-        <!-- Live Now Playing On Stage Card (Shows current winner on mobile voting page too) -->
-        <div id="phone-now-playing" style="display:none; background:rgba(10,15,30,0.92); border:2px solid var(--poster-blue); border-radius:16px; padding:18px 20px; margin-bottom:25px; box-shadow:0 0 30px rgba(31,193,209,0.35);">
+        <!-- Live Now Playing On Stage Card -->
+        <div id="phone-now-playing" style="display:none; background:rgba(10,15,30,0.92); border:2px solid var(--poster-blue); border-radius:18px; padding:18px 20px; margin-bottom:25px; box-shadow:0 0 30px rgba(31,193,209,0.35);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <span style="font-family:'Orbitron'; font-size:0.8rem; color:var(--poster-pink); letter-spacing:1px; font-weight:700;">🎵 NOW PLAYING LIVE ON STAGE</span>
-                <span id="phone-np-votes" style="font-family:'Orbitron'; font-size:0.85rem; color:#ffd700; font-weight:bold;">🏆 0 VOTES</span>
+                <span style="font-family:'Orbitron'; font-size:0.78rem; color:var(--poster-pink); letter-spacing:1px; font-weight:700;">🎵 NOW PLAYING LIVE ON STAGE</span>
+                <span id="phone-np-votes" style="font-family:'Orbitron'; font-size:0.82rem; color:#ffd700; font-weight:bold;">🏆 0 VOTES</span>
             </div>
             <div id="phone-np-title" style="font-family:'Orbitron'; font-size:1.2rem; color:#fff; font-weight:bold; margin-bottom:2px;">Song Name</div>
             <div id="phone-np-artist" style="color:var(--poster-blue); font-size:0.85rem; margin-bottom:10px;">Artist</div>
             <div id="phone-np-embed"></div>
         </div>
 
+        <!-- STEP 1: REGISTRATION & SELFIE BOOTH -->
         <div id="registration-container" class="animate__animated animate__zoomIn">
-            <p class="text-center text-info font-monospace mb-4">⚡ ENTER THE BOOTH ⚡</p>
+            <div class="booth-tag">⚡ DJ BOOTH PASS REGISTRATION ⚡</div>
             
-            <label class="form-label">FULL NAME</label>
-            <input type="text" id="voterName" class="form-control" placeholder="Type your name here...">
+            <label class="form-label">STUDENT FULL NAME</label>
+            <input type="text" id="voterName" class="form-control" placeholder="Enter your full name...">
             
-            <label class="form-label">DEPARTMENT / BRANCH</label>
-            <select id="voterBranch" class="form-select">
-                <option value="" disabled selected>Select Branch</option>
-                <option value="CT">Computer Engineering (CT)</option>
-                <option value="EC">Electronics (EC)</option>
-                <option value="IE">Instrumentation (IE)</option>
-                <option value="CABM">CABM</option>
-                <option value="Other">Other</option>
-            </select>
+            <div class="row g-2">
+                <div class="col-7">
+                    <label class="form-label">DEPARTMENT / BRANCH</label>
+                    <select id="voterBranch" class="form-select">
+                        <option value="" disabled selected>Branch</option>
+                        <option value="CT">Computer Engg (CT)</option>
+                        <option value="EC">Electronics (EC)</option>
+                        <option value="IE">Instrumentation (IE)</option>
+                        <option value="CABM">CABM</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="col-5">
+                    <label class="form-label">SEMESTER</label>
+                    <select id="voterSem" class="form-select">
+                        <option value="" disabled selected>Sem</option>
+                        <option value="S1">S1</option>
+                        <option value="S2">S2</option>
+                        <option value="S3">S3</option>
+                        <option value="S4">S4</option>
+                        <option value="S5">S5</option>
+                        <option value="S6">S6</option>
+                    </select>
+                </div>
+            </div>
 
-            <label class="form-label">SEMESTER</label>
-            <select id="voterSem" class="form-select">
-                <option value="" disabled selected>Select Sem</option>
-                <option value="S1">S1</option>
-                <option value="S2">S2</option>
-                <option value="S3">S3</option>
-                <option value="S4">S4</option>
-                <option value="S5">S5</option>
-                <option value="S6">S6</option>
-            </select>
+            <!-- SELFIE BOOTH STUDIO (FIXED FRAME VIEWFINDER) -->
+            <div class="selfie-studio-card">
+                <div style="font-family:'Orbitron'; font-size:0.75rem; color:var(--gold); font-weight:800; letter-spacing:1px; margin-bottom:4px;">
+                    📸 TAKE YOUR STAGE SELFIE
+                </div>
+                <div style="font-size:0.7rem; color:rgba(255,255,255,0.7); margin-bottom:8px;">
+                    Your photo will pop up on the Stage TV with your vote!
+                </div>
+
+                <div class="selfie-frame-wrapper">
+                    <!-- FIXED FRAME VIEWFINDER: 180x180px -->
+                    <div class="selfie-viewfinder" id="viewfinderBox">
+                        <div class="vf-corner tl"></div>
+                        <div class="vf-corner tr"></div>
+                        <div class="vf-corner bl"></div>
+                        <div class="vf-corner br"></div>
+                        <div class="vf-scan-line" id="vfScanLine"></div>
+                        <div class="vf-reticle" id="vfReticle"></div>
+
+                        <!-- Live Camera Stream -->
+                        <video id="selfieVideo" autoplay playsinline muted style="display:none;"></video>
+
+                        <!-- Captured or Uploaded Image Preview -->
+                        <img id="selfiePreview" src="" alt="Selfie Preview" style="display:none;">
+
+                        <!-- Placeholder Icon when idle -->
+                        <div id="selfiePlaceholder" style="text-align:center; padding:10px;">
+                            <div style="font-size:2.4rem; margin-bottom:4px;">🎧</div>
+                            <div style="font-family:'Orbitron'; font-size:0.65rem; color:var(--poster-blue);">FRAME TARGET</div>
+                            <div style="font-size:0.6rem; color:rgba(255,255,255,0.5);">SQUARE 1:1 RATIO</div>
+                        </div>
+                    </div>
+                    <div class="vf-label" id="vfStatusLabel">KEEP FACE CENTERED INSIDE FRAME</div>
+                </div>
+
+                <div class="cam-btn-group">
+                    <button type="button" class="btn-cam-action" id="btnStartCam" onclick="startCamera()">
+                        📷 OPEN CAMERA
+                    </button>
+                    <button type="button" class="btn-cam-action btn-snap" id="btnSnapPhoto" onclick="captureSelfie()" style="display:none;">
+                        ⚡ SNAP PHOTO
+                    </button>
+                    <label class="btn-cam-action" style="cursor:pointer; margin-bottom:0;">
+                        📁 UPLOAD
+                        <input type="file" id="fileSelfieInput" accept="image/*" capture="user" style="display:none;" onchange="handleSelfieUpload(event)">
+                    </label>
+                    <button type="button" class="btn-cam-action" id="btnRetake" onclick="resetSelfieCamera()" style="display:none;">
+                        🔄 RETAKE
+                    </button>
+                </div>
+            </div>
             
-            <button class="btn btn-vote w-100 mt-3" onclick="startVoting()">ENTER & VOTE</button>
+            <button class="btn btn-vote w-100 mt-2" onclick="startVoting()">ENTER CROWD DJ & VOTE ⚡</button>
         </div>
 
+        <!-- STEP 2: VOTING LIST UI -->
         <div id="voting-ui" style="display: none;">
-            <p class="text-center text-secondary mb-5 small">VOTE FOR THE NEXT TRACK TO PLAY IN THE MAIN HALL</p>
+            <div class="search-box-wrapper">
+                <input type="text" id="songSearchInput" class="form-control" placeholder="🔍 Search track or artist..." oninput="filterSongs()">
+            </div>
+            <p class="text-center text-secondary mb-4 small font-monospace">TAP VOTE ON YOUR FAVORITE TRACK TO BROADCAST TO MAIN HALL</p>
+            
             <div id="poll-container" class="row justify-content-center">
                 <div class="text-center py-5">
                     <div class="spinner-border text-info" role="status"></div>
-                    <p class="mt-3 text-info font-monospace">SYNCING LIVE DATA...</p>
+                    <p class="mt-3 text-info font-monospace">SYNCING LIVE STAGE TRACKS...</p>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Live Vote Broadcast Confirmation Toast -->
-    <div id="voteToast" style="display:none; position:fixed; bottom:30px; left:50%; transform:translateX(-50%); background:rgba(10,15,30,0.96); border:2px solid var(--poster-pink); color:#fff; padding:16px 24px; border-radius:14px; z-index:99999; box-shadow:0 0 30px rgba(209,31,183,0.7); text-align:center; font-family:'Orbitron', sans-serif; max-width:90vw;">
-        <div style="font-weight:900; color:var(--poster-pink); font-size:1.15rem; margin-bottom:4px;">⚡ VOTE REGISTERED! ⚡</div>
-        <div style="color:var(--poster-blue); font-size:0.85rem; letter-spacing:1px;">Stage TV Signal Sent! Look at the Stage Screen!</div>
+    <!-- CELEBRATION VOTE SUCCESS POPUP MODAL (FIXED SIZE, EYE-CATCHING) -->
+    <div id="voteSuccessModal" class="vote-modal-backdrop" style="display:none;" onclick="if(event.target === this) closeVoteModal()">
+        <div class="vote-modal-card animate__animated animate__zoomIn">
+            <div class="modal-badge">⚡ VOTE BROADCAST SUCCESSFUL ⚡</div>
+            <div class="voter-avatar-glow">
+                <img id="modalVoterSelfie" src="" alt="Student Selfie">
+            </div>
+            <div id="modalVoterName" class="voter-modal-name">Arjun K</div>
+            <div id="modalVoterMeta" class="voter-modal-meta">CT • S6</div>
+            <div class="modal-vote-divider"></div>
+            <div class="modal-track-label">CROWD DJ VOTE REGISTERED FOR:</div>
+            <div id="modalSongTitle" class="modal-song-title">Illuminati</div>
+            <div id="modalSongArtist" class="modal-song-artist">Sushin Shyam</div>
+            <div class="modal-stage-status mt-2">
+                <span class="pulse-dot"></span> LIVE SIGNAL TRANSMITTED TO STAGE SCREEN
+            </div>
+            <button class="btn btn-vote w-100 mt-3" onclick="closeVoteModal()">AWESOME! [CLOSE]</button>
+        </div>
+    </div>
+
+    <!-- COMPACT LIVE CROWD VOTES POPUP (NON-DISTURBING CORNER NOTIFICATION) -->
+    <div id="liveCrowdPopup" class="live-crowd-popup">
+        <div class="crowd-popup-avatar">
+            <img id="crowdPopupImg" src="" alt="Voter">
+        </div>
+        <div class="crowd-popup-body">
+            <div class="crowd-popup-tag">⚡ NEW CROWD VOTE</div>
+            <div class="crowd-popup-name" id="crowdPopupName">Rahul (CT S6)</div>
+            <div class="crowd-popup-song" id="crowdPopupSong">Voted for: Illuminati 🎵</div>
+        </div>
     </div>
 
     <footer>
-        <p>WEBSITE POWERED BY TEAM CT, EKNM GOVT. POLYTECHNIC COLLEGE, TRIKKARIPUR<br>
+        <p>TECHNOVA 3.0 • CROWD DJ SYSTEM • EKNM GOVT. POLYTECHNIC COLLEGE TRIKKARIPUR<br>
         DEVELOPED BY <a href="mailto:sarangsukumar@gmail.com" style="color:var(--poster-blue); text-decoration:none; font-weight:bold;">SARANGSUKUMAR@GMAIL.COM</a></p>
     </footer>
 
+    <!-- Hidden canvas for fixed 200x200 crop processing -->
+    <canvas id="cropCanvas" width="200" height="200" style="display:none;"></canvas>
+
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
     <script>
         particlesJS("particles-js", {
             "particles": {
@@ -281,20 +770,177 @@
         });
 
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzb97bG3GTT1wMH7M9j8RDXkoqoFD_MWXFkUZS0przdUO51s-7Zyutn0FbRSRnjjH8X5A/exec"; 
+        
         let userVoted = false;
-        let voterData = { name: "", branch: "", sem: "" };
+        let allSongsList = [];
+        let cameraStream = null;
+
+        // Default Cyber DJ Avatar SVG fallback
+        const DEFAULT_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23080c18'/><circle cx='50' cy='42' r='20' fill='%231fc1d1'/><path d='M20 86 C20 64 34 58 50 58 C66 58 80 64 80 86 Z' fill='%23d11fb7'/><circle cx='38' cy='40' r='3' fill='%23fff'/><circle cx='62' cy='40' r='3' fill='%23fff'/></svg>";
+
+        let voterData = {
+            name: "",
+            branch: "",
+            sem: "",
+            selfieData: DEFAULT_AVATAR
+        };
+
+        // BroadcastChannel for cross-tab live synchronization with stage TV
+        const djBroadcast = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('technova_dj_channel') : null;
+
+        /* ==========================================================================
+           CAMERA & FIXED FRAME SELFIE STUDIO
+           ========================================================================== */
+
+        async function startCamera() {
+            try {
+                if (cameraStream) {
+                    cameraStream.getTracks().forEach(t => t.stop());
+                }
+
+                const constraints = {
+                    video: {
+                        facingMode: "user",
+                        width: { ideal: 480 },
+                        height: { ideal: 480 }
+                    },
+                    audio: false
+                };
+
+                cameraStream = await navigator.mediaDevices.getUserMedia(constraints);
+                const videoEl = document.getElementById('selfieVideo');
+                videoEl.srcObject = cameraStream;
+                videoEl.style.display = 'block';
+
+                document.getElementById('selfiePreview').style.display = 'none';
+                document.getElementById('selfiePlaceholder').style.display = 'none';
+                document.getElementById('btnStartCam').style.display = 'none';
+                document.getElementById('btnSnapPhoto').style.display = 'inline-block';
+                document.getElementById('btnRetake').style.display = 'inline-block';
+                document.getElementById('vfStatusLabel').innerText = "LOOK AT CAMERA & CLICK SNAP PHOTO";
+                document.getElementById('vfStatusLabel').style.color = "#ffea00";
+            } catch (err) {
+                console.warn("Camera access failed or denied:", err);
+                alert("Camera permission not available. You can click 'UPLOAD' to select a photo from your gallery!");
+            }
+        }
+
+        function captureSelfie() {
+            const videoEl = document.getElementById('selfieVideo');
+            if (!videoEl || !cameraStream) return;
+
+            const canvas = document.getElementById('cropCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Fixed square 200x200 crop
+            canvas.width = 200;
+            canvas.height = 200;
+
+            const vw = videoEl.videoWidth || 300;
+            const vh = videoEl.videoHeight || 300;
+            const minSide = Math.min(vw, vh);
+            const sx = (vw - minSide) / 2;
+            const sy = (vh - minSide) / 2;
+
+            ctx.drawImage(videoEl, sx, sy, minSide, minSide, 0, 0, 200, 200);
+
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+            voterData.selfieData = dataUrl;
+
+            // Stop camera hardware
+            cameraStream.getTracks().forEach(t => t.stop());
+            cameraStream = null;
+
+            // Display in fixed viewfinder frame
+            videoEl.style.display = 'none';
+            const previewEl = document.getElementById('selfiePreview');
+            previewEl.src = dataUrl;
+            previewEl.style.display = 'block';
+
+            document.getElementById('btnSnapPhoto').style.display = 'none';
+            document.getElementById('btnStartCam').style.display = 'none';
+            document.getElementById('btnRetake').style.display = 'inline-block';
+            document.getElementById('vfStatusLabel').innerText = "✅ SELFIE READY FOR STAGE TV!";
+            document.getElementById('vfStatusLabel').style.color = "#00ff88";
+        }
+
+        function handleSelfieUpload(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.getElementById('cropCanvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = 200;
+                    canvas.height = 200;
+
+                    const minSide = Math.min(img.width, img.height);
+                    const sx = (img.width - minSide) / 2;
+                    const sy = (img.height - minSide) / 2;
+
+                    ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, 200, 200);
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+
+                    voterData.selfieData = dataUrl;
+
+                    if (cameraStream) {
+                        cameraStream.getTracks().forEach(t => t.stop());
+                        cameraStream = null;
+                    }
+
+                    document.getElementById('selfieVideo').style.display = 'none';
+                    document.getElementById('selfiePlaceholder').style.display = 'none';
+                    const previewEl = document.getElementById('selfiePreview');
+                    previewEl.src = dataUrl;
+                    previewEl.style.display = 'block';
+
+                    document.getElementById('btnStartCam').style.display = 'none';
+                    document.getElementById('btnSnapPhoto').style.display = 'none';
+                    document.getElementById('btnRetake').style.display = 'inline-block';
+                    document.getElementById('vfStatusLabel').innerText = "✅ PHOTO READY FOR STAGE TV!";
+                    document.getElementById('vfStatusLabel').style.color = "#00ff88";
+                };
+                img.src = evt.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetSelfieCamera() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(t => t.stop());
+                cameraStream = null;
+            }
+            voterData.selfieData = DEFAULT_AVATAR;
+            document.getElementById('selfieVideo').style.display = 'none';
+            document.getElementById('selfiePreview').style.display = 'none';
+            document.getElementById('selfiePlaceholder').style.display = 'block';
+            document.getElementById('btnStartCam').style.display = 'inline-block';
+            document.getElementById('btnSnapPhoto').style.display = 'none';
+            document.getElementById('btnRetake').style.display = 'none';
+            document.getElementById('vfStatusLabel').innerText = "KEEP FACE CENTERED INSIDE FRAME";
+            document.getElementById('vfStatusLabel').style.color = "var(--poster-blue)";
+        }
+
+        /* ==========================================================================
+           REGISTRATION TRANSITION & SONG VOTING
+           ========================================================================== */
 
         function startVoting() {
             const name = document.getElementById('voterName').value.trim();
             const branch = document.getElementById('voterBranch').value;
             const sem = document.getElementById('voterSem').value;
 
-            if (name.length < 3 || !branch || !sem) {
-                alert("Please fill in your name, branch, and semester to continue.");
+            if (name.length < 2 || !branch || !sem) {
+                alert("Please fill in your Name, Branch, and Semester to proceed.");
                 return;
             }
 
-            voterData = { name, branch, sem };
+            voterData.name = name;
+            voterData.branch = branch;
+            voterData.sem = sem;
 
             // Transition Animation
             document.getElementById('registration-container').classList.add('animate__animated', 'animate__zoomOut');
@@ -302,90 +948,98 @@
                 document.getElementById('registration-container').style.display = 'none';
                 document.getElementById('voting-ui').style.display = 'block';
                 loadSongs();
-            }, 500);
+            }, 450);
         }
 
         async function loadSongs(isUpdate = false) {
-    try {
-        const response = await fetch(`${SCRIPT_URL}?action=getAllSongs`);
-        const data = await response.json();
-        
-        // --- THE CRITICAL FIX ---
-        // Since the Script now returns {songs: [...], recentVoter: "..."}, 
-        // we must target data.songs
-        const songs = data.songs || []; 
-        const container = document.getElementById('poll-container');
-        
-        if(isUpdate) {
-            songs.forEach(song => {
-                const safeId = song.uri.replace(/:/g, '');
-                const el = document.getElementById(`count-${safeId}`);
-                if(el && el.innerText != song.votes) {
-                    el.innerText = song.votes;
-                    el.classList.add('pulse-up');
-                    setTimeout(() => el.classList.remove('pulse-up'), 700);
-                }
-            });
-            return;
-        }
+            try {
+                const response = await fetch(`${SCRIPT_URL}?action=getAllSongs`);
+                const data = await response.json();
+                const songs = data.songs || []; 
+                allSongsList = songs;
 
-        container.innerHTML = '';
-        songs.forEach((song, index) => {
-            const safeId = song.uri.replace(/:/g, '');
-            container.innerHTML += `
-                <div class="col-12 col-md-8 col-lg-6">
-                    <div class="song-card d-flex align-items-center justify-content-between animate__animated animate__fadeInUp" style="animation-delay: ${index * 0.1}s">
-                        <div>
-                            <div class="song-title">${song.name}</div>
-                            <div class="song-artist">${song.artist}</div>
-                            <div class="mt-2">
-                                <span id="count-${safeId}" class="vote-count">${song.votes}</span>
-                                <span style="color:var(--poster-blue); font-size: 0.7rem; margin-left:5px;">VOTES</span>
-                            </div>
-                        </div>
-                        <button class="btn btn-vote" onclick="castVote('${song.uri}', this, '${safeId}')">
-                            VOTE
-                        </button>
-                    </div>
-                </div>`;
-        });
-    } catch (e) { 
-        console.error("Error loading songs:", e); 
-        document.getElementById('poll-container').innerHTML = `<p class="text-danger">Error: ${e.message}</p>`;
-    }
-}
-
-        function showVoteNotification() {
-            const toast = document.getElementById('voteToast');
-            if (toast) {
-                toast.style.display = 'block';
-                if (typeof Animate !== 'undefined' || toast.classList) {
-                    toast.classList.remove('animate__fadeOutDown');
-                    toast.classList.add('animate__animated', 'animate__bounceInUp');
+                const container = document.getElementById('poll-container');
+                
+                if (isUpdate) {
+                    songs.forEach(song => {
+                        const safeId = song.uri.replace(/:/g, '');
+                        const el = document.getElementById(`count-${safeId}`);
+                        if (el && el.innerText != song.votes) {
+                            el.innerText = song.votes;
+                            el.classList.add('pulse-up');
+                            setTimeout(() => el.classList.remove('pulse-up'), 700);
+                        }
+                    });
+                    return;
                 }
-                setTimeout(() => {
-                    toast.classList.remove('animate__bounceInUp');
-                    toast.classList.add('animate__fadeOutDown');
-                    setTimeout(() => {
-                        toast.style.display = 'none';
-                        toast.classList.remove('animate__fadeOutDown');
-                    }, 1000);
-                }, 5000);
+
+                renderSongs(songs);
+            } catch (e) { 
+                console.error("Error loading songs:", e); 
+                document.getElementById('poll-container').innerHTML = `<p class="text-danger text-center">Error syncing live tracks: ${e.message}</p>`;
             }
         }
 
-        async function castVote(uri, btn, safeId) {
-            if(userVoted) {
+        function renderSongs(songs) {
+            const container = document.getElementById('poll-container');
+            container.innerHTML = '';
+            
+            if (songs.length === 0) {
+                container.innerHTML = '<div class="text-center text-muted py-4">No matching songs found.</div>';
+                return;
+            }
+
+            songs.forEach((song, index) => {
+                const safeId = song.uri.replace(/:/g, '');
+                container.innerHTML += `
+                    <div class="col-12 col-md-8 col-lg-6 song-item-col" data-title="${song.name.toLowerCase()}" data-artist="${song.artist.toLowerCase()}">
+                        <div class="song-card d-flex align-items-center justify-content-between animate__animated animate__fadeInUp" style="animation-delay: ${Math.min(index * 0.05, 0.4)}s">
+                            <div class="d-flex align-items-center">
+                                <span class="song-rank-badge">#${index + 1}</span>
+                                <div>
+                                    <div class="song-title">${song.name}</div>
+                                    <div class="song-artist">${song.artist}</div>
+                                    <div class="mt-2">
+                                        <span id="count-${safeId}" class="vote-count">${song.votes}</span>
+                                        <span style="color:var(--poster-blue); font-size: 0.7rem; margin-left:5px; font-weight:bold;">VOTES</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-vote" onclick="castVote('${song.uri}', this, '${safeId}', '${song.name.replace(/'/g, "\\'")}', '${song.artist.replace(/'/g, "\\'")}')">
+                                VOTE
+                            </button>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function filterSongs() {
+            const q = document.getElementById('songSearchInput').value.trim().toLowerCase();
+            if (!q) {
+                renderSongs(allSongsList);
+                return;
+            }
+            const filtered = allSongsList.filter(s => 
+                s.name.toLowerCase().includes(q) || s.artist.toLowerCase().includes(q)
+            );
+            renderSongs(filtered);
+        }
+
+        /* ==========================================================================
+           VOTE CASTING & CELEBRATION MODAL
+           ========================================================================== */
+
+        async function castVote(uri, btn, safeId, songTitle, songArtist) {
+            if (userVoted) {
                 alert("Your vote has already been registered for this round!");
                 return;
             }
-            if (window.navigator.vibrate) window.navigator.vibrate(50);
+            if (window.navigator.vibrate) window.navigator.vibrate(60);
 
             btn.disabled = true;
-            btn.innerHTML = '...';
+            btn.innerHTML = 'SYNCING...';
             
             try {
-                // Construct URL with new user metadata
                 const url = `${SCRIPT_URL}?action=voteSong` + 
                             `&songUri=${encodeURIComponent(uri)}` +
                             `&voterName=${encodeURIComponent(voterData.name)}` +
@@ -397,17 +1051,41 @@
                 
                 if (result === "Vote Recorded") {
                     userVoted = true;
-                    btn.innerHTML = "DONE";
+                    btn.innerHTML = "VOTED ✅";
                     const countEl = document.getElementById(`count-${safeId}`);
                     if (countEl) {
                         countEl.innerText = parseInt(countEl.innerText || 0) + 1;
                         countEl.classList.add('pulse-up');
                     }
 
-                    // Instantly trigger live music signal to TV display
+                    // Trigger live music TV signal
                     fetch(`${SCRIPT_URL}?action=setMusicSignal`).catch(() => {});
 
-                    showVoteNotification();
+                    // Broadcast vote event across tabs and to stage TV
+                    const votePayload = {
+                        type: 'NEW_VOTE',
+                        name: voterData.name,
+                        branch: voterData.branch,
+                        sem: voterData.sem,
+                        songTitle: songTitle,
+                        songArtist: songArtist,
+                        selfieData: voterData.selfieData,
+                        timestamp: Date.now()
+                    };
+
+                    if (djBroadcast) {
+                        djBroadcast.postMessage(votePayload);
+                    }
+                    try {
+                        localStorage.setItem('technova_latest_vote', JSON.stringify(votePayload));
+                    } catch(err) {}
+
+                    // Open Celebrity Vote Modal
+                    openVoteSuccessModal(songTitle, songArtist);
+
+                    // Show live corner popup
+                    showCrowdVotePopup(votePayload);
+
                     setTimeout(() => loadSongs(true), 1200);
                 } else {
                     throw new Error("Failed to record vote");
@@ -415,11 +1093,79 @@
             } catch (e) {
                 btn.disabled = false;
                 btn.innerHTML = "VOTE";
-                alert("Connection lost. Please try voting again.");
+                alert("Connection glitch. Please tap vote again!");
             }
         }
 
-        // Check and display currently playing top song directly on mobile screen
+        function openVoteSuccessModal(songTitle, songArtist) {
+            document.getElementById('modalVoterSelfie').src = voterData.selfieData || DEFAULT_AVATAR;
+            document.getElementById('modalVoterName').innerText = voterData.name;
+            document.getElementById('modalVoterMeta').innerText = `${voterData.branch} • ${voterData.sem}`;
+            document.getElementById('modalSongTitle').innerText = songTitle;
+            document.getElementById('modalSongArtist').innerText = songArtist;
+
+            const modal = document.getElementById('voteSuccessModal');
+            modal.style.display = 'flex';
+
+            // Confetti burst
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 70,
+                    spread: 80,
+                    origin: { y: 0.6 },
+                    colors: ['#1fc1d1', '#d11fb7', '#ffea00', '#00ff88']
+                });
+            }
+        }
+
+        function closeVoteModal() {
+            document.getElementById('voteSuccessModal').style.display = 'none';
+        }
+
+        /* ==========================================================================
+           COMPACT LIVE CROWD VOTES POPUP (NON-DISTURBING CORNER NOTIFICATION)
+           ========================================================================== */
+
+        let crowdPopupTimer = null;
+
+        function showCrowdVotePopup(data) {
+            const popup = document.getElementById('liveCrowdPopup');
+            if (!popup) return;
+
+            document.getElementById('crowdPopupImg').src = data.selfieData || DEFAULT_AVATAR;
+            document.getElementById('crowdPopupName').innerText = `${data.name} (${data.branch} ${data.sem})`;
+            document.getElementById('crowdPopupSong').innerText = `Voted: ${data.songTitle} 🎵`;
+
+            popup.classList.add('show');
+
+            clearTimeout(crowdPopupTimer);
+            crowdPopupTimer = setTimeout(() => {
+                popup.classList.remove('show');
+            }, 5500);
+        }
+
+        // Listen for votes broadcasted from other attendees
+        if (djBroadcast) {
+            djBroadcast.onmessage = (event) => {
+                if (event.data && event.data.type === 'NEW_VOTE') {
+                    showCrowdVotePopup(event.data);
+                }
+            };
+        }
+
+        window.addEventListener('storage', (event) => {
+            if (event.key === 'technova_latest_vote' && event.newValue) {
+                try {
+                    const data = JSON.parse(event.newValue);
+                    showCrowdVotePopup(data);
+                } catch(e) {}
+            }
+        });
+
+        /* ==========================================================================
+           STAGE SPOTIFY LEADER TRACK CHECKER
+           ========================================================================== */
+
         async function checkPhoneNowPlaying() {
             try {
                 const res = await fetch(`${SCRIPT_URL}?action=getTopSong`);
@@ -436,7 +1182,7 @@
                             <iframe src="https://open.spotify.com/embed/track/${trackId}?utm_source=generator&theme=0&autoplay=1" 
                                 width="100%" height="80" frameBorder="0" 
                                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                                loading="lazy" style="border-radius:10px; margin-top:6px;">
+                                loading="lazy" style="border-radius:12px; margin-top:6px;">
                             </iframe>
                         `;
                     }
@@ -450,12 +1196,11 @@
         checkPhoneNowPlaying();
         setInterval(checkPhoneNowPlaying, 8000);
 
-        // Auto-refresh vote counts every 15 seconds if voting list is visible
         setInterval(() => {
             if (document.getElementById('voting-ui').style.display === 'block') {
                 loadSongs(true);
             }
-        }, 15000);
+        }, 12000);
     </script>
 </body>
 </html>
