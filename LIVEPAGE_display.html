@@ -7240,35 +7240,90 @@ scheduleNextSlide(25000);
 
 
 
-    document.body.addEventListener('click', () => {
-        const fan = document.getElementById('fanfareAudio');
-        const clap = document.getElementById('clappingAudio');
-        const dj = document.getElementById('stageDjAudio');
-        if (fan) fan.play().then(() => fan.pause()).catch(()=>{});
-        if (clap) clap.play().then(() => clap.pause()).catch(()=>{});
-        if (dj) dj.play().then(() => dj.pause()).catch(()=>{});
-    }, {once: true});
+    // --- SILENT AUDIO ENGINE & UNLOCK CONTROLLER ---
+    let isAudioUnlocked = false;
+
+    function updateAudioButtonState(active) {
+        const btn = document.getElementById('btnAudioToggle');
+        const text = document.getElementById('audioText');
+        const icon = document.getElementById('audioIcon');
+        if (text) text.textContent = active ? "SOUND ACTIVE" : "ENABLE SOUND";
+        if (icon) icon.textContent = active ? "🔊" : "🔇";
+        if (btn) {
+            if (active) {
+                btn.style.borderColor = "var(--gold)";
+                btn.style.background = "rgba(255, 234, 0, 0.22)";
+                btn.style.color = "var(--gold)";
+                btn.style.boxShadow = "0 0 18px rgba(255, 234, 0, 0.45)";
+            } else {
+                btn.style.borderColor = "rgba(255, 255, 255, 0.2)";
+                btn.style.background = "rgba(10, 15, 29, 0.75)";
+                btn.style.color = "#fff";
+                btn.style.boxShadow = "none";
+            }
+        }
+    }
+
+    function unlockAudio() {
+        isAudioUnlocked = true;
+        updateAudioButtonState(true);
+        try {
+            // 1. Silent Web Audio API Context Unlock (Zero volume, inaudible)
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+                const ctx = new AudioCtx();
+                if (ctx.state === 'suspended') {
+                    ctx.resume().catch(() => {});
+                }
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                gain.gain.value = 0;
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(0);
+                osc.stop(0.001);
+            }
+
+            // 2. Silent HTML5 Audio Element Unlock (1-sample blank audio)
+            const silent = new Audio("data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA");
+            silent.volume = 0.01;
+            silent.play().catch(() => {});
+        } catch (e) {
+            console.warn("Audio unlock attempt:", e);
+        }
+    }
+
+    // Auto-detect on page load if browser already allows autoplay (e.g. Site Settings -> Sound: Allow)
+    window.addEventListener('DOMContentLoaded', () => {
+        const testAudio = new Audio("data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA");
+        testAudio.volume = 0.01;
+        testAudio.play().then(() => {
+            isAudioUnlocked = true;
+            updateAudioButtonState(true);
+        }).catch(() => {
+            updateAudioButtonState(false);
+        });
+    });
+
+    // Omnipresent silent unlock on ANY first user gesture across the entire window
+    ['click', 'keydown', 'pointerdown', 'touchstart'].forEach(evt => {
+        window.addEventListener(evt, () => {
+            if (!isAudioUnlocked) unlockAudio();
+        }, { passive: true });
+    });
 
     // --- HUD Quick Action Handlers (Fullscreen & Audio Unlock) ---
     const btnAudio = document.getElementById('btnAudioToggle');
-    const audioText = document.getElementById('audioText');
     const btnFullscreen = document.getElementById('btnFullscreenToggle');
-
-    function unlockAudio() {
-        const fan = document.getElementById('fanfareAudio');
-        const clap = document.getElementById('clappingAudio');
-        const dj = document.getElementById('stageDjAudio');
-        if (fan) fan.play().then(() => fan.pause()).catch(() => {});
-        if (clap) clap.play().then(() => clap.pause()).catch(() => {});
-        if (dj) dj.play().then(() => dj.pause()).catch(() => {});
-        if (audioText) audioText.textContent = "SOUND ACTIVE";
-        if (btnAudio) btnAudio.style.borderColor = "var(--gold)";
-    }
 
     if (btnAudio) {
         btnAudio.addEventListener('click', (e) => {
             e.stopPropagation();
-            unlockAudio();
+            if (!isAudioUnlocked) {
+                unlockAudio();
+            } else {
+                updateAudioButtonState(true);
+            }
         });
     }
 

@@ -5324,14 +5324,24 @@ startCustomRotation();
         document.getElementById('ampm').innerText = d.getHours() >= 12 ? 'PM' : 'AM';
     }, 1000);
 
-    document.body.addEventListener('click', () => {
-        const fan = document.getElementById('fanfareAudio');
-        const clap = document.getElementById('clappingAudio');
-        const dj = document.getElementById('stageDjAudio');
-        if (fan) fan.play().then(() => fan.pause()).catch(()=>{});
-        if (clap) clap.play().then(() => clap.pause()).catch(()=>{});
-        if (dj) dj.play().then(() => dj.pause()).catch(()=>{});
-    }, {once: true});
+    // Silent Audio Unlock Controller
+    let isAudioUnlocked = false;
+    function unlockAudio() {
+        if (isAudioUnlocked) return;
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+                const ctx = new AudioCtx();
+                if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+            }
+            const silent = new Audio("data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA");
+            silent.volume = 0.01;
+            silent.play().then(() => { isAudioUnlocked = true; }).catch(() => {});
+        } catch(e) {}
+    }
+    ['click', 'keydown', 'pointerdown', 'touchstart'].forEach(evt => {
+        window.addEventListener(evt, unlockAudio, { passive: true });
+    });
 </script>
 <script id="cinema-orbit-script">
     let activeCinemaIndex = 0;
