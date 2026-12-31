@@ -3835,6 +3835,130 @@
         background: #00ff88;
         box-shadow: 0 0 12px #00ff88;
     }
+
+    /* ROTATING SMART QR CORNER HUB */
+    .smart-qr-hub {
+        position: fixed;
+        bottom: 135px;
+        right: 45px;
+        z-index: 120;
+        background: rgba(8, 8, 18, 0.95);
+        border: 2px solid var(--poster-blue);
+        border-radius: 18px;
+        padding: 12px 14px;
+        box-shadow: 0 0 35px rgba(31, 193, 209, 0.5), inset 0 0 15px rgba(31, 193, 209, 0.15);
+        backdrop-filter: blur(15px);
+        width: 185px;
+        text-align: center;
+        user-select: none;
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+        pointer-events: none;
+        transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .smart-qr-hub.visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+        animation: hubNeonFloat 4s ease-in-out infinite alternate;
+    }
+
+    #slide-music.active ~ #smartQrHub,
+    body:has(#slide-music.active) #smartQrHub {
+        opacity: 0 !important;
+        pointer-events: none !important;
+        visibility: hidden !important;
+    }
+
+    @keyframes hubNeonFloat {
+        0% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 15px rgba(31, 193, 209, 0.4)); }
+        100% { transform: translateY(-8px) scale(1.02); filter: drop-shadow(0 0 25px rgba(209, 31, 183, 0.6)); }
+    }
+
+    .smart-qr-hub:hover {
+        transform: scale(1.05) translateY(-5px);
+    }
+    .qr-badge-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+    }
+    .qr-tag-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.72rem;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+        color: var(--poster-blue);
+        text-transform: uppercase;
+    }
+    .qr-pulse-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--poster-blue);
+        box-shadow: 0 0 10px var(--poster-blue);
+        animation: pulseGlow 1.2s infinite alternate;
+    }
+    .qr-canvas-box {
+        position: relative;
+        background: #ffffff;
+        padding: 6px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+    }
+    #qrDynamicImg {
+        width: 120px;
+        height: 120px;
+        display: block;
+        image-rendering: pixelated;
+        border-radius: 4px;
+    }
+    .qr-corner-bracket {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        border-color: var(--poster-blue);
+        border-style: solid;
+        pointer-events: none;
+    }
+    .qr-corner-bracket.tl { top: -2px; left: -2px; border-width: 3px 0 0 3px; }
+    .qr-corner-bracket.tr { top: -2px; right: -2px; border-width: 3px 3px 0 0; }
+    .qr-corner-bracket.bl { bottom: -2px; left: -2px; border-width: 0 0 3px 3px; }
+    .qr-corner-bracket.br { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; }
+    .qr-action-title {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.82rem;
+        font-weight: 900;
+        color: #fff;
+        letter-spacing: 1px;
+        margin-top: 4px;
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+    }
+    .qr-action-sub {
+        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.75);
+        line-height: 1.15;
+    }
+    .qr-progress-bar-container {
+        width: 100%;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 2px;
+        margin-top: 6px;
+        overflow: hidden;
+    }
+    .qr-progress-bar {
+        width: 100%;
+        height: 100%;
+        background: var(--poster-blue);
+        transition: width 0.1s linear;
+    }
 </style>
 </head>
 
@@ -7104,7 +7228,160 @@ startCustomRotation();
         initLiveBrainLightning();
     }, 400);
 
+    // Dynamic Rotating Smart QR Corner Hub (Prioritizes Crowd DJ Song Voting QR)
+    const DJ_VOTE_URL = "https://technova2027.github.io/vote_your_song.html";
 
+    const smartQrStages = [
+        {
+            cat: "CROWD DJ",
+            title: "VOTE NEXT TRACK",
+            sub: "Scan to queue live music 🎵",
+            url: DJ_VOTE_URL,
+            borderColor: "#d11fb7"
+        },
+        {
+            cat: "AUDIENCE CAM",
+            title: "SNAP & PROJECT",
+            sub: "Upload selfie to stage screen 📸",
+            url: window.location.origin + "/camera.html",
+            borderColor: "#ffea00"
+        },
+        {
+            cat: "CROWD DJ",
+            title: "VOTE NEXT TRACK",
+            sub: "Scan to queue live music 🎵",
+            url: DJ_VOTE_URL,
+            borderColor: "#d11fb7"
+        },
+        {
+            cat: "SPOT REGISTRATION",
+            title: "SPOT ENTRY OPEN",
+            sub: "Register for active competitions ⚡",
+            url: window.location.origin + "/registration.html",
+            borderColor: "#1fc1d1"
+        },
+        {
+            cat: "CROWD DJ",
+            title: "VOTE NEXT TRACK",
+            sub: "Scan to queue live music 🎵",
+            url: DJ_VOTE_URL,
+            borderColor: "#d11fb7"
+        },
+        {
+            cat: "LIVE RADAR",
+            title: "TRACK EVENT STATUS",
+            sub: "Venues, locations & live times 📍",
+            url: window.location.origin + "/events.html",
+            borderColor: "#2ed573"
+        }
+    ];
+
+    let currentQrIndex = 0;
+    const QR_VISIBLE_MS = 12000;
+    const QR_HIDDEN_MS = 6000;
+
+    function initSmartQrRotator() {
+        const hubEl = document.getElementById('smartQrHub');
+        const qrImg = document.getElementById('qrDynamicImg');
+        const qrCat = document.getElementById('qrActionCategory');
+        const qrTitle = document.getElementById('qrActionTitle');
+        const qrSub = document.getElementById('qrActionSubtitle');
+        const qrBar = document.getElementById('qrTimerBar');
+
+        if (!hubEl || !qrImg || !qrCat || !qrTitle || !qrSub || !qrBar) {
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initSmartQrRotator);
+            } else {
+                setTimeout(initSmartQrRotator, 300);
+            }
+            return;
+        }
+
+        if (hubEl.dataset.rotatorActive === 'true') return;
+        hubEl.dataset.rotatorActive = 'true';
+
+        function applyQr(index) {
+            const musicSlide = document.getElementById('slide-music');
+            if (musicSlide && musicSlide.classList.contains('active')) {
+                hubEl.classList.remove('visible');
+                setTimeout(() => {
+                    currentQrIndex = (currentQrIndex + 1) % smartQrStages.length;
+                    applyQr(currentQrIndex);
+                }, QR_HIDDEN_MS);
+                return;
+            }
+
+            const item = smartQrStages[index];
+            hubEl.style.borderColor = item.borderColor;
+            hubEl.style.boxShadow = `0 0 35px ${item.borderColor}88, inset 0 0 15px ${item.borderColor}33`;
+
+            qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(item.url)}`;
+            qrCat.innerText = item.cat;
+            qrCat.style.borderColor = item.borderColor;
+            qrCat.style.color = item.borderColor;
+            qrTitle.innerText = item.title;
+            qrSub.innerText = item.sub;
+
+            qrBar.style.backgroundColor = item.borderColor;
+            qrBar.style.transition = 'none';
+            qrBar.style.width = '100%';
+
+            hubEl.classList.add('visible');
+
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    qrBar.style.transition = `width ${QR_VISIBLE_MS}ms linear`;
+                    qrBar.style.width = '0%';
+                });
+            });
+
+            setTimeout(() => {
+                hubEl.classList.remove('visible');
+                setTimeout(() => {
+                    currentQrIndex = (currentQrIndex + 1) % smartQrStages.length;
+                    applyQr(currentQrIndex);
+                }, QR_HIDDEN_MS);
+            }, QR_VISIBLE_MS);
+        }
+
+        setTimeout(() => {
+            applyQr(0);
+        }, 1500);
+    }
+
+    document.addEventListener('DOMContentLoaded', initSmartQrRotator);
+    window.addEventListener('load', initSmartQrRotator);
+    initSmartQrRotator();
+
+</script>
+
+<!-- DYNAMIC ROTATING SMART QR CORNER HUB -->
+<div id="smartQrHub" class="smart-qr-hub" title="Scan with your smartphone!">
+    <div class="qr-badge-inner">
+        <div class="qr-tag-row">
+            <span class="qr-pulse-dot" id="qrPulseDot"></span>
+            <span id="qrActionCategory" class="qr-action-cat">CROWD DJ</span>
+        </div>
+        <div class="qr-canvas-box" id="qrBoxWrapper">
+            <img id="qrDynamicImg" src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://technova2027.github.io/vote_your_song.html" alt="Smart Stage QR">
+            <div class="qr-corner-bracket tl"></div>
+            <div class="qr-corner-bracket tr"></div>
+            <div class="qr-corner-bracket bl"></div>
+            <div class="qr-corner-bracket br"></div>
+        </div>
+        <div class="qr-text-block">
+            <div id="qrActionTitle" class="qr-action-title">VOTE NEXT TRACK</div>
+            <div id="qrActionSubtitle" class="qr-action-sub">Scan to queue live music 🎵</div>
+        </div>
+        <div class="qr-progress-bar-container">
+            <div id="qrTimerBar" class="qr-progress-bar"></div>
+        </div>
+    </div>
+</div>
+<script>
+    if (typeof initSmartQrRotator === 'function') {
+        initSmartQrRotator();
+    }
 </script>
 </body>
 

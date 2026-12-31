@@ -7581,7 +7581,17 @@ scheduleNextSlide(25000);
         const qrBar = document.getElementById('qrTimerBar');
         const qrWrapper = document.getElementById('qrBoxWrapper');
 
-        if (!hubEl || !qrImg || !qrCat || !qrTitle || !qrSub || !qrBar) return;
+        if (!hubEl || !qrImg || !qrCat || !qrTitle || !qrSub || !qrBar) {
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initSmartQrRotator);
+            } else {
+                setTimeout(initSmartQrRotator, 300);
+            }
+            return;
+        }
+
+        if (hubEl.dataset.rotatorActive === 'true') return;
+        hubEl.dataset.rotatorActive = 'true';
 
         function applyQr(index) {
             // Don't pop up over dedicated music slide which already shows a prominent voting QR
@@ -7634,10 +7644,10 @@ scheduleNextSlide(25000);
             }, QR_VISIBLE_MS);
         }
 
-        // Start initial appearance after 2.5 seconds
+        // Start initial appearance after 1.5 seconds
         setTimeout(() => {
             applyQr(0);
-        }, 2500);
+        }, 1500);
     }
 
     // 3. Next Event Live Countdown Ticker
@@ -7893,6 +7903,14 @@ scheduleNextSlide(25000);
     setTimeout(applyAutoFitScaling, 50);
 
     // Boot up the Stage Enhancements
+    document.addEventListener('DOMContentLoaded', () => {
+        initSmartQrRotator();
+        initNextEventCountdown();
+    });
+    window.addEventListener('load', () => {
+        initSmartQrRotator();
+        initNextEventCountdown();
+    });
     initSmartQrRotator();
     initNextEventCountdown();
 
@@ -7935,6 +7953,11 @@ scheduleNextSlide(25000);
         </div>
     </div>
 </div>
+<script>
+    if (typeof initSmartQrRotator === 'function') {
+        initSmartQrRotator();
+    }
+</script>
 
 <!-- LIVE GATE ENTRY TOAST NOTIFICATIONS -->
 <div id="gateToastContainer" class="gate-toast-container"></div>
