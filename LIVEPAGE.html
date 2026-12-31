@@ -57,9 +57,12 @@
     .np-time { font-family: 'Share Tech Mono'; color: #888; font-size: 1.1rem; border-top: 1px solid #333; padding-top: 8px; margin-top: 5px; display: flex; justify-content: space-between; }
 
     /* --- DJ POLL --- */
-    .poll-layout { display: grid; grid-template-columns: 1fr 380px; gap: 40px; height: 80%; margin-top: 100px; }
-    .poll-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-content: center; }
-    .poll-item { background: var(--glass); border-left: 8px solid var(--poster-pink); padding: 15px; border-radius: 0 15px 15px 0; animation: slideIn 0.5s ease-out forwards; opacity: 0; }
+    .poll-layout { display: grid; grid-template-columns: 1fr 440px; gap: 45px; height: calc(100% - 95px); margin: 85px auto 0 auto; max-width: 1800px; align-items: center; box-sizing: border-box; }
+    .poll-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-content: center; }
+    .poll-item { background: var(--glass); border-left: 10px solid var(--poster-pink); padding: 18px 22px; border-radius: 0 16px 16px 0; animation: slideIn 0.5s ease-out forwards; opacity: 0; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); }
+    .qr-card { text-align: center; background: rgba(8, 12, 24, 0.88); padding: 22px 25px; border-radius: 20px; border: 2px solid var(--poster-blue); box-shadow: 0 0 35px rgba(31, 193, 209, 0.4), inset 0 0 15px rgba(31, 193, 209, 0.1); display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; margin: 0 auto; width: 100%; max-width: 400px; }
+    .qr-card img { width: 270px !important; height: 270px !important; border-radius: 14px; box-shadow: 0 0 35px rgba(31, 193, 209, 0.65); border: 4px solid #ffffff; display: block; image-rendering: pixelated; }
+    .qr-text { font-family: 'Orbitron', sans-serif; font-size: 1.85rem !important; font-weight: 900; margin-top: 15px; color: var(--gold) !important; text-transform: uppercase; letter-spacing: 2.5px; animation: textPulse 2s infinite; text-shadow: 0 0 15px rgba(255, 215, 0, 0.6); }
     @keyframes slideIn { from { transform: translateX(-30px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
     .poll-label { display: flex; justify-content: space-between; font-family: 'Orbitron'; margin-bottom: 8px; font-size: 1.1rem;}
     .progress-track { background: rgba(255,255,255,0.1); height: 20px; border-radius: 5px; overflow: hidden;}
@@ -3458,9 +3461,9 @@
     <div class="poll-layout">
         <div class="poll-bars" id="poll-bars-container"></div>
         
-        <div class="qr-card" style="margin-top: 50px;">
+        <div class="qr-card">
             <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://technova2027.github.io/vote_your_song.html" alt="QR">
-            <div class="qr-text" style="color:#000; font-family:Orbitron; font-weight:900; margin-top:10px; text-align:center;">SCAN TO VOTE</div>
+            <div class="qr-text">SCAN TO VOTE</div>
         </div>
     </div>
 </div>
