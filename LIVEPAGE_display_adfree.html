@@ -3848,6 +3848,8 @@
 
 <audio id="clappingAudio" src="clapping.mp3" loop preload="auto"></audio>
 
+<audio id="stageDjAudio" preload="auto"></audio>
+
 
 
 <div class="college-header">EKNM Govt. Polytechnic College Trikaripur</div>
@@ -5592,46 +5594,39 @@ const allEvents = [
 
 
     function stopAllCeremonyAudio() {
+        const fan = document.getElementById('fanfareAudio');
+        const clap = document.getElementById('clappingAudio');
+        const dj = document.getElementById('stageDjAudio');
 
-    const fan = document.getElementById('fanfareAudio');
-
-    const clap = document.getElementById('clappingAudio');
-
-    // Only stop if we are NOT on the winners slide
-
-    if (slides[currentSlide] !== 'slide-winners') {
-
-        if (fan) { fan.pause(); fan.currentTime = 0; }
-
-        if (clap) { clap.pause(); clap.currentTime = 0; }
-
+        // Only stop if we are NOT on the winners slide
+        if (slides[currentSlide] !== 'slide-winners') {
+            if (fan) { fan.pause(); fan.currentTime = 0; }
+            if (clap) { clap.pause(); clap.currentTime = 0; }
+            if (dj && isDjActive) dj.volume = 1.0;
+        } else {
+            if (dj && isDjActive) dj.volume = 0.2;
+        }
     }
 
-}
-
-function syncVolumeWithSpotify() {
-
-    fetch(`${scriptURL}?action=getMusicState`)
-
-        .then(res => res.text())
-
-        .then(state => {
-
-            const fan = document.getElementById('fanfareAudio');
-
-            const clap = document.getElementById('clappingAudio');
-
-            
-
-            if (state.trim() === "playing") {
-
-                // Reduce volume to 20% if Spotify is active
-
-                if (fan) fan.volume = 0.2;
-
-                if (clap) clap.volume = 0.2;
-
-            } else {
+    function syncVolumeWithSpotify() {
+        fetch(`${scriptURL}?action=getMusicState`)
+            .then(res => res.text())
+            .then(state => {
+                const fan = document.getElementById('fanfareAudio');
+                const clap = document.getElementById('clappingAudio');
+                const dj = document.getElementById('stageDjAudio');
+                
+                if (state.trim() === "playing") {
+                    // Reduce ceremony volume to 20% if Spotify is active
+                    if (fan) fan.volume = 0.2;
+                    if (clap) clap.volume = 0.2;
+                } else {
+                    // Restore full volume
+                    if (fan) fan.volume = 1.0;
+                    if (clap) clap.volume = 1.0;
+                }
+            });
+    }
 
                 // Restore full volume
 
@@ -5762,6 +5757,33 @@ setInterval(syncVolumeWithSpotify, 5000);
                     style="border-radius: 12px; border: 1px solid var(--poster-blue); margin-top: 10px;">
                 </iframe>
             `;
+        }
+
+        // Native Stage DJ Audio Player: Automatically fetch and play song audio directly on TV/stage speakers
+        const djAudio = document.getElementById('stageDjAudio');
+        if (djAudio && data.name) {
+            const cleanName = data.name.replace(/\(.*?\)/g, '').trim();
+            const cleanArtist = (data.artist || '').replace(/,/g, ' ').trim();
+            const query = encodeURIComponent(`${cleanName} ${cleanArtist}`.trim());
+            fetch(`https://itunes.apple.com/search?term=${query}&media=music&entity=song&limit=1`)
+                .then(r => r.json())
+                .then(res => {
+                    if (res.results && res.results.length > 0 && res.results[0].previewUrl) {
+                        djAudio.src = res.results[0].previewUrl;
+                        djAudio.currentTime = 0;
+                        djAudio.volume = 1.0;
+                        djAudio.play().then(() => {
+                            if (statusEl) statusEl.innerText = "STATUS: 🎵 PLAYING LIVE AUDIO";
+                        }).catch(e => {
+                            console.warn("Direct audio autoplay restricted:", e);
+                        });
+                        djAudio.onended = () => {
+                            isDjActive = false;
+                            currentDjUri = null;
+                            fetch(`${scriptURL}?action=setMusicState&state=idle`).catch(() => {});
+                        };
+                    }
+                }).catch(e => console.warn("Audio search error:", e));
         }
 
         const card = document.getElementById('now-playing');
@@ -6514,11 +6536,12 @@ startCustomRotation();
 
 
     document.body.addEventListener('click', () => {
-
-        document.getElementById('fanfareAudio').play().then(() => document.getElementById('fanfareAudio').pause());
-
-        document.getElementById('clappingAudio').play().then(() => document.getElementById('clappingAudio').pause());
-
+        const fan = document.getElementById('fanfareAudio');
+        const clap = document.getElementById('clappingAudio');
+        const dj = document.getElementById('stageDjAudio');
+        if (fan) fan.play().then(() => fan.pause()).catch(()=>{});
+        if (clap) clap.play().then(() => clap.pause()).catch(()=>{});
+        if (dj) dj.play().then(() => dj.pause()).catch(()=>{});
     }, {once: true});
 
 </script>
