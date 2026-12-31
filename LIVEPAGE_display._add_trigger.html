@@ -5668,20 +5668,6 @@ const allEvents = [
             });
     }
 
-                // Restore full volume
-
-                if (fan) fan.volume = 1.0;
-
-                if (clap) clap.volume = 1.0;
-
-            }
-
-        });
-
-}
-
-
-
 // Check every 5 seconds
 
 setInterval(syncVolumeWithSpotify, 5000);
@@ -5763,6 +5749,44 @@ setInterval(syncVolumeWithSpotify, 5000);
     let isDjActive = false;
     let currentDjUri = null;
 
+    function fetchAudioPreview(cleanName, cleanArtist) {
+        const q1 = encodeURIComponent((cleanName + ' ' + cleanArtist).trim());
+        const q2 = encodeURIComponent(cleanName.trim());
+
+        // 1. Priority search: India store with limit=5
+        return fetch(`https://itunes.apple.com/search?term=${q1}&country=IN&media=music&entity=song&limit=5`)
+            .then(r => r.json())
+            .then(res => {
+                if (res.results && res.results.length > 0) {
+                    const match = res.results.find(item => item.previewUrl);
+                    if (match) return match.previewUrl;
+                }
+                // 2. Global fallback search with limit=5
+                return fetch(`https://itunes.apple.com/search?term=${q1}&media=music&entity=song&limit=5`)
+                    .then(r => r.json())
+                    .then(res2 => {
+                        if (res2.results && res2.results.length > 0) {
+                            const match = res2.results.find(item => item.previewUrl);
+                            if (match) return match.previewUrl;
+                        }
+                        // 3. Song title alone fallback with limit=5
+                        return fetch(`https://itunes.apple.com/search?term=${q2}&country=IN&media=music&entity=song&limit=5`)
+                            .then(r => r.json())
+                            .then(res3 => {
+                                if (res3.results && res3.results.length > 0) {
+                                    const match = res3.results.find(item => item.previewUrl);
+                                    if (match) return match.previewUrl;
+                                }
+                                return null;
+                            });
+                    });
+            })
+            .catch(err => {
+                console.warn("Audio preview search error:", err);
+                return null;
+            });
+    }
+
     function triggerLiveSpotifyPlayback(data) {
         if (!data || !data.uri || data.uri === "none") return;
         const songUri = data.uri.trim();
@@ -5804,26 +5828,26 @@ setInterval(syncVolumeWithSpotify, 5000);
         if (djAudio && data.name) {
             const cleanName = data.name.replace(/\(.*?\)/g, '').trim();
             const cleanArtist = (data.artist || '').replace(/,/g, ' ').trim();
-            const query = encodeURIComponent(`${cleanName} ${cleanArtist}`.trim());
-            fetch(`https://itunes.apple.com/search?term=${query}&media=music&entity=song&limit=1`)
-                .then(r => r.json())
-                .then(res => {
-                    if (res.results && res.results.length > 0 && res.results[0].previewUrl) {
-                        djAudio.src = res.results[0].previewUrl;
-                        djAudio.currentTime = 0;
-                        djAudio.volume = 1.0;
-                        djAudio.play().then(() => {
-                            if (statusEl) statusEl.innerText = "STATUS: 🎵 PLAYING LIVE AUDIO";
-                        }).catch(e => {
-                            console.warn("Direct audio autoplay restricted:", e);
-                        });
-                        djAudio.onended = () => {
-                            isDjActive = false;
-                            currentDjUri = null;
-                            fetch(`${scriptURL}?action=setMusicState&state=idle`).catch(() => {});
-                        };
-                    }
-                }).catch(e => console.warn("Audio search error:", e));
+            fetchAudioPreview(cleanName, cleanArtist).then(previewUrl => {
+                if (previewUrl) {
+                    djAudio.src = previewUrl;
+                    djAudio.currentTime = 0;
+                    djAudio.muted = false;
+                    djAudio.volume = (typeof slides !== 'undefined' && slides[currentSlide] === 'slide-winners') ? 0.2 : 1.0;
+                    djAudio.play().then(() => {
+                        if (statusEl) statusEl.innerText = "STATUS: 🎵 PLAYING LIVE AUDIO";
+                    }).catch(e => {
+                        console.warn("Direct audio autoplay restricted:", e);
+                    });
+                    djAudio.onended = () => {
+                        isDjActive = false;
+                        currentDjUri = null;
+                        fetch(`${scriptURL}?action=setMusicState&state=idle`).catch(() => {});
+                    };
+                } else {
+                    console.warn("No audio preview found for:", cleanName, cleanArtist);
+                }
+            });
         }
 
         const card = document.getElementById('now-playing');
@@ -6576,15 +6600,36 @@ startCustomRotation();
     let isAudioUnlocked = false;
     function unlockAudio() {
         if (isAudioUnlocked) return;
+        isAudioUnlocked = true;
         try {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             if (AudioCtx) {
                 const ctx = new AudioCtx();
                 if (ctx.state === 'suspended') ctx.resume().catch(() => {});
             }
-            const silent = new Audio("data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA");
+            const fan = document.getElementById('fanfareAudio');
+            const clap = document.getElementById('clappingAudio');
+            const dj = document.getElementById('stageDjAudio');
+            const silentWav = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+
+            [fan, clap, dj].forEach(el => {
+                if (el) {
+                    const originalMuted = el.muted;
+                    if (!el.src || el.src === "" || el.src === window.location.href) {
+                        el.src = silentWav;
+                    }
+                    el.muted = true;
+                    el.play().then(() => {
+                        el.pause();
+                        el.currentTime = 0;
+                        el.muted = originalMuted;
+                    }).catch(() => {});
+                }
+            });
+
+            const silent = new Audio(silentWav);
             silent.volume = 0.01;
-            silent.play().then(() => { isAudioUnlocked = true; }).catch(() => {});
+            silent.play().catch(() => {});
         } catch(e) {}
     }
     ['click', 'keydown', 'pointerdown', 'touchstart'].forEach(evt => {
