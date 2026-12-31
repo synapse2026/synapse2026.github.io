@@ -1630,26 +1630,33 @@
 
     /* --- AIRPORT BOARD (CLEAN SIMPLER EVENT TRACKER) --- */
     .airport-board {
-        margin-top: 80px;
-        padding: 0 40px;
+        margin: 85px auto 0 auto;
+        padding: 0 30px;
+        max-width: 1800px;
+        height: calc(100% - 95px);
+        box-sizing: border-box;
         display: flex;
         flex-direction: column;
-        gap: 30px;
+        justify-content: space-between;
+        gap: 14px;
     }
 
     .event-row {
         background: rgba(0, 0, 0, 0.82);
         border: 1px solid rgba(255, 255, 255, 0.18);
-        border-radius: 16px;
+        border-radius: 14px;
         display: grid;
-        grid-template-columns: 460px max-content 1fr;
-        column-gap: 40px;
+        grid-template-columns: 440px max-content 1fr;
+        column-gap: 35px;
         align-items: center;
-        padding: 38px 45px;
+        padding: 16px 36px;
         position: relative;
         overflow: hidden;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
         transition: all 0.3s ease;
+        flex: 1;
+        min-height: 0;
+        max-height: 135px;
     }
 
     .event-row::before {
@@ -2805,7 +2812,7 @@
     /* Central 3D Glowing Cyber Brain Core */
     #slide-nexus .nexus-brain-centerpiece {
         position: absolute;
-        top: 48%; left: 50%;
+        top: 45%; left: 50%;
         transform: translate(-50%, -50%);
         z-index: 10;
         display: flex;
@@ -2885,8 +2892,8 @@
 
     #slide-nexus .brain-visual-container {
         position: relative;
-        width: 440px;
-        max-width: 80vw;
+        width: 480px;
+        max-width: 90%;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -2898,14 +2905,13 @@
     #slide-nexus .nexus-brain-image {
         width: 100%;
         height: auto;
+        max-height: 420px;
         object-fit: contain;
         display: block;
-        mask-image: radial-gradient(circle at 50% 50%, #000 25%, transparent 68%);
-        -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 25%, transparent 68%);
         mix-blend-mode: screen;
-        filter: drop-shadow(0 0 40px rgba(0, 229, 255, 0.95)) 
-                drop-shadow(0 0 85px rgba(176, 38, 255, 0.75))
-                drop-shadow(0 0 135px rgba(0, 255, 136, 0.45));
+        filter: drop-shadow(0 0 35px rgba(0, 229, 255, 0.9)) 
+                drop-shadow(0 0 70px rgba(176, 38, 255, 0.65))
+                drop-shadow(0 0 110px rgba(0, 255, 136, 0.4));
     }
     #slide-nexus .brain-laser-scanline {
         position: absolute;
@@ -3074,15 +3080,16 @@
         box-shadow: 0 0 20px rgba(0, 229, 255, 0.45);
     }
 
-    @media (max-width: 1024px) {
-        .nexus-live-stage {
-            grid-template-columns: 1fr;
-            gap: 30px;
-            overflow-y: auto;
-        }
-        #slide-nexus .nexus-orbit-arena {
-            height: 420px;
-        }
+    /* Always lock nexus stage to 2-column side-by-side layout inside proportional stage */
+    .nexus-live-stage {
+        display: grid;
+        grid-template-columns: 800px 1fr;
+        gap: 40px;
+        width: 100%;
+        height: 100%;
+        align-items: center;
+        position: relative;
+        z-index: 2;
     }
 
 
@@ -6228,7 +6235,7 @@ const assets = (type === "ACHIEVEMENT") ? allAssets : allAssets.slice(0, 5);
 
 let currentEventPage = 0;
 
-const eventsPerPage = 3;
+const eventsPerPage = 4;
 
 
 
