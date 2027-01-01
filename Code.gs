@@ -1,7 +1,13 @@
 /**
  * ============================================================================
- * TECHNOVA 3.0 / SYNAPSE: GOOGLE APPS SCRIPT BACKEND (Code.gs)
- * Multi-Folder Google Drive Router + Live HUD API Endpoints
+ * TECHNOVA 3.0 / SYNAPSE: COMPLETE ALL-IN-ONE BACKEND SCRIPT (Code.gs)
+ * 
+ * Features Included:
+ *  1. Multi-Folder Google Drive Router (Song Selfies, Mentor Cam, Live Snaps, Winners)
+ *  2. Live TV HUD Data Feeds (Photo stream, Paid counts, Winners count, Attendee ticker)
+ *  3. Spotify DJ & Crowd Voting System (getAllSongs, getTopSong, voteSong, resetVotes)
+ *  4. Music State & Signal Real-Time Sync (setMusicState, checkMusicSignal)
+ *  5. Event Status Board & Master Registrations
  * ============================================================================
  */
 
@@ -9,7 +15,7 @@
 // 1. GOOGLE DRIVE FOLDER CONFIGURATION
 // ----------------------------------------------------------------------------
 // Paste your specific Google Drive Folder IDs below, OR leave them as "" 
-// and the script will automatically create them in your Google Drive!
+// to let the script automatically create and manage them in your Google Drive!
 const FOLDERS = {
   SONG_SELFIE:    "", // 🎵 Folder for Student Song Voter Selfies
   MENTOR_SELFIE:  "", // 📸 Folder for Mentor / Teacher Selfies
@@ -19,7 +25,7 @@ const FOLDERS = {
 };
 
 /**
- * Returns the destination folder for a given category.
+ * Resolves destination folder for a given category.
  * If no folder ID is provided or lookup fails, auto-creates/locates a subfolder
  * inside a master "TECHNOVA_3.0_MEDIA" folder in your Google Drive.
  */
@@ -167,14 +173,137 @@ function doPost(e) {
 }
 
 // ----------------------------------------------------------------------------
-// 3. HTTP GET HANDLER (Live TV HUD, Attendees, Stats)
+// 3. HTTP GET HANDLER (Live TV HUD, Spotify DJ, Voting, Event Board)
 // ----------------------------------------------------------------------------
 function doGet(e) {
   try {
-    const action = (e && e.parameter && e.parameter.action) ? e.parameter.action : "getLiveTVData";
+    const p = (e && e.parameter) ? e.parameter : {};
+    const action = p.action || "getLiveTVData";
     const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const props = PropertiesService.getScriptProperties();
 
-    // 1. Live TV HUD Data
+    // ==========================================
+    // 🎵 SPOTIFY DJ & CROWD VOTING SYSTEM
+    // ==========================================
+
+    // 1. Get All Songs with Vote Counts
+    if (action === "getAllSongs") {
+      const songSheet = ss.getSheetByName("Songs");
+      let songs = [];
+      if (songSheet) {
+        const rows = songSheet.getDataRange().getValues();
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          if (r[0]) {
+            songs.push({
+              name: String(r[0] || ""),
+              artist: String(r[1] || ""),
+              uri: String(r[2] || ""),
+              votes: Number(r[3] || 0),
+              lastVoter: String(r[4] || "")
+            });
+          }
+        }
+      }
+      return responseJson({ songs: songs });
+    }
+
+    // 2. Cast a Vote for a Song
+    if (action === "voteSong") {
+      const songUri = p.songUri;
+      const voterName = p.voterName || "Student DJ";
+      const voterBranch = p.voterBranch || "";
+      const voterSem = p.voterSem || "";
+      const voterTag = voterName + (voterBranch ? ` (${voterBranch} ${voterSem})` : '');
+
+      const songSheet = ss.getSheetByName("Songs");
+      if (songSheet && songUri) {
+        const data = songSheet.getDataRange().getValues();
+        for (let i = 1; i < data.length; i++) {
+          if (String(data[i][2]).trim() === String(songUri).trim()) {
+            const currentVotes = Number(data[i][3] || 0);
+            songSheet.getRange(i + 1, 4).setValue(currentVotes + 1);
+
+            // Append voter to history
+            const existingVoters = String(data[i][4] || '');
+            const updatedVoters = existingVoters ? (existingVoters + " | " + voterTag) : voterTag;
+            songSheet.getRange(i + 1, 5).setValue(updatedVoters);
+            break;
+          }
+        }
+      }
+      // Signal live stage to refresh votes
+      props.setProperty("musicSignal", Date.now().toString());
+      return ContentService.createTextOutput("Vote Recorded").setMimeType(ContentService.MimeType.TEXT);
+    }
+
+    // 3. Get Top Voted Song
+    if (action === "getTopSong") {
+      const songSheet = ss.getSheetByName("Songs");
+      let topSong = { votes: 0, uri: "none", name: "None", artist: "", voter: "" };
+      if (songSheet) {
+        const rows = songSheet.getDataRange().getValues();
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          const votes = Number(r[3] || 0);
+          if (votes > topSong.votes) {
+            topSong = {
+              name: String(r[0] || ""),
+              artist: String(r[1] || ""),
+              uri: String(r[2] || ""),
+              votes: votes,
+              voter: String(r[4] || "")
+            };
+          }
+        }
+      }
+      return responseJson(topSong);
+    }
+
+    // 4. Reset Votes for a Played Song
+    if (action === "resetVotes") {
+      const songUri = p.uri;
+      const songSheet = ss.getSheetByName("Songs");
+      if (songSheet && songUri) {
+        const data = songSheet.getDataRange().getValues();
+        for (let i = 1; i < data.length; i++) {
+          if (String(data[i][2]).trim() === String(songUri).trim()) {
+            songSheet.getRange(i + 1, 4).setValue(0);
+            songSheet.getRange(i + 1, 5).setValue("");
+            break;
+          }
+        }
+      }
+      props.setProperty("musicSignal", Date.now().toString());
+      return responseJson({ status: "reset", uri: songUri });
+    }
+
+    // 5. Real-Time Music Signal Trigger
+    if (action === "setMusicSignal") {
+      props.setProperty("musicSignal", Date.now().toString());
+      return responseJson({ status: "signal_set", time: Date.now() });
+    }
+
+    // 6. Check Music Signal
+    if (action === "checkMusicSignal") {
+      const sig = props.getProperty("musicSignal") || "0";
+      return responseJson({ signalTime: Number(sig) });
+    }
+
+    // 7. Get / Set Music Playback State
+    if (action === "getMusicState") {
+      const state = props.getProperty("musicState") || "idle";
+      return ContentService.createTextOutput(state).setMimeType(ContentService.MimeType.TEXT);
+    }
+    if (action === "setMusicState") {
+      const state = p.state || "idle";
+      props.setProperty("musicState", state);
+      return responseJson({ status: "updated", state: state });
+    }
+
+    // ==========================================
+    // 📺 LIVE TV HUD & STATS FEED
+    // ==========================================
     if (action === "getLiveTVData") {
       const photoSheet = ss.getSheetByName("Photos");
       let photos = [];
@@ -184,30 +313,30 @@ function doGet(e) {
           const r = rows[i];
           if (r[1]) {
             photos.push({
-              url: r[1],
-              event: r[2] || "Technova 3.0",
-              type: r[3] || "PHOTO"
+              url: String(r[1]),
+              event: String(r[2] || "Technova 3.0"),
+              type: String(r[3] || "PHOTO")
             });
           }
         }
       }
 
-      // Read registrations / stats
       let regSheet = ss.getSheetByName("Registrations") || ss.getSheetByName("Master");
       let paidCount = 0, winCount = 0, recent = [];
       if (regSheet) {
         const regRows = regSheet.getDataRange().getValues();
         for (let j = 1; j < regRows.length; j++) {
           const row = regRows[j];
-          if (String(row[7] || "").toUpperCase() === "PAID" || String(row[7] || "").toUpperCase() === "SUCCESS") {
+          const payStatus = String(row[7] || "").toUpperCase();
+          if (payStatus === "PAID" || payStatus === "SUCCESS") {
             paidCount++;
           }
           if (row[9]) winCount++;
           if (j >= regRows.length - 10 && row[1]) {
             recent.push({
-              name: row[1],
-              dept: row[4] || "",
-              sem: row[5] || ""
+              name: String(row[1]),
+              dept: String(row[4] || ""),
+              sem: String(row[5] || "")
             });
           }
         }
@@ -220,7 +349,33 @@ function doGet(e) {
       });
     }
 
-    // 2. Master Registrations Data
+    // ==========================================
+    // 📋 EVENT STATUS BOARD
+    // ==========================================
+    if (action === "getEventStatusBoard") {
+      let eventSheet = ss.getSheetByName("Events") || ss.getSheetByName("EventStatus");
+      let events = [];
+      if (eventSheet) {
+        const rows = eventSheet.getDataRange().getValues();
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          if (r[0]) {
+            events.push({
+              name: String(r[0]),
+              entry: Boolean(r[1]),
+              started: Boolean(r[2]),
+              completed: Boolean(r[3]),
+              attendees: []
+            });
+          }
+        }
+      }
+      return responseJson(events);
+    }
+
+    // ==========================================
+    // 📝 MASTER REGISTRATIONS ROSTER
+    // ==========================================
     if (action === "getMasterData") {
       let regSheet = ss.getSheetByName("Registrations") || ss.getSheetByName("Master");
       if (!regSheet) return responseJson([]);
