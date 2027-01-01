@@ -7580,35 +7580,119 @@ function fetchLiveData() {
 
     let currentSlide = 0;
 
-const slides = [
+    const ALL_MASTER_SLIDES = [
+        { id: 'slide-nexus', key: 'nexus', name: 'Countdown & Nexus' },
+        { id: 'slide-status', key: 'status', name: 'Flight Status' },
+        { id: 'slide-schedule', key: 'schedule', name: 'Event Schedule' },
+        { id: 'slide-mentor', key: 'mentor', name: 'Mentor Cam' },
+        { id: 'slide-winners', key: 'winners', name: 'Live Snaps' },
+        { id: 'slide-achievements', key: 'achievements', name: 'Achievements' },
+        { id: 'slide-music', key: 'music', name: 'Song Voting' },
+        { id: 'slide-photos', key: 'photos', name: 'Photo Stream' },
+        { id: 'slide-attendees', key: 'attendees', name: 'VIP Attendees' },
+        { id: 'slide-video', key: 'video', name: 'Sponsors & Videos' }
+    ];
 
-    'slide-nexus',
-    'slide-status',
-	
+    let slides = ALL_MASTER_SLIDES.map(s => s.id);
 
-    
+    function updateActiveSlidesFromConfig(config) {
+        if (!config || typeof config !== 'object') return;
+        const active = ALL_MASTER_SLIDES.filter(s => config[s.key] !== false).map(s => s.id);
+        slides = active.length > 0 ? active : ['slide-nexus'];
+        if (currentSlide >= slides.length) currentSlide = 0;
 
-    'slide-schedule',
-	
-	'slide-mentor',
+        // Bottom sponsor scroller toggle
+        const footerEl = document.querySelector('footer.footer');
+        if (footerEl) {
+            footerEl.style.display = config.footer === false ? 'none' : '';
+        }
 
-   
+        // If current slide is no longer active, rotate smoothly
+        const currentActiveEl = document.querySelector('.slide.active');
+        if (currentActiveEl && !slides.includes(currentActiveEl.id)) {
+            currentActiveEl.classList.remove('active');
+            const targetId = slides[currentSlide] || 'slide-nexus';
+            const nextEl = document.getElementById(targetId);
+            if (nextEl) nextEl.classList.add('active');
+        }
+    }
 
-    'slide-winners',
-	
-	 'slide-achievements',
+    function loadStageConfig() {
+        let config = {
+            nexus: true,
+            status: true,
+            schedule: true,
+            mentor: true,
+            winners: true,
+            achievements: true,
+            music: true,
+            photos: true,
+            attendees: true,
+            video: true,
+            footer: true,
+            ticker: true
+        };
 
-     // New dedicated slide
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('sections')) {
+            const enabledKeys = urlParams.get('sections').toLowerCase().split(',');
+            Object.keys(config).forEach(k => {
+                config[k] = enabledKeys.includes(k);
+            });
+        } else if (urlParams.has('skip')) {
+            const disabledKeys = urlParams.get('skip').toLowerCase().split(',');
+            disabledKeys.forEach(k => {
+                if (config.hasOwnProperty(k)) config[k] = false;
+            });
+        } else {
+            try {
+                const saved = localStorage.getItem('technova_stage_config');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    config = { ...config, ...parsed };
+                }
+            } catch (e) {
+                console.warn("Failed to load stage config from localStorage", e);
+            }
+        }
 
-    'slide-music',
+        updateActiveSlidesFromConfig(config);
+        return config;
+    }
 
-    'slide-photos',
+    // Initialize Stage Config on boot
+    loadStageConfig();
 
-    'slide-attendees',
-	'slide-video'
-	
+    // Listen for real-time updates from Live Control Center via BroadcastChannel
+    try {
+        const stageChannel = new BroadcastChannel('technova_stage_control');
+        stageChannel.onmessage = (event) => {
+            const msg = event.data;
+            if (!msg) return;
+            if (msg.type === 'STAGE_CONFIG_UPDATE') {
+                updateActiveSlidesFromConfig(msg.config);
+                console.log("[Stage Control] Slides updated via BroadcastChannel:", slides);
+            } else if (msg.type === 'JUMP_TO_SLIDE') {
+                jumpToSlide(msg.slideId);
+            } else if (msg.type === 'BROADCAST_ANNOUNCEMENT') {
+                showFlashAnnouncement(msg.message);
+            } else if (msg.type === 'DISMISS_ANNOUNCEMENT') {
+                dismissFlashAnnouncement();
+            }
+        };
+    } catch (e) {
+        console.warn("BroadcastChannel not supported in this browser:", e);
+    }
 
-];
+    // Listen for storage events (across tabs/windows)
+    window.addEventListener('storage', (e) => {
+        if (e.key === 'technova_stage_config') {
+            try {
+                const parsed = JSON.parse(e.newValue);
+                updateActiveSlidesFromConfig(parsed);
+            } catch (err) {}
+        }
+    });
 
     
 

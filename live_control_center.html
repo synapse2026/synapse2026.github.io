@@ -647,7 +647,539 @@
             border-color: var(--neon-cyan);
         }
 
-        /* QR Code Modal */
+        
+        /* =====================================================================
+           MASTER MODE SWITCHER (STAGE CONTROL vs URL CONTROL CENTRE)
+           ===================================================================== */
+        .master-nav-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+        @media (max-width: 768px) {
+            .master-nav-bar { grid-template-columns: 1fr; }
+        }
+
+        .master-nav-tab {
+            background: rgba(13, 23, 41, 0.85);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 16px;
+            padding: 20px 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            color: var(--text-main);
+        }
+
+        .master-nav-tab:hover {
+            border-color: var(--neon-cyan);
+            background: rgba(13, 23, 41, 0.95);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.15);
+        }
+
+        .master-nav-tab.active {
+            border-color: var(--neon-cyan);
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.14), rgba(13, 23, 41, 0.95));
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.25);
+        }
+
+        .tab-indicator-dot {
+            width: 14px; height: 14px;
+            border-radius: 50%;
+            background: var(--neon-green);
+            box-shadow: 0 0 15px var(--neon-green);
+            flex-shrink: 0;
+            animation: pulseDot 2s infinite alternate;
+        }
+        .dot-cyan { background: var(--neon-cyan); box-shadow: 0 0 15px var(--neon-cyan); }
+
+        @keyframes pulseDot {
+            0% { opacity: 0.6; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.15); }
+        }
+
+        .tab-text-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .tab-main-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tab-sub-title {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .tab-badge-live {
+            background: rgba(0, 255, 136, 0.15);
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 6px 14px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .tab-badge-count {
+            background: rgba(0, 229, 255, 0.15);
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 6px 14px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        /* =====================================================================
+           STAGE CONTROL STYLES
+           ===================================================================== */
+        .stage-hero-panel {
+            background: linear-gradient(135deg, rgba(13, 23, 41, 0.92), rgba(20, 10, 35, 0.88));
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-hero-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green), var(--neon-magenta));
+        }
+
+        .stage-hero-text h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            color: #fff;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+        .stage-hero-text h2 span { color: var(--neon-green); }
+
+        .stage-hero-text p {
+            color: var(--text-dim);
+            font-size: 0.92rem;
+            max-width: 750px;
+            line-height: 1.5;
+        }
+
+        .stage-stats-block {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .stage-stat-item {
+            background: rgba(4, 7, 14, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 12px 20px;
+            text-align: center;
+        }
+        .stage-stat-val {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--neon-green);
+        }
+        .stage-stat-lbl {
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        /* Bulk Action Bar */
+        .stage-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: rgba(13, 23, 41, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 14px 20px;
+            margin-bottom: 28px;
+        }
+
+        .stage-btn-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 8px;
+            padding: 9px 16px;
+            color: var(--text-main);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.25s all ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-action:hover {
+            background: rgba(0, 229, 255, 0.15);
+            border-color: var(--neon-cyan);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+        }
+
+        .btn-action.btn-enable-all:hover {
+            background: rgba(0, 255, 136, 0.18);
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn-action.btn-disable-all:hover {
+            background: rgba(255, 0, 127, 0.18);
+            border-color: var(--neon-magenta);
+            color: var(--neon-magenta);
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.3);
+        }
+
+        /* Stage Section Cards Grid */
+        .stage-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+            gap: 22px;
+            margin-bottom: 35px;
+        }
+        @media (max-width: 500px) {
+            .stage-cards-grid { grid-template-columns: 1fr; }
+        }
+
+        .stage-section-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-section-card.is-enabled {
+            border-color: rgba(0, 255, 136, 0.4);
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.08);
+        }
+
+        .stage-section-card.is-disabled {
+            border-color: rgba(255, 255, 255, 0.1);
+            opacity: 0.65;
+            filter: grayscale(0.4);
+        }
+
+        .stage-card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 14px;
+        }
+
+        .stage-card-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .stage-card-icon {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--neon-cyan);
+            flex-shrink: 0;
+        }
+        .icon-green { background: rgba(0, 255, 136, 0.1); border-color: rgba(0, 255, 136, 0.3); color: var(--neon-green); }
+        .icon-magenta { background: rgba(255, 0, 127, 0.1); border-color: rgba(255, 0, 127, 0.3); color: var(--neon-magenta); }
+        .icon-amber { background: rgba(255, 183, 0, 0.1); border-color: rgba(255, 183, 0, 0.3); color: var(--neon-amber); }
+        .icon-purple { background: rgba(157, 78, 221, 0.1); border-color: rgba(157, 78, 221, 0.3); color: var(--neon-purple); }
+
+        .stage-card-title h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.02rem;
+            color: #fff;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .stage-slide-badge {
+            display: inline-block;
+            font-family: monospace;
+            font-size: 0.72rem;
+            color: var(--neon-cyan);
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .stage-card-desc {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            line-height: 1.45;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .stage-card-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Toggle Button */
+        .stage-toggle-btn {
+            flex: 1;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: 0.25s all ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-transform: uppercase;
+        }
+
+        .stage-toggle-btn.state-enabled {
+            background: rgba(0, 255, 136, 0.15);
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.25);
+        }
+        .stage-toggle-btn.state-enabled:hover {
+            background: rgba(0, 255, 136, 0.25);
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.45);
+        }
+
+        .stage-toggle-btn.state-disabled {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: var(--text-dim);
+        }
+        .stage-toggle-btn.state-disabled:hover {
+            background: rgba(255, 0, 127, 0.15);
+            border-color: var(--neon-magenta);
+            color: var(--neon-magenta);
+        }
+
+        .btn-stage-jump {
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            color: var(--neon-cyan);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s all;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        .btn-stage-jump:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        /* Broadcast Announcement Overlay Box */
+        .stage-broadcast-box {
+            background: linear-gradient(135deg, rgba(255, 0, 127, 0.08), rgba(13, 23, 41, 0.9));
+            border: 1px solid rgba(255, 0, 127, 0.35);
+            border-radius: 18px;
+            padding: 26px;
+            margin-bottom: 35px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            box-shadow: 0 0 35px rgba(255, 0, 127, 0.12);
+        }
+
+        .broadcast-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .broadcast-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            color: #fff;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .broadcast-input-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .broadcast-input-row input {
+            flex: 1;
+            min-width: 280px;
+            padding: 12px 18px;
+            background: rgba(5, 10, 20, 0.85);
+            border: 1px solid rgba(255, 0, 127, 0.35);
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.92rem;
+            outline: none;
+            transition: 0.25s all;
+        }
+        .broadcast-input-row input:focus {
+            border-color: var(--neon-magenta);
+            box-shadow: 0 0 18px rgba(255, 0, 127, 0.35);
+        }
+
+        .btn-broadcast {
+            background: linear-gradient(135deg, var(--neon-magenta), #ff4081);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 22px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: 0.25s all;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-broadcast:hover {
+            box-shadow: 0 0 25px var(--neon-magenta);
+            transform: translateY(-1px);
+        }
+
+        .btn-dismiss-broadcast {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-dim);
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: 0.2s all;
+        }
+        .btn-dismiss-broadcast:hover {
+            color: #fff;
+            border-color: #fff;
+        }
+
+        /* Configured Stage Link Generator Box */
+        .stage-link-box {
+            background: rgba(13, 23, 41, 0.85);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 16px;
+            padding: 22px 26px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .stage-link-info h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.98rem;
+            color: #fff;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .stage-link-info p {
+            font-size: 0.82rem;
+            color: var(--text-dim);
+        }
+        .stage-link-url-display {
+            font-family: monospace;
+            font-size: 0.82rem;
+            color: var(--neon-cyan);
+            background: rgba(4, 7, 14, 0.7);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            padding: 8px 14px;
+            border-radius: 8px;
+            max-width: 600px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+/* QR Code Modal */
         #qrModal {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -838,6 +1370,129 @@
     </header>
 
     <main>
+
+        <!-- MASTER MODE SWITCHER: STAGE CONTROL vs URL CONTROL CENTRE -->
+        <div class="master-nav-bar">
+            <button class="master-nav-tab active" id="tabStageControl" onclick="switchMasterMode('stage-control')">
+                <div class="tab-indicator-dot"></div>
+                <div class="tab-text-wrap">
+                    <span class="tab-main-title"><i class="fa-solid fa-sliders"></i> STAGE CONTROL</span>
+                    <span class="tab-sub-title">LIVE DISPLAY SECTION MANAGER</span>
+                </div>
+                <span class="tab-badge-live" id="badgeActiveSections">11/11 ACTIVE</span>
+            </button>
+            <button class="master-nav-tab" id="tabUrlControl" onclick="switchMasterMode('url-control')">
+                <div class="tab-indicator-dot dot-cyan"></div>
+                <div class="tab-text-wrap">
+                    <span class="tab-main-title"><i class="fa-solid fa-link"></i> URL CONTROL CENTRE</span>
+                    <span class="tab-sub-title">ALL 12 LIVE PROJECTOR & CROWD CONTROLLERS</span>
+                </div>
+                <span class="tab-badge-count">12 URLS</span>
+            </button>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- MASTER SECTION 1: STAGE CONTROL (LIVE DISPLAY SECTIONS)           -->
+        <!-- ================================================================= -->
+        <div id="stageControlSection" class="master-section-view">
+
+            <!-- Stage Hero Status Panel -->
+            <section class="stage-hero-panel">
+                <div class="stage-hero-text">
+                    <h2>Live Display <span>Stage Control</span></h2>
+                    <p>
+                        Govern every live presentation section and overlay on the auditorium projector in real-time. By default, all sections are enabled. Toggle any section ON or OFF to dynamically control what displays on the main stage screen.
+                    </p>
+                </div>
+                <div class="stage-stats-block">
+                    <div class="stage-stat-item">
+                        <div class="stage-stat-val" id="stageActiveCounter">11 / 11</div>
+                        <div class="stage-stat-lbl">Active Sections</div>
+                    </div>
+                    <div class="stage-stat-item">
+                        <div class="stage-stat-val" style="color: var(--neon-cyan);"><i class="fa-solid fa-satellite-dish"></i> SYNCED</div>
+                        <div class="stage-stat-lbl">Stage Broadcaster</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Master Bulk Actions Toolbar -->
+            <div class="stage-toolbar">
+                <div class="stage-btn-group">
+                    <button class="btn-action btn-enable-all" onclick="enableAllSections()">
+                        <i class="fa-solid fa-check-double"></i> ENABLE ALL
+                    </button>
+                    <button class="btn-action btn-disable-all" onclick="disableAllSections()">
+                        <i class="fa-solid fa-ban"></i> DISABLE ALL
+                    </button>
+                    <button class="btn-action" onclick="resetStageDefaults()">
+                        <i class="fa-solid fa-rotate-left"></i> RESET TO DEFAULTS
+                    </button>
+                </div>
+                <div class="stage-btn-group">
+                    <button class="btn-action" onclick="copyConfiguredStageUrl()">
+                        <i class="fa-solid fa-copy"></i> COPY STAGE URL WITH CONFIG
+                    </button>
+                    <a class="btn-action" id="btnLaunchStage" href="LIVEPAGE_display.html" target="_blank" style="color: var(--neon-cyan); border-color: var(--neon-cyan);">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> LAUNCH DISPLAY
+                    </a>
+                </div>
+            </div>
+
+            <!-- Instant Stage Broadcast Overlay Banner -->
+            <div class="stage-broadcast-box">
+                <div class="broadcast-header">
+                    <div class="broadcast-title">
+                        <i class="fa-solid fa-bullhorn" style="color: var(--neon-magenta);"></i>
+                        <span>URGENT STAGE BROADCAST ANNOUNCEMENT</span>
+                    </div>
+                    <span style="font-size: 0.75rem; color: var(--text-dim); font-family: 'Orbitron';">INSTANT SCREEN OVERLAY</span>
+                </div>
+                <div class="broadcast-input-row">
+                    <input type="text" id="stageAnnouncementInput" placeholder="Enter urgent alert (e.g. INAUGURAL CEREMONY BEGINS IN 5 MINUTES IN AUDITORIUM A)">
+                    <button class="btn-broadcast" onclick="broadcastStageAnnouncement()">
+                        <i class="fa-solid fa-paper-plane"></i> PUSH TO STAGE
+                    </button>
+                    <button class="btn-dismiss-broadcast" onclick="dismissStageAnnouncement()">
+                        <i class="fa-solid fa-xmark"></i> DISMISS OVERLAY
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stage Section Cards Grid -->
+            <div class="category-header">
+                <div class="category-title">
+                    <span class="cat-dot dot-control"></span>
+                    <span>AUDITORIUM PRESENTATION SECTIONS</span>
+                </div>
+                <div class="category-counter">11 INDEPENDENT MODULES</div>
+            </div>
+
+            <div class="stage-cards-grid" id="stageCardsGrid">
+                <!-- Dynamically generated via JS for reactive state -->
+            </div>
+
+            <!-- Live Direct Stage URL Preview -->
+            <div class="stage-link-box">
+                <div class="stage-link-info">
+                    <h4><i class="fa-solid fa-link" style="color: var(--neon-cyan); margin-right: 8px;"></i> Direct URL with Active Configuration</h4>
+                    <p>Use this URL to open the stage display on any device with current enable/disable settings pre-loaded.</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <div class="stage-link-url-display" id="configuredUrlDisplay">Loading...</div>
+                    <button class="btn-action" onclick="copyConfiguredStageUrl()">
+                        <i class="fa-solid fa-copy"></i> Copy
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- MASTER SECTION 2: URL CONTROL CENTRE (PREVIOUS LINKS)             -->
+        <!-- ================================================================= -->
+        <div id="urlControlSection" class="master-section-view" style="display: none;">
+
 
         <!-- Hero Status Banner -->
         <section class="hero-banner">
@@ -1353,6 +2008,7 @@
             </div>
         </section>
 
+            </div>
     </main>
 </div>
 
@@ -1385,6 +2041,325 @@
     const MASTER_PASSKEY = "cenzest@2026";
     const SESSION_KEY = "cenzest_control_hub_auth";
 
+    
+    // =========================================================================
+    // STAGE CONTROL LOGIC (MASTER LIVE DISPLAY CONTROLLER)
+    // =========================================================================
+    const DEFAULT_STAGE_SECTIONS = {
+        nexus: true,        // Technova Countdown & Tech Nexus
+        status: true,       // Event Flight Status Board
+        schedule: true,     // Event Schedule & 3D Agenda
+        mentor: true,       // Mentor Cam & VIP Spotlight
+        winners: true,      // Live Snaps & Stage Winners
+        achievements: true, // Student Achievements & Awards
+        music: true,        // Song Voting & DJ Leaderboard
+        photos: true,       // Live Moments & Photo Gallery
+        attendees: true,    // VIP Attendees & Delegations
+        video: true,        // Official Sponsors & Partner Showcase
+        footer: true        // Bottom Sponsor Scroller Marquee
+    };
+
+    const STAGE_SECTIONS_META = [
+        {
+            key: 'nexus',
+            slideId: 'slide-nexus',
+            title: 'Technova Countdown & 3D Nexus',
+            badge: 'SLIDE: slide-nexus',
+            icon: 'fa-solid fa-clock',
+            iconClass: 'icon-cyan',
+            desc: 'Grand event countdown clock, rotating cybernetic wireframe sphere, theme motto, and keynote kickoff timer.'
+        },
+        {
+            key: 'status',
+            slideId: 'slide-status',
+            title: 'Event Flight Status Board',
+            badge: 'SLIDE: slide-status',
+            icon: 'fa-solid fa-plane-departure',
+            iconClass: 'icon-green',
+            desc: 'Airport terminal schedule board cycling running workshops, hackathon room venues, and event statuses.'
+        },
+        {
+            key: 'schedule',
+            slideId: 'slide-schedule',
+            title: 'Event Schedule & 3D Agenda',
+            badge: 'SLIDE: slide-schedule',
+            icon: 'fa-solid fa-calendar-days',
+            iconClass: 'icon-amber',
+            desc: 'Interactive 3D auto-gliding agenda deck with event timings, speaker names, and track descriptions.'
+        },
+        {
+            key: 'mentor',
+            slideId: 'slide-mentor',
+            title: 'Mentor Cam & VIP Spotlight',
+            badge: 'SLIDE: slide-mentor',
+            icon: 'fa-solid fa-camera-retro',
+            iconClass: 'icon-magenta',
+            desc: 'Maximized mentor photos with glowing ambient backdrop and right-docked VIP profile (Department & Semester).'
+        },
+        {
+            key: 'winners',
+            slideId: 'slide-winners',
+            title: 'Live Snaps & Stage Winners',
+            badge: 'SLIDE: slide-winners',
+            icon: 'fa-solid fa-bullhorn',
+            iconClass: 'icon-green',
+            desc: 'Real-time audience selfie stream, stage celebration marathon, and crowd moments.'
+        },
+        {
+            key: 'achievements',
+            slideId: 'slide-achievements',
+            title: 'Student Achievements & Awards',
+            badge: 'SLIDE: slide-achievements',
+            icon: 'fa-solid fa-trophy',
+            iconClass: 'icon-amber',
+            desc: 'Recognition cards honoring project creators, hackathon champions, and technical contest winners.'
+        },
+        {
+            key: 'music',
+            slideId: 'slide-music',
+            title: 'Song Voting & DJ Leaderboard',
+            badge: 'SLIDE: slide-music',
+            icon: 'fa-brands fa-spotify',
+            iconClass: 'icon-green',
+            desc: 'Dynamic Spotify-style leaderboard showing crowd-voted tracks, voter selfies, and trending stage songs.'
+        },
+        {
+            key: 'photos',
+            slideId: 'slide-photos',
+            title: 'Live Event Moments & Gallery',
+            badge: 'SLIDE: slide-photos',
+            icon: 'fa-solid fa-images',
+            iconClass: 'icon-purple',
+            desc: 'Continuous stream of uploaded live event moments, student photography, and festival highlights.'
+        },
+        {
+            key: 'attendees',
+            slideId: 'slide-attendees',
+            title: 'VIP Attendees & Delegations',
+            badge: 'SLIDE: slide-attendees',
+            icon: 'fa-solid fa-id-badge',
+            iconClass: 'icon-cyan',
+            desc: 'VIP badge roll welcoming registered dignitaries, visiting college delegates, and faculty.'
+        },
+        {
+            key: 'video',
+            slideId: 'slide-video',
+            title: 'Sponsor & Partner Showcase',
+            badge: 'SLIDE: slide-video',
+            icon: 'fa-solid fa-handshake',
+            iconClass: 'icon-magenta',
+            desc: 'High-resolution partner branding cards, official sponsor logo wall, and promotional showcase video loop.'
+        },
+        {
+            key: 'footer',
+            slideId: 'footer',
+            title: 'Bottom Sponsor Marquee Ticker',
+            badge: 'UI: footer scroller',
+            icon: 'fa-solid fa-bars-staggered',
+            iconClass: 'icon-purple',
+            desc: 'Pinned bottom horizontal scroller displaying all official sponsor logos continuously across every slide.'
+        }
+    ];
+
+    let stageConfig = { ...DEFAULT_STAGE_SECTIONS };
+    let stageBroadcastChannel = null;
+
+    try {
+        stageBroadcastChannel = new BroadcastChannel('technova_stage_control');
+    } catch (e) {
+        console.warn("BroadcastChannel not supported in this browser", e);
+    }
+
+    function initStageConfig() {
+        try {
+            const saved = localStorage.getItem('technova_stage_config');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                stageConfig = { ...DEFAULT_STAGE_SECTIONS, ...parsed };
+            }
+        } catch (e) {}
+        renderStageControls();
+        updateConfiguredStageUrls();
+    }
+
+    function saveAndBroadcastStageConfig() {
+        try {
+            localStorage.setItem('technova_stage_config', JSON.stringify(stageConfig));
+        } catch (e) {}
+
+        if (stageBroadcastChannel) {
+            stageBroadcastChannel.postMessage({
+                type: 'STAGE_CONFIG_UPDATE',
+                config: stageConfig
+            });
+        }
+        renderStageControls();
+        updateConfiguredStageUrls();
+    }
+
+    function renderStageControls() {
+        const grid = document.getElementById('stageCardsGrid');
+        if (!grid) return;
+
+        let enabledCount = 0;
+        let html = '';
+
+        STAGE_SECTIONS_META.forEach(sec => {
+            const isEnabled = stageConfig[sec.key] !== false;
+            if (isEnabled) enabledCount++;
+
+            html += `
+            <div class="stage-section-card ${isEnabled ? 'is-enabled' : 'is-disabled'}">
+                <div>
+                    <div class="stage-card-header">
+                        <div class="stage-card-title-wrap">
+                            <div class="stage-card-icon ${sec.iconClass}">
+                                <i class="${sec.icon}"></i>
+                            </div>
+                            <div class="stage-card-title">
+                                <h3>${sec.title}</h3>
+                                <span class="stage-slide-badge">${sec.badge}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stage-card-desc">${sec.desc}</div>
+                </div>
+
+                <div class="stage-card-actions">
+                    <button class="stage-toggle-btn ${isEnabled ? 'state-enabled' : 'state-disabled'}" onclick="toggleStageSection('${sec.key}')">
+                        <i class="fa-solid ${isEnabled ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>
+                        <span>${isEnabled ? 'ENABLED (LIVE)' : 'DISABLED (OFF)'}</span>
+                    </button>
+                    ${sec.slideId !== 'footer' ? `
+                    <button class="btn-stage-jump" onclick="jumpToStageSlide('${sec.slideId}')" title="Instantly show this slide on stage">
+                        <i class="fa-solid fa-play"></i> Test on Stage
+                    </button>` : ''}
+                </div>
+            </div>`;
+        });
+
+        grid.innerHTML = html;
+
+        // Update counters
+        const total = STAGE_SECTIONS_META.length;
+        const counterEl = document.getElementById('stageActiveCounter');
+        if (counterEl) counterEl.innerText = `${enabledCount} / ${total}`;
+
+        const badgeEl = document.getElementById('badgeActiveSections');
+        if (badgeEl) badgeEl.innerText = `${enabledCount}/${total} ACTIVE`;
+    }
+
+    function toggleStageSection(key) {
+        stageConfig[key] = !stageConfig[key];
+        saveAndBroadcastStageConfig();
+        const state = stageConfig[key] ? 'ENABLED' : 'DISABLED';
+        showToast(`Section [${key.toUpperCase()}] is now ${state}`);
+    }
+
+    function enableAllSections() {
+        Object.keys(stageConfig).forEach(k => stageConfig[k] = true);
+        saveAndBroadcastStageConfig();
+        showToast("All 11 stage sections ENABLED!");
+    }
+
+    function disableAllSections() {
+        Object.keys(stageConfig).forEach(k => stageConfig[k] = false);
+        stageConfig.nexus = true; // Keep at least countdown alive
+        saveAndBroadcastStageConfig();
+        showToast("All sections disabled except Countdown!");
+    }
+
+    function resetStageDefaults() {
+        stageConfig = { ...DEFAULT_STAGE_SECTIONS };
+        saveAndBroadcastStageConfig();
+        showToast("Reset stage controls to DEFAULT (All Enabled)!");
+    }
+
+    function jumpToStageSlide(slideId) {
+        if (stageBroadcastChannel) {
+            stageBroadcastChannel.postMessage({
+                type: 'JUMP_TO_SLIDE',
+                slideId: slideId
+            });
+            showToast(`Stage Command: Jumping to [${slideId}]`);
+        } else {
+            showToast(`Jump sent: ${slideId}`);
+        }
+    }
+
+    function broadcastStageAnnouncement() {
+        const input = document.getElementById('stageAnnouncementInput');
+        const msg = input ? input.value.trim() : '';
+        if (!msg) {
+            showToast("Please enter announcement text first!");
+            return;
+        }
+        if (stageBroadcastChannel) {
+            stageBroadcastChannel.postMessage({
+                type: 'BROADCAST_ANNOUNCEMENT',
+                message: msg
+            });
+            showToast("Urgent broadcast dispatched to stage display!");
+        }
+    }
+
+    function dismissStageAnnouncement() {
+        if (stageBroadcastChannel) {
+            stageBroadcastChannel.postMessage({
+                type: 'DISMISS_ANNOUNCEMENT'
+            });
+            showToast("Broadcast overlay dismissed on stage!");
+        }
+    }
+
+    function getConfiguredStageUrl(fileName = 'LIVEPAGE_display.html') {
+        const base = getBaseUrl();
+        const disabledKeys = Object.keys(stageConfig).filter(k => stageConfig[k] === false);
+        let url = base.endsWith('/') ? (base + fileName) : (base + '/' + fileName);
+        if (disabledKeys.length > 0) {
+            url += '?skip=' + disabledKeys.join(',');
+        }
+        return url;
+    }
+
+    function updateConfiguredStageUrls() {
+        const url = getConfiguredStageUrl('LIVEPAGE_display.html');
+        const displayEl = document.getElementById('configuredUrlDisplay');
+        if (displayEl) displayEl.innerText = url;
+
+        const launchBtn = document.getElementById('btnLaunchStage');
+        if (launchBtn) launchBtn.href = url;
+    }
+
+    function copyConfiguredStageUrl() {
+        const url = getConfiguredStageUrl('LIVEPAGE_display.html');
+        navigator.clipboard.writeText(url).then(() => {
+            showToast("Stage display URL with active config copied!");
+        }).catch(() => {
+            fallbackCopyText(url);
+            showToast("Stage display URL copied!");
+        });
+    }
+
+    function switchMasterMode(mode) {
+        const tabStage = document.getElementById('tabStageControl');
+        const tabUrls = document.getElementById('tabUrlControl');
+        const stageSec = document.getElementById('stageControlSection');
+        const urlSec = document.getElementById('urlControlSection');
+
+        if (mode === 'stage-control') {
+            tabStage.classList.add('active');
+            tabUrls.classList.remove('active');
+            stageSec.style.display = 'block';
+            urlSec.style.display = 'none';
+        } else {
+            tabUrls.classList.add('active');
+            tabStage.classList.remove('active');
+            urlSec.style.display = 'block';
+            stageSec.style.display = 'none';
+        }
+    }
+
     // Auto-login check on page load
     window.addEventListener('DOMContentLoaded', () => {
         if (sessionStorage.getItem(SESSION_KEY) === "authorized") {
@@ -1401,6 +2376,7 @@
 
         // Initialize URLs
         updateAllUrls();
+        initStageConfig();
     });
 
     function togglePassVisibility() {
