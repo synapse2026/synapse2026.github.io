@@ -75,15 +75,15 @@
     pointer-events: none;
     background: rgba(0, 0, 0, 0.98);
     border: 4px solid var(--poster-blue);
-    padding: 50px; /* Increased padding */
+    padding: 35px 45px;
     border-radius: 30px;
     display: flex; 
     align-items: center;
-    gap: 50px;
+    gap: 35px;
     transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s ease, visibility 0.8s;
     z-index: 9999;
     box-shadow: 0 0 60px rgba(31, 193, 209, 0.6);
-    width: 1000px; /* Much wider */
+    width: 1180px;
     max-width: calc(100vw - 80px);
     border-left: 20px solid var(--poster-blue);
     backdrop-filter: blur(20px);
@@ -95,6 +95,113 @@
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+}
+
+/* VIP Student DJ Selfie Card inside Now Playing HUD */
+.np-selfie-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(209, 31, 183, 0.18) 0%, rgba(31, 193, 209, 0.18) 100%);
+    border: 2px solid var(--poster-pink);
+    border-radius: 20px;
+    padding: 18px 20px;
+    box-shadow: 0 0 35px rgba(209, 31, 183, 0.45);
+    min-width: 210px;
+    max-width: 230px;
+    flex-shrink: 0;
+    text-align: center;
+    position: relative;
+    backdrop-filter: blur(10px);
+}
+
+.np-selfie-badge {
+    background: linear-gradient(90deg, #d11fb7, #ff007f);
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 8px rgba(0,0,0,0.8);
+    box-shadow: 0 0 15px rgba(209, 31, 183, 0.7);
+    white-space: nowrap;
+}
+
+.np-selfie-frame {
+    position: relative;
+    width: 145px;
+    height: 145px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 3px solid #1fc1d1;
+    box-shadow: 0 0 25px rgba(31, 193, 209, 0.6), inset 0 0 20px rgba(0,0,0,0.6);
+    background: #050811;
+    margin-bottom: 12px;
+}
+
+.np-selfie-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.np-frame-bracket {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: #ffea00;
+    border-style: solid;
+    pointer-events: none;
+    z-index: 3;
+}
+.np-frame-bracket.tl { top: 4px; left: 4px; border-width: 3px 0 0 3px; }
+.np-frame-bracket.tr { top: 4px; right: 4px; border-width: 3px 3px 0 0; }
+.np-frame-bracket.bl { bottom: 4px; left: 4px; border-width: 0 0 3px 3px; }
+.np-frame-bracket.br { bottom: 4px; right: 4px; border-width: 0 3px 3px 0; }
+
+.np-selfie-scan {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #00ffcc, #ffea00, transparent);
+    box-shadow: 0 0 12px #00ffcc;
+    animation: npScanBeam 2.2s infinite ease-in-out;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes npScanBeam {
+    0% { top: 0%; opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+.np-selfie-voter {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 0 12px var(--poster-blue);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 190px;
+    letter-spacing: 1px;
+}
+
+.np-selfie-meta {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #ffea00;
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+    text-transform: uppercase;
 }
 
 /* Left Side: Text Elements */
@@ -4002,6 +4109,21 @@
 
 
 <div id="now-playing" class="now-playing">
+    <!-- VIP Student DJ Spotlight Card with Selfie -->
+    <div class="np-selfie-card" id="npSelfieCard">
+        <div class="np-selfie-badge">🎧 REQUESTED BY</div>
+        <div class="np-selfie-frame">
+            <img id="npSelfieImg" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><defs><linearGradient id='bg' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%23080c18'/><stop offset='100%' stop-color='%2312192d'/></linearGradient><linearGradient id='neon' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='%231fc1d1'/><stop offset='100%' stop-color='%23d11fb7'/></linearGradient></defs><rect width='200' height='200' fill='url(%23bg)'/><circle cx='100' cy='82' r='42' fill='none' stroke='url(%23neon)' stroke-width='6'/><circle cx='100' cy='82' r='32' fill='%231fc1d1' fill-opacity='0.25'/><path d='M42 176 C42 134 68 122 100 122 C132 122 158 134 158 176 Z' fill='none' stroke='url(%23neon)' stroke-width='6'/><path d='M50 176 C50 142 72 132 100 132 C128 132 150 142 150 176 Z' fill='%23d11fb7' fill-opacity='0.25'/><path d='M68 76 A32 32 0 0 1 132 76' fill='none' stroke='%23ffea00' stroke-width='7' stroke-linecap='round'/><rect x='62' y='72' width='12' height='22' rx='6' fill='%23ffea00'/><rect x='126' y='72' width='12' height='22' rx='6' fill='%23ffea00'/></svg>" alt="Student DJ Selfie">
+            <div class="np-frame-bracket tl"></div>
+            <div class="np-frame-bracket tr"></div>
+            <div class="np-frame-bracket bl"></div>
+            <div class="np-frame-bracket br"></div>
+            <div class="np-selfie-scan"></div>
+        </div>
+        <div class="np-selfie-voter" id="npSelfieVoter">STUDENT DJ</div>
+        <div class="np-selfie-meta" id="npSelfieMeta">CAMPUS CROWD PICK</div>
+    </div>
+
     <div class="np-info-content">
         <div class="np-label">⚡ TECHNOVA LIVE TOP PICK</div>
         <div id="np-song">LOADING...</div>
@@ -5908,6 +6030,34 @@ setInterval(syncVolumeWithSpotify, 5000);
         if (artistEl) artistEl.innerText = data.artist || "Technova Crowd Pick";
         if (votesEl) votesEl.innerText = `🏆 ${data.votes} VOTES`;
         if (statusEl) statusEl.innerText = "STATUS: 🎵 PLAYING LIVE ON TV";
+
+        // Retrieve student DJ selfie & info for this song or latest vote
+        let voterInfo = null;
+        try {
+            const specificVoter = localStorage.getItem('song_voter_' + songUri);
+            if (specificVoter) voterInfo = JSON.parse(specificVoter);
+        } catch(e) {}
+
+        if (!voterInfo) {
+            try {
+                const latestVote = localStorage.getItem('technova_latest_vote');
+                if (latestVote) voterInfo = JSON.parse(latestVote);
+            } catch(e) {}
+        }
+
+        const selfieImgEl = document.getElementById('npSelfieImg');
+        const selfieVoterEl = document.getElementById('npSelfieVoter');
+        const selfieMetaEl = document.getElementById('npSelfieMeta');
+
+        const voterName = (data.voterName || (voterInfo && voterInfo.name) || localStorage.getItem('latest_voter_name') || "STUDENT DJ").toUpperCase();
+        const voterBranch = data.voterBranch || (voterInfo && voterInfo.branch) || localStorage.getItem('latest_voter_branch') || "";
+        const voterSem = data.voterSem || (voterInfo && voterInfo.sem) || localStorage.getItem('latest_voter_sem') || "";
+        const voterMeta = (voterBranch || voterSem) ? `${voterBranch} • ${voterSem}`.trim() : "CAMPUS CROWD PICK";
+        const voterSelfie = data.selfieData || data.selfie || (voterInfo && voterInfo.selfieData) || localStorage.getItem('latest_voter_selfie') || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><defs><linearGradient id='bg' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%23080c18'/><stop offset='100%' stop-color='%2312192d'/></linearGradient><linearGradient id='neon' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='%231fc1d1'/><stop offset='100%' stop-color='%23d11fb7'/></linearGradient></defs><rect width='200' height='200' fill='url(%23bg)'/><circle cx='100' cy='82' r='42' fill='none' stroke='url(%23neon)' stroke-width='6'/><circle cx='100' cy='82' r='32' fill='%231fc1d1' fill-opacity='0.25'/><path d='M42 176 C42 134 68 122 100 122 C132 122 158 134 158 176 Z' fill='none' stroke='url(%23neon)' stroke-width='6'/><path d='M50 176 C50 142 72 132 100 132 C128 132 150 142 150 176 Z' fill='%23d11fb7' fill-opacity='0.25'/><path d='M68 76 A32 32 0 0 1 132 76' fill='none' stroke='%23ffea00' stroke-width='7' stroke-linecap='round'/><rect x='62' y='72' width='12' height='22' rx='6' fill='%23ffea00'/><rect x='126' y='72' width='12' height='22' rx='6' fill='%23ffea00'/></svg>";
+
+        if (selfieImgEl) selfieImgEl.src = voterSelfie;
+        if (selfieVoterEl) selfieVoterEl.innerText = voterName;
+        if (selfieMetaEl) selfieMetaEl.innerText = voterMeta;
 
         const embedContainer = document.getElementById('npSpotifyEmbed');
         if (embedContainer) {

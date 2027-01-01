@@ -1064,6 +1064,7 @@
                     // Broadcast vote event across tabs and to stage TV
                     const votePayload = {
                         type: 'NEW_VOTE',
+                        uri: uri,
                         name: voterData.name,
                         branch: voterData.branch,
                         sem: voterData.sem,
@@ -1078,6 +1079,21 @@
                     }
                     try {
                         localStorage.setItem('technova_latest_vote', JSON.stringify(votePayload));
+                        if (uri) {
+                            localStorage.setItem('song_voter_' + uri.trim(), JSON.stringify(votePayload));
+                        }
+                        if (voterData.selfieData) {
+                            localStorage.setItem('latest_voter_selfie', voterData.selfieData);
+                        }
+                        if (voterData.name) {
+                            localStorage.setItem('latest_voter_name', voterData.name);
+                        }
+                        if (voterData.branch) {
+                            localStorage.setItem('latest_voter_branch', voterData.branch);
+                        }
+                        if (voterData.sem) {
+                            localStorage.setItem('latest_voter_sem', voterData.sem);
+                        }
                     } catch(err) {}
 
                     // Open Celebrity Vote Modal
