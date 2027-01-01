@@ -301,37 +301,314 @@
             box-shadow: 0 0 25px #ff007f;
         }
 
-        /* --- SONG CARDS --- */
+        /* --- STAGE LIVE DISPLAY / SELECTED SONG HUD --- */
+        .stage-live-hud {
+            background: linear-gradient(135deg, rgba(8, 14, 32, 0.96), rgba(18, 10, 32, 0.96));
+            border: 2px solid var(--poster-blue);
+            border-radius: 20px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 35px rgba(31, 193, 209, 0.35), inset 0 0 20px rgba(31, 193, 209, 0.1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(16px);
+        }
+
+        .stage-live-hud::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #1fc1d1, #d11fb7, transparent);
+        }
+
+        .hud-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .hud-badge {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--poster-pink);
+            letter-spacing: 1.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hud-vote-stat {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        .hud-body {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .hud-thumb-frame {
+            position: relative;
+            width: 82px;
+            height: 82px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid var(--poster-blue);
+            box-shadow: 0 0 20px rgba(31, 193, 209, 0.45);
+            flex-shrink: 0;
+            background: #02040a;
+        }
+
+        .hud-thumb-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hud-frame-bracket {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-color: var(--gold);
+            border-style: solid;
+            pointer-events: none;
+            z-index: 3;
+        }
+        .hud-frame-bracket.tl { top: 3px; left: 3px; border-width: 2px 0 0 2px; }
+        .hud-frame-bracket.tr { top: 3px; right: 3px; border-width: 2px 2px 0 0; }
+        .hud-frame-bracket.bl { bottom: 3px; left: 3px; border-width: 0 0 2px 2px; }
+        .hud-frame-bracket.br { bottom: 3px; right: 3px; border-width: 0 2px 2px 0; }
+
+        .hud-track-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hud-song-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .hud-song-artist {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.82rem;
+            color: var(--poster-blue);
+            font-weight: 700;
+            margin-bottom: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .hud-visualizer {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 22px;
+            padding: 3px 6px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 6px;
+            border: 1px solid rgba(31, 193, 209, 0.2);
+            margin-bottom: 4px;
+        }
+
+        .hud-viz-bar {
+            flex: 1;
+            width: 4px;
+            background: linear-gradient(to top, var(--poster-blue), var(--poster-pink), var(--gold));
+            border-radius: 2px;
+            height: 20%;
+            animation: hudVizBounce 0.9s ease-in-out infinite alternate;
+        }
+        .hud-viz-bar:nth-child(2) { animation-delay: 0.12s; }
+        .hud-viz-bar:nth-child(3) { animation-delay: 0.24s; }
+        .hud-viz-bar:nth-child(4) { animation-delay: 0.36s; }
+        .hud-viz-bar:nth-child(5) { animation-delay: 0.48s; }
+        .hud-viz-bar:nth-child(6) { animation-delay: 0.18s; }
+        .hud-viz-bar:nth-child(7) { animation-delay: 0.32s; }
+        .hud-viz-bar:nth-child(8) { animation-delay: 0.45s; }
+        .hud-viz-bar:nth-child(9) { animation-delay: 0.1s; }
+        .hud-viz-bar:nth-child(10) { animation-delay: 0.28s; }
+        .hud-viz-bar:nth-child(11) { animation-delay: 0.4s; }
+        .hud-viz-bar:nth-child(12) { animation-delay: 0.15s; }
+
+        @keyframes hudVizBounce {
+            0% { height: 15%; }
+            50% { height: 95%; }
+            100% { height: 30%; }
+        }
+
+        .hud-voter-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 4px 12px 4px 6px;
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .hud-voter-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1.5px solid var(--poster-blue);
+            object-fit: cover;
+            background: #000;
+        }
+
+        /* --- CATEGORY FILTER CHIPS --- */
+        .filter-chips-wrapper {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .filter-chips-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-chip {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(31, 193, 209, 0.3);
+            color: rgba(255, 255, 255, 0.85);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+
+        .filter-chip:hover {
+            border-color: var(--poster-blue);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .filter-chip.active {
+            background: linear-gradient(135deg, var(--poster-blue), var(--poster-purple));
+            border-color: var(--poster-blue);
+            color: #fff;
+            box-shadow: 0 0 16px rgba(31, 193, 209, 0.5);
+        }
+
+        /* --- SONG CARDS (DYNAMIC REVAMP) --- */
         .search-box-wrapper {
             max-width: 500px;
-            margin: 0 auto 20px auto;
+            margin: 0 auto 16px auto;
         }
 
         .song-card {
             background: var(--card-bg);
             border: 1px solid rgba(31, 193, 209, 0.22);
             border-radius: 16px;
-            padding: 18px 20px;
-            margin-bottom: 14px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
             backdrop-filter: blur(12px);
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
             position: relative;
             z-index: 10;
+            cursor: pointer;
+            user-select: none;
         }
 
         .song-card:hover {
-            border-color: var(--poster-pink);
-            transform: translateY(-3px);
-            box-shadow: 0 0 24px rgba(209, 31, 183, 0.35);
+            border-color: var(--poster-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(31, 193, 209, 0.35);
+        }
+
+        .song-card.active-selected {
+            border-color: var(--poster-pink) !important;
+            background: linear-gradient(135deg, rgba(20, 24, 48, 0.96), rgba(34, 16, 46, 0.96)) !important;
+            box-shadow: 0 0 30px rgba(209, 31, 183, 0.55), inset 0 0 15px rgba(209, 31, 183, 0.15) !important;
+            transform: scale(1.015);
+        }
+
+        .song-thumb-box {
+            position: relative;
+            width: 52px;
+            height: 52px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1.5px solid rgba(31, 193, 209, 0.4);
+            background: #020308;
+            flex-shrink: 0;
+        }
+
+        .song-thumb-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .song-thumb-play-icon {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            opacity: 0.85;
+            transition: opacity 0.2s;
+        }
+
+        .song-card:hover .song-thumb-play-icon {
+            opacity: 1;
+            background: rgba(209, 31, 183, 0.4);
+        }
+
+        .song-progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .song-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--poster-blue), var(--poster-pink));
+            border-radius: 2px;
+            transition: width 0.5s ease;
         }
 
         .song-rank-badge {
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            font-size: 1rem;
+            font-size: 0.88rem;
             color: var(--gold);
-            margin-right: 12px;
-            min-width: 28px;
+            margin-right: 2px;
+            min-width: 24px;
+            text-align: center;
         }
 
         .song-title {
@@ -339,20 +616,22 @@
             font-weight: 700;
             color: #fff;
             margin-bottom: 2px;
-            font-size: 1.05rem;
+            font-size: 0.98rem;
+            line-height: 1.2;
         }
 
         .song-artist {
             color: var(--poster-blue);
-            font-size: 0.82rem;
-            letter-spacing: 0.8px;
+            font-size: 0.78rem;
+            letter-spacing: 0.6px;
+            line-height: 1.2;
         }
 
         .vote-count {
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
             color: var(--poster-pink);
-            font-size: 1.35rem;
+            font-size: 1.15rem;
         }
 
         /* --- VOTE BUTTON --- */
@@ -743,12 +1022,89 @@
             </div>
         </div>
 
-        <!-- STEP 2: VOTING LIST UI -->
+        <!-- STEP 2: VOTING LIST UI (STAGE LIVE DISPLAY & DYNAMIC SELECTION) -->
         <div id="voting-ui" style="display: none;">
-            <div class="search-box-wrapper">
-                <input type="text" id="songSearchInput" class="form-control" placeholder="🔍 Search track or artist..." oninput="filterSongs()">
+            <!-- STAGE LIVE DISPLAY • SELECTED TRACK HUD -->
+            <div class="stage-live-hud animate__animated animate__fadeIn" id="stageSelectionHud">
+                <div class="hud-top-bar">
+                    <span class="hud-badge">
+                        <span class="pulse-dot"></span>
+                        STAGE LIVE DISPLAY • SELECTED TRACK
+                    </span>
+                    <span id="hudVoteStat" class="hud-vote-stat">🏆 0 VOTES</span>
+                </div>
+
+                <div class="hud-body">
+                    <div class="hud-thumb-frame">
+                        <div class="hud-frame-bracket tl"></div>
+                        <div class="hud-frame-bracket tr"></div>
+                        <div class="hud-frame-bracket bl"></div>
+                        <div class="hud-frame-bracket br"></div>
+                        <img id="hudAlbumThumb" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzA4MGYyMCIvPjwvc3ZnPg==" alt="Album Artwork">
+                    </div>
+                    <div class="hud-track-info">
+                        <div id="hudSongTitle" class="hud-song-title">Select a Track</div>
+                        <div id="hudSongArtist" class="hud-song-artist">Tap any song card below</div>
+                        <div class="hud-visualizer" aria-hidden="true">
+                            <span class="hud-viz-bar"></span>
+                            <span class="hud-viz-bar"></span>
+                            <span class="hud-viz-bar"></span>
+                            <span class="hud-viz-bar"></span>
+                            <span class="hud-viz-bar"></span>
+                            <span class="hud-viz-bar"></span>
+                            <span class="hud-viz-bar"></span>
+                            <span class="hud-viz-bar"></span>
+                            <span class="hud-viz-bar"></span>
+                            <span class="hud-viz-bar"></span>
+                            <span class="hud-viz-bar"></span>
+                            <span class="hud-viz-bar"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spotify Embed Player Preview -->
+                <div id="hudSpotifyEmbedContainer" style="margin: 6px 0;">
+                    <iframe id="hudSpotifyIframe" src="" width="100%" height="80" frameBorder="0" 
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                        loading="lazy" style="border-radius:12px; display:none;">
+                    </iframe>
+                </div>
+
+                <!-- Student DJ Pass Chip & Live Target -->
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; flex-wrap:wrap; gap:8px;">
+                    <div class="hud-voter-chip" id="hudVoterChip">
+                        <img id="hudVoterImg" class="hud-voter-avatar" src="" alt="DJ">
+                        <span>DJ <strong id="hudVoterNameDisplay">Student</strong> (<span id="hudVoterMetaDisplay">TECHNOVA DJ</span>)</span>
+                    </div>
+                    <div style="font-size:0.68rem; color:var(--poster-blue); font-family:'Orbitron'; letter-spacing:1px;">
+                        ⚡ SATELLITE TO STAGE SCREEN
+                    </div>
+                </div>
+
+                <!-- Main Action: Broadcast Vote to Stage -->
+                <button id="hudVoteBtn" class="btn btn-vote w-100" style="padding:12px; font-size:0.9rem; font-weight:800; letter-spacing:1px; margin-top:10px;" onclick="castVoteForSelected()">
+                    ⚡ BROADCAST VOTE TO MAIN STAGE ⚡
+                </button>
             </div>
-            <p class="text-center text-secondary mb-4 small font-monospace">TAP VOTE ON YOUR FAVORITE TRACK TO BROADCAST TO MAIN HALL</p>
+
+            <!-- SEARCH & CATEGORY FILTER BAR -->
+            <div class="search-box-wrapper position-relative" style="max-width:520px; margin:0 auto 12px auto;">
+                <input type="text" id="songSearchInput" class="form-control" placeholder="🔍 Search track or artist..." oninput="filterSongs()" style="padding-right: 42px;">
+                <button id="btnClearSearch" type="button" onclick="clearSearch()" style="display:none; position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; color:rgba(255,255,255,0.6); font-size:1.1rem; cursor:pointer;" title="Clear search">✕</button>
+            </div>
+
+            <!-- Category Filter Chips (Dynamic Filter Pills) -->
+            <div class="filter-chips-wrapper" id="categoryChips">
+                <button type="button" class="filter-chip active" onclick="setCategoryFilter('all', this)">⚡ ALL TRACKS (94)</button>
+                <button type="button" class="filter-chip" onclick="setCategoryFilter('top', this)">🔥 TOP HYPED</button>
+                <button type="button" class="filter-chip" onclick="setCategoryFilter('malayalam', this)">🌴 MALAYALAM</button>
+                <button type="button" class="filter-chip" onclick="setCategoryFilter('tamil', this)">🎸 TAMIL</button>
+                <button type="button" class="filter-chip" onclick="setCategoryFilter('english', this)">🌍 ENGLISH & POP</button>
+            </div>
+
+            <p class="text-center text-secondary mb-3 small font-monospace" style="letter-spacing:0.5px;">
+                TAP ANY CARD TO PREVIEW IN STAGE HUD • TAP VOTE TO BROADCAST
+            </p>
             
             <div id="poll-container" class="row justify-content-center">
                 <div class="text-center py-5">
@@ -1044,8 +1400,125 @@
         }
 
         /* ==========================================================================
-           REGISTRATION TRANSITION & SONG VOTING
+           REGISTRATION TRANSITION & DYNAMIC SONG SELECTION
            ========================================================================== */
+
+        let selectedTrack = null;
+        let currentCategory = 'all';
+        const spotifyThumbCache = {};
+
+        function getTrackIdFromUri(uri) {
+            if (!uri) return '';
+            return uri.replace('spotify:track:', '').trim();
+        }
+
+        async function loadTrackThumbnail(trackId, imgEl) {
+            if (!trackId || !imgEl) return;
+            if (spotifyThumbCache[trackId]) {
+                imgEl.src = spotifyThumbCache[trackId];
+                return;
+            }
+            try {
+                const res = await fetch(`https://open.spotify.com/oembed?url=https://open.spotify.com/track/${trackId}`);
+                const data = await res.json();
+                if (data && data.thumbnail_url) {
+                    spotifyThumbCache[trackId] = data.thumbnail_url;
+                    imgEl.src = data.thumbnail_url;
+                    return;
+                }
+            } catch(e) {}
+        }
+
+        function selectTrack(uri, safeId, isFromClick = false) {
+            const track = allSongsList.find(s => s.uri === uri);
+            if (!track) return;
+            selectedTrack = track;
+
+            // Highlight active song card
+            document.querySelectorAll('.song-card').forEach(c => c.classList.remove('active-selected'));
+            const cardEl = document.getElementById(`card-${safeId}`);
+            if (cardEl) cardEl.classList.add('active-selected');
+
+            updateStageSelectionHud(track);
+
+            if (isFromClick && window.navigator.vibrate) {
+                window.navigator.vibrate(30);
+            }
+        }
+
+        function updateStageSelectionHud(track) {
+            if (!track) return;
+            const titleEl = document.getElementById('hudSongTitle');
+            if (titleEl) titleEl.innerText = track.name;
+            const artistEl = document.getElementById('hudSongArtist');
+            if (artistEl) artistEl.innerText = track.artist;
+            const voteEl = document.getElementById('hudVoteStat');
+            if (voteEl) voteEl.innerText = `🏆 ${track.votes} VOTES`;
+
+            // Update Student DJ pass chip
+            const djImg = document.getElementById('hudVoterImg');
+            if (djImg) djImg.src = voterData.selfieData || DEFAULT_AVATAR;
+            const djName = document.getElementById('hudVoterNameDisplay');
+            if (djName) djName.innerText = voterData.name || 'Student';
+            const djMeta = document.getElementById('hudVoterMetaDisplay');
+            if (djMeta) djMeta.innerText = `${voterData.branch || 'TECHNOVA'} ${voterData.sem || 'DJ'}`;
+
+            // Load high-res track album cover art
+            const trackId = getTrackIdFromUri(track.uri);
+            const thumbImg = document.getElementById('hudAlbumThumb');
+            if (trackId && thumbImg) {
+                loadTrackThumbnail(trackId, thumbImg);
+            }
+
+            // Update Spotify Embed Player preview
+            const iframe = document.getElementById('hudSpotifyIframe');
+            if (iframe && trackId) {
+                const expectedSrc = `https://open.spotify.com/embed/track/${trackId}?utm_source=generator&theme=0`;
+                if (!iframe.src || !iframe.src.includes(trackId)) {
+                    iframe.src = expectedSrc;
+                }
+                iframe.style.display = 'block';
+            }
+
+            // Update HUD Broadcast button label & status
+            const hudVoteBtn = document.getElementById('hudVoteBtn');
+            if (hudVoteBtn) {
+                if (userVoted) {
+                    hudVoteBtn.disabled = true;
+                    hudVoteBtn.innerHTML = 'VOTED ALREADY ✅';
+                } else {
+                    hudVoteBtn.disabled = false;
+                    hudVoteBtn.innerHTML = `⚡ BROADCAST VOTE FOR "${track.name.toUpperCase()}" ⚡`;
+                }
+            }
+        }
+
+        function castVoteForSelected() {
+            if (!selectedTrack) {
+                alert("Please select a song from the list first!");
+                return;
+            }
+            const safeId = selectedTrack.uri.replace(/:/g, '');
+            const cardBtn = document.getElementById(`btn-vote-${safeId}`);
+            castVote(selectedTrack.uri, cardBtn || document.getElementById('hudVoteBtn'), safeId, selectedTrack.name, selectedTrack.artist);
+        }
+
+        function setCategoryFilter(cat, btnEl) {
+            currentCategory = cat;
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            filterSongs();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('songSearchInput');
+            if (input) {
+                input.value = '';
+                const btn = document.getElementById('btnClearSearch');
+                if (btn) btn.style.display = 'none';
+                filterSongs();
+            }
+        }
 
         function startVoting() {
             const name = document.getElementById('voterName').value.trim();
@@ -1069,6 +1542,9 @@
             setTimeout(() => {
                 document.getElementById('registration-container').style.display = 'none';
                 document.getElementById('voting-ui').style.display = 'block';
+                // Hide stage preview card so our rich interactive HUD is the focal point
+                const phoneNp = document.getElementById('phone-now-playing');
+                if (phoneNp) phoneNp.style.display = 'none';
                 loadSongs();
             }, 450);
         }
@@ -1080,8 +1556,12 @@
                 const songs = data.songs || []; 
                 allSongsList = songs;
 
-                const container = document.getElementById('poll-container');
-                
+                // Update category chip count
+                const allChip = document.querySelector('.filter-chip:first-child');
+                if (allChip && songs.length) {
+                    allChip.innerText = `⚡ ALL TRACKS (${songs.length})`;
+                }
+
                 if (isUpdate) {
                     songs.forEach(song => {
                         const safeId = song.uri.replace(/:/g, '');
@@ -1092,10 +1572,18 @@
                             setTimeout(() => el.classList.remove('pulse-up'), 700);
                         }
                     });
+                    if (selectedTrack) {
+                        const updated = songs.find(s => s.uri === selectedTrack.uri);
+                        if (updated) {
+                            selectedTrack = updated;
+                            const voteEl = document.getElementById('hudVoteStat');
+                            if (voteEl) voteEl.innerText = `🏆 ${updated.votes} VOTES`;
+                        }
+                    }
                     return;
                 }
 
-                renderSongs(songs);
+                filterSongs();
             } catch (e) { 
                 console.error("Error loading songs:", e); 
                 document.getElementById('poll-container').innerHTML = `<p class="text-danger text-center">Error syncing live tracks: ${e.message}</p>`;
@@ -1107,44 +1595,115 @@
             container.innerHTML = '';
             
             if (songs.length === 0) {
-                container.innerHTML = '<div class="text-center text-muted py-4">No matching songs found.</div>';
+                container.innerHTML = '<div class="text-center text-muted py-4 font-monospace">No matching tracks found in this category.</div>';
                 return;
             }
+
+            // Calculate max votes for dynamic popularity progress bars
+            const maxVotes = Math.max(1, ...allSongsList.map(s => parseInt(s.votes, 10) || 0));
+
+            // Determine active track
+            const activeUri = selectedTrack ? selectedTrack.uri : (songs[0] ? songs[0].uri : null);
 
             songs.forEach((song, index) => {
                 const safeId = song.uri.replace(/:/g, '');
-                container.innerHTML += `
-                    <div class="col-12 col-md-8 col-lg-6 song-item-col" data-title="${song.name.toLowerCase()}" data-artist="${song.artist.toLowerCase()}">
-                        <div class="song-card d-flex align-items-center justify-content-between animate__animated animate__fadeInUp" style="animation-delay: ${Math.min(index * 0.05, 0.4)}s">
-                            <div class="d-flex align-items-center">
-                                <span class="song-rank-badge">#${index + 1}</span>
-                                <div>
-                                    <div class="song-title">${song.name}</div>
-                                    <div class="song-artist">${song.artist}</div>
-                                    <div class="mt-2">
-                                        <span id="count-${safeId}" class="vote-count">${song.votes}</span>
-                                        <span style="color:var(--poster-blue); font-size: 0.7rem; margin-left:5px; font-weight:bold;">VOTES</span>
-                                    </div>
+                const trackId = getTrackIdFromUri(song.uri);
+                const isSelected = activeUri === song.uri;
+                const progressPct = Math.min(100, Math.round(((parseInt(song.votes, 10) || 0) / maxVotes) * 100));
+                const rankBadge = index === 0 ? '🏆 #1' : (index === 1 ? '⚡ #2' : `#${index + 1}`);
+
+                const col = document.createElement('div');
+                col.className = 'col-12 col-md-8 col-lg-6 song-item-col';
+                col.setAttribute('data-title', song.name.toLowerCase());
+                col.setAttribute('data-artist', song.artist.toLowerCase());
+
+                col.innerHTML = `
+                    <div id="card-${safeId}" class="song-card d-flex align-items-center justify-content-between animate__animated animate__fadeInUp ${isSelected ? 'active-selected' : ''}" 
+                         style="animation-delay: ${Math.min(index * 0.035, 0.35)}s"
+                         onclick="selectTrack('${song.uri}', '${safeId}', true)">
+                        
+                        <div class="d-flex align-items-center" style="flex:1; min-width:0; margin-right:10px;">
+                            <span class="song-rank-badge">${rankBadge}</span>
+                            
+                            <div class="song-thumb-box" style="margin-right:12px;">
+                                <img id="thumb-${safeId}" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzA4MGYyMCIvPjwvc3ZnPg==" alt="${song.name}">
+                                <div class="song-thumb-play-icon">▶</div>
+                            </div>
+
+                            <div style="flex:1; min-width:0;">
+                                <div class="song-title" title="${song.name}">${song.name}</div>
+                                <div class="song-artist" title="${song.artist}">${song.artist}</div>
+                                <div class="song-progress-bar">
+                                    <div class="song-progress-fill" style="width: ${Math.max(5, progressPct)}%;"></div>
+                                </div>
+                                <div class="mt-1 d-flex align-items-center gap-2">
+                                    <span id="count-${safeId}" class="vote-count">${song.votes}</span>
+                                    <span style="color:var(--poster-blue); font-size: 0.68rem; font-weight:bold;">VOTES</span>
                                 </div>
                             </div>
-                            <button class="btn btn-vote" onclick="castVote('${song.uri}', this, '${safeId}', '${song.name.replace(/'/g, "\\'")}', '${song.artist.replace(/'/g, "\\'")}')">
-                                VOTE
-                            </button>
                         </div>
-                    </div>`;
+
+                        <button id="btn-vote-${safeId}" class="btn btn-vote" 
+                                onclick="event.stopPropagation(); castVote('${song.uri}', this, '${safeId}', '${song.name.replace(/'/g, "\\'")}', '${song.artist.replace(/'/g, "\\'")}')">
+                            VOTE ⚡
+                        </button>
+                    </div>
+                `;
+
+                container.appendChild(col);
+
+                // Lazily load track album thumbnail via Spotify oEmbed
+                if (trackId) {
+                    const imgEl = document.getElementById(`thumb-${safeId}`);
+                    loadTrackThumbnail(trackId, imgEl);
+                }
             });
+
+            // If no track is currently selected, select the top song by default
+            if (!selectedTrack && songs[0]) {
+                selectTrack(songs[0].uri, songs[0].uri.replace(/:/g, ''), false);
+            }
         }
 
         function filterSongs() {
-            const q = document.getElementById('songSearchInput').value.trim().toLowerCase();
-            if (!q) {
-                renderSongs(allSongsList);
-                return;
+            const searchInput = document.getElementById('songSearchInput');
+            const q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+            const clearBtn = document.getElementById('btnClearSearch');
+            if (clearBtn) clearBtn.style.display = q.length > 0 ? 'block' : 'none';
+
+            let list = [...allSongsList];
+
+            // Filter by Category Pill
+            if (currentCategory === 'top') {
+                list = list.slice().sort((a, b) => (parseInt(b.votes, 10) || 0) - (parseInt(a.votes, 10) || 0));
+            } else if (currentCategory === 'malayalam') {
+                const malKw = ['sreenivasan', 'rahul raj', 'rimitomy', 'sushin', 'shaan', 'jassie', 'vidyasagar', 'sreekumar', 'yesudas', 'deepak', 'haricharan', 'peters', 'chithra', 'vasco', 'vellarathaaram', 'shyaamambaram', 'shaba', 'kudukku', 'neeyo', 'thalatherichavar', 'scene', 'illuminati', 'manavalan', 'pala pally', 'jaada', 'arm', 'kalyani', 'minnal', 'aavesham'];
+                list = list.filter(s => {
+                    const combined = (s.name + ' ' + s.artist).toLowerCase();
+                    return malKw.some(k => combined.includes(k));
+                });
+            } else if (currentCategory === 'tamil') {
+                const tamKw = ['anirudh', 'rahman', 'yuvan', 'harris', 'sid sriram', 'ilaiyaraaja', 'imman', 'santhosh', 'prakash', 'vijay', 'dhanush', 'arabic kuthu', 'vikram', 'leo', 'badass', 'katchi sera', 'jailer', 'hukum', 'naa ready', 'vaathi', 'rowdy', 'enjoy'];
+                list = list.filter(s => {
+                    const combined = (s.name + ' ' + s.artist).toLowerCase();
+                    return tamKw.some(k => combined.includes(k));
+                });
+            } else if (currentCategory === 'english') {
+                const engKw = ['weeknd', 'blinding', 'sheeran', 'taylor', 'dua lipa', 'alan walker', 'coldplay', 'dragons', 'bieber', 'faded', 'believer', 'shape of you', 'cheap thrills', 'closer', 'chainsmokers', 'post malone', 'marshmello', 'avicii', 'charlie puth'];
+                list = list.filter(s => {
+                    const combined = (s.name + ' ' + s.artist).toLowerCase();
+                    return engKw.some(k => combined.includes(k));
+                });
             }
-            const filtered = allSongsList.filter(s => 
-                s.name.toLowerCase().includes(q) || s.artist.toLowerCase().includes(q)
-            );
-            renderSongs(filtered);
+
+            // Filter by search query
+            if (q) {
+                list = list.filter(s => 
+                    s.name.toLowerCase().includes(q) || s.artist.toLowerCase().includes(q)
+                );
+            }
+
+            renderSongs(list);
         }
 
         /* ==========================================================================
@@ -1174,6 +1733,11 @@
                 if (result === "Vote Recorded") {
                     userVoted = true;
                     btn.innerHTML = "VOTED ✅";
+                    const hudVoteBtn = document.getElementById('hudVoteBtn');
+                    if (hudVoteBtn) {
+                        hudVoteBtn.disabled = true;
+                        hudVoteBtn.innerHTML = "VOTED ALREADY ✅";
+                    }
                     const countEl = document.getElementById(`count-${safeId}`);
                     if (countEl) {
                         countEl.innerText = parseInt(countEl.innerText || 0) + 1;
@@ -1309,6 +1873,11 @@
 
         async function checkPhoneNowPlaying() {
             try {
+                // If student is already in the voting list, the Stage Selection HUD handles the view
+                const votingUi = document.getElementById('voting-ui');
+                if (votingUi && votingUi.style.display === 'block') {
+                    return;
+                }
                 const res = await fetch(`${SCRIPT_URL}?action=getTopSong`);
                 const data = await res.json();
                 const card = document.getElementById('phone-now-playing');
