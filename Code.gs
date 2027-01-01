@@ -598,7 +598,60 @@ function doGet(e) {
     for (var i = 1; i < pollData.length; i++) {
       var v = Number(pollData[i][3]) || 0;
       if (v > topSong.votes) {
-        topSong = { name: pollData[i][0], artist: pollData[i][1], uri: pollData[i][2], votes: v };
+        var rawVoter = pollData[i][5] ? pollData[i][5].toString().split(" | ")[0] : "";
+        var voterName = rawVoter;
+        var voterBranch = "";
+        var voterSem = "";
+        if (rawVoter.indexOf("(") > -1) {
+          voterName = rawVoter.split("(")[0].trim();
+          var inside = rawVoter.match(/\(([^)]+)\)/);
+          if (inside && inside[1]) {
+            var parts = inside[1].trim().split(" ");
+            voterBranch = parts[0] || "";
+            voterSem = parts[1] || "";
+          }
+        }
+
+        // Find matching student selfie from Assets sheet
+        var selfieUrl = "";
+        var assetSheet = ss.getSheetByName("Assets");
+        if (assetSheet) {
+          var assetData = assetSheet.getDataRange().getValues();
+          for (var a = assetData.length - 1; a >= 1; a--) {
+            var aType = assetData[a][0] ? assetData[a][0].toString().trim() : "";
+            var aUrl = assetData[a][1] ? assetData[a][1].toString().trim() : "";
+            var aTag = assetData[a][2] ? assetData[a][2].toString().trim() : "";
+            if (aType === "SONG_SELFIE" || aTag.indexOf("[SONG_VOTE]") > -1) {
+              if (voterName && voterName !== "Guest" && aTag.toLowerCase().indexOf(voterName.toLowerCase()) > -1) {
+                selfieUrl = aUrl;
+                break;
+              } else if (!selfieUrl) {
+                selfieUrl = aUrl;
+              }
+            }
+          }
+        }
+
+        if (selfieUrl && selfieUrl.indexOf("drive.google.com") > -1) {
+          var fId = "";
+          if (selfieUrl.indexOf("id=") > -1) fId = selfieUrl.split("id=")[1].split("&")[0];
+          else if (selfieUrl.indexOf("/d/") > -1) fId = selfieUrl.split("/d/")[1].split("/")[0];
+          if (fId) selfieUrl = "https://lh3.googleusercontent.com/d/" + fId + "=s2000";
+        }
+
+        topSong = {
+          name: pollData[i][0],
+          artist: pollData[i][1],
+          uri: pollData[i][2],
+          votes: v,
+          lastVoter: rawVoter,
+          voterName: voterName,
+          voterBranch: voterBranch,
+          voterSem: voterSem,
+          selfieUrl: selfieUrl,
+          selfie: selfieUrl,
+          selfieData: selfieUrl
+        };
       }
     }
     return ContentService.createTextOutput(JSON.stringify(topSong)).setMimeType(ContentService.MimeType.JSON);

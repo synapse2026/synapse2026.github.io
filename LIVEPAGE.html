@@ -5120,8 +5120,8 @@ setInterval(syncVolumeWithSpotify, 5000);
             return { name: sName, dept: sDept, sem: sSem };
         }
 
-        // 1. Search ONLY dedicated SONG_SELFIE or [SONG_VOTE] tagged photos
-        for (let i = 0; i < cachedData.photos.length; i++) {
+        // 1. Search ONLY dedicated SONG_SELFIE or [SONG_VOTE] tagged photos (newest first)
+        for (let i = cachedData.photos.length - 1; i >= 0; i--) {
             const p = cachedData.photos[i];
             if (!p || !p.url) continue;
             const isSongSelfie = p.type === "SONG_SELFIE" || p.type === "SONG_VOTE" || (p.event && (p.event.includes("[SONG_VOTE]") || p.event.includes("[SONG_SELFIE]")));
@@ -5182,7 +5182,7 @@ setInterval(syncVolumeWithSpotify, 5000);
         let voterName = (data.voterName || (voterInfo && voterInfo.name) || localStorage.getItem('latest_voter_name') || "").toUpperCase();
         let voterBranch = data.voterBranch || (voterInfo && voterInfo.branch) || localStorage.getItem('latest_voter_branch') || "";
         let voterSem = data.voterSem || (voterInfo && voterInfo.sem) || localStorage.getItem('latest_voter_sem') || "";
-        let voterSelfie = data.selfieData || data.selfie || (voterInfo && voterInfo.selfieData) || localStorage.getItem('latest_voter_selfie') || "";
+        let voterSelfie = data.selfieUrl || data.selfieData || data.selfie || (voterInfo && voterInfo.selfieData) || localStorage.getItem('latest_voter_selfie') || "";
 
         // If local selfie is missing or default avatar, query cloud Drive photos from cachedData
         if ((!voterSelfie || voterSelfie.startsWith('data:image/svg')) && typeof findStudentSelfie === 'function') {
