@@ -1099,6 +1099,7 @@
                 <button type="button" class="filter-chip" onclick="setCategoryFilter('top', this)">🔥 TOP HYPED</button>
                 <button type="button" class="filter-chip" onclick="setCategoryFilter('malayalam', this)">🌴 MALAYALAM</button>
                 <button type="button" class="filter-chip" onclick="setCategoryFilter('tamil', this)">🎸 TAMIL</button>
+                <button type="button" class="filter-chip" onclick="setCategoryFilter('hindi', this)">🎺 HINDI & BOLLYWOOD</button>
                 <button type="button" class="filter-chip" onclick="setCategoryFilter('english', this)">🌍 ENGLISH & POP</button>
             </div>
 
@@ -1683,10 +1684,16 @@
                     return malKw.some(k => combined.includes(k));
                 });
             } else if (currentCategory === 'tamil') {
-                const tamKw = ['anirudh', 'rahman', 'yuvan', 'harris', 'sid sriram', 'ilaiyaraaja', 'imman', 'santhosh', 'prakash', 'vijay', 'dhanush', 'arabic kuthu', 'vikram', 'leo', 'badass', 'katchi sera', 'jailer', 'hukum', 'naa ready', 'vaathi', 'rowdy', 'enjoy'];
+                const tamKw = ['anirudh', 'rahman', 'yuvan', 'harris', 'sid sriram', 'ilaiyaraaja', 'imman', 'santhosh', 'prakash', 'vijay', 'dhanush', 'arabic kuthu', 'vikram', 'leo', 'badass', 'katchi sera', 'aasa kooda', 'jailer', 'hukum', 'naa ready', 'vaathi', 'rowdy', 'enjoy', 'whistle podu', 'spark', 'matta', 'jalabulanjangu', 'ranjithame'];
                 list = list.filter(s => {
                     const combined = (s.name + ' ' + s.artist).toLowerCase();
                     return tamKw.some(k => combined.includes(k));
+                });
+            } else if (currentCategory === 'hindi') {
+                const hinKw = ['pritam', 'arijit', 'arjith', 'mithoon', 'jubin', 'atif', 'neha kakkar', 'sachin-jigar', 'karan aujla', 'tauba', 'aaj ki raat', 'aayi nai', 'khoobsurat', 'chaleya', 'ramaiya', 'jawan', 'arjan vailly', 'kesariya', 'apna bana le', 'jhoome', 'ghungroo', 'dilbar', 'kala chashma', 'sanam re', 'ilahi', 'laila', 'tere liye', 'labon ko', 'ye tune kya kiya', 'ishqa ve', 'kun faya kun'];
+                list = list.filter(s => {
+                    const combined = (s.name + ' ' + s.artist).toLowerCase();
+                    return hinKw.some(k => combined.includes(k));
                 });
             } else if (currentCategory === 'english') {
                 const engKw = ['weeknd', 'blinding', 'sheeran', 'taylor', 'dua lipa', 'alan walker', 'coldplay', 'dragons', 'bieber', 'faded', 'believer', 'shape of you', 'cheap thrills', 'closer', 'chainsmokers', 'post malone', 'marshmello', 'avicii', 'charlie puth'];
