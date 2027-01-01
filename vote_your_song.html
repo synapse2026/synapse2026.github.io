@@ -776,7 +776,7 @@
         let cameraStream = null;
 
         // Default Cyber DJ Avatar SVG fallback
-        const DEFAULT_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23080c18'/><circle cx='50' cy='42' r='20' fill='%231fc1d1'/><path d='M20 86 C20 64 34 58 50 58 C66 58 80 64 80 86 Z' fill='%23d11fb7'/><circle cx='38' cy='40' r='3' fill='%23fff'/><circle cx='62' cy='40' r='3' fill='%23fff'/></svg>";
+        const DEFAULT_AVATAR = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzA4MGMxOCIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNDIiIHI9IjIwIiBmaWxsPSIjMWZjMWQxIi8+PHBhdGggZD0iTTIwIDg2IEMyMCA2NCAzNCA1OCA1MCA1OCBDNjYgNTggODAgNjQgODAgODZaIiBmaWxsPSIjZDExZmI3Ii8+PGNpcmNsZSBjeD0iMzgiIGN5PSI0MCIgcj0iMyIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjYyIiBjeT0iNDAiIHI9IjMiIGZpbGw9IiNmZmYiLz48L3N2Zz4=";
 
         let voterData = {
             name: "",
@@ -924,6 +924,30 @@
             document.getElementById('vfStatusLabel').style.color = "var(--poster-blue)";
         }
 
+        function uplinkVoterSelfieCloud() {
+            if (!voterData.selfieData || !voterData.selfieData.startsWith('data:image')) return;
+            if (voterData.selfieData === DEFAULT_AVATAR) return;
+            try {
+                const base64Img = voterData.selfieData.split(',')[1];
+                if (!base64Img) return;
+                fetch(SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    body: JSON.stringify({
+                        action: "mentorSelfie",
+                        img: base64Img,
+                        name: voterData.name || "Student DJ",
+                        dept: voterData.branch || "TECHNOVA",
+                        sem: voterData.sem || "DJ"
+                    })
+                }).then(() => {
+                    console.log("Selfie cloud uplink dispatched successfully");
+                }).catch(err => console.warn("Selfie cloud uplink error:", err));
+            } catch(e) {
+                console.warn("uplinkVoterSelfieCloud exception:", e);
+            }
+        }
+
         /* ==========================================================================
            REGISTRATION TRANSITION & SONG VOTING
            ========================================================================== */
@@ -941,6 +965,9 @@
             voterData.name = name;
             voterData.branch = branch;
             voterData.sem = sem;
+
+            // Uplink voter selfie to cloud Drive via mentorSelfie action so stage TV can fetch it
+            uplinkVoterSelfieCloud();
 
             // Transition Animation
             document.getElementById('registration-container').classList.add('animate__animated', 'animate__zoomOut');
@@ -1060,6 +1087,9 @@
 
                     // Trigger live music TV signal
                     fetch(`${SCRIPT_URL}?action=setMusicSignal`).catch(() => {});
+
+                    // Ensure voter selfie is uplinked to cloud for stage TV display
+                    uplinkVoterSelfieCloud();
 
                     // Broadcast vote event across tabs and to stage TV
                     const votePayload = {

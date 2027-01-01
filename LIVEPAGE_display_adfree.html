@@ -97,35 +97,42 @@
     pointer-events: auto;
 }
 
-/* VIP Student DJ Selfie Card inside Now Playing HUD */
-.np-selfie-card {
+/* Right Side: VIP Student DJ Selfie Spotlight Hero Container (Replaces old QR code on stage TV) */
+.np-selfie-hero-container {
+    background: linear-gradient(145deg, rgba(209, 31, 183, 0.22) 0%, rgba(8, 14, 28, 0.96) 50%, rgba(31, 193, 209, 0.22) 100%);
+    padding: 24px 26px;
+    border-radius: 26px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, rgba(209, 31, 183, 0.18) 0%, rgba(31, 193, 209, 0.18) 100%);
-    border: 2px solid var(--poster-pink);
-    border-radius: 20px;
-    padding: 18px 20px;
-    box-shadow: 0 0 35px rgba(209, 31, 183, 0.45);
-    min-width: 210px;
-    max-width: 230px;
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 40px rgba(255, 234, 0, 0.45), inset 0 0 30px rgba(209, 31, 183, 0.25);
+    min-width: 250px;
+    max-width: 280px;
     flex-shrink: 0;
     text-align: center;
     position: relative;
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(15px);
+    animation: selfieHeroPulse 3s infinite ease-in-out;
+}
+
+@keyframes selfieHeroPulse {
+    0% { box-shadow: 0 0 25px rgba(255, 234, 0, 0.35), inset 0 0 15px rgba(31, 193, 209, 0.2); transform: scale(1); }
+    50% { box-shadow: 0 0 50px rgba(255, 234, 0, 0.75), inset 0 0 25px rgba(209, 31, 183, 0.4); transform: scale(1.02); }
+    100% { box-shadow: 0 0 25px rgba(255, 234, 0, 0.35), inset 0 0 15px rgba(31, 193, 209, 0.2); transform: scale(1); }
 }
 
 .np-selfie-badge {
     background: linear-gradient(90deg, #d11fb7, #ff007f);
     color: #fff;
     font-family: 'Orbitron', sans-serif;
-    font-size: 0.78rem;
+    font-size: 0.85rem;
     font-weight: 900;
     letter-spacing: 2px;
-    padding: 4px 12px;
+    padding: 6px 14px;
     border-radius: 20px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
     text-shadow: 0 0 8px rgba(0,0,0,0.8);
     box-shadow: 0 0 15px rgba(209, 31, 183, 0.7);
     white-space: nowrap;
@@ -133,14 +140,14 @@
 
 .np-selfie-frame {
     position: relative;
-    width: 145px;
-    height: 145px;
-    border-radius: 18px;
+    width: 190px;
+    height: 190px;
+    border-radius: 20px;
     overflow: hidden;
-    border: 3px solid #1fc1d1;
-    box-shadow: 0 0 25px rgba(31, 193, 209, 0.6), inset 0 0 20px rgba(0,0,0,0.6);
+    border: 3.5px solid #1fc1d1;
+    box-shadow: 0 0 30px rgba(31, 193, 209, 0.6), inset 0 0 20px rgba(0,0,0,0.6);
     background: #050811;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 }
 
 .np-selfie-frame img {
@@ -152,17 +159,17 @@
 
 .np-frame-bracket {
     position: absolute;
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
     border-color: #ffea00;
     border-style: solid;
     pointer-events: none;
     z-index: 3;
 }
-.np-frame-bracket.tl { top: 4px; left: 4px; border-width: 3px 0 0 3px; }
-.np-frame-bracket.tr { top: 4px; right: 4px; border-width: 3px 3px 0 0; }
-.np-frame-bracket.bl { bottom: 4px; left: 4px; border-width: 0 0 3px 3px; }
-.np-frame-bracket.br { bottom: 4px; right: 4px; border-width: 0 3px 3px 0; }
+.np-frame-bracket.tl { top: 5px; left: 5px; border-width: 3px 0 0 3px; }
+.np-frame-bracket.tr { top: 5px; right: 5px; border-width: 3px 3px 0 0; }
+.np-frame-bracket.bl { bottom: 5px; left: 5px; border-width: 0 0 3px 3px; }
+.np-frame-bracket.br { bottom: 5px; right: 5px; border-width: 0 3px 3px 0; }
 
 .np-selfie-scan {
     position: absolute;
@@ -184,23 +191,23 @@
 
 .np-selfie-voter {
     font-family: 'Orbitron', sans-serif;
-    font-size: 1.15rem;
+    font-size: 1.25rem;
     font-weight: 900;
     color: #ffffff;
     text-shadow: 0 0 12px var(--poster-blue);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 190px;
+    max-width: 220px;
     letter-spacing: 1px;
 }
 
 .np-selfie-meta {
-    font-size: 0.82rem;
+    font-size: 0.88rem;
     font-weight: 700;
     color: #ffea00;
     letter-spacing: 1.5px;
-    margin-top: 2px;
+    margin-top: 4px;
     text-transform: uppercase;
 }
 
@@ -4109,21 +4116,6 @@
 
 
 <div id="now-playing" class="now-playing">
-    <!-- VIP Student DJ Spotlight Card with Selfie -->
-    <div class="np-selfie-card" id="npSelfieCard">
-        <div class="np-selfie-badge">🎧 REQUESTED BY</div>
-        <div class="np-selfie-frame">
-            <img id="npSelfieImg" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><defs><linearGradient id='bg' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%23080c18'/><stop offset='100%' stop-color='%2312192d'/></linearGradient><linearGradient id='neon' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='%231fc1d1'/><stop offset='100%' stop-color='%23d11fb7'/></linearGradient></defs><rect width='200' height='200' fill='url(%23bg)'/><circle cx='100' cy='82' r='42' fill='none' stroke='url(%23neon)' stroke-width='6'/><circle cx='100' cy='82' r='32' fill='%231fc1d1' fill-opacity='0.25'/><path d='M42 176 C42 134 68 122 100 122 C132 122 158 134 158 176 Z' fill='none' stroke='url(%23neon)' stroke-width='6'/><path d='M50 176 C50 142 72 132 100 132 C128 132 150 142 150 176 Z' fill='%23d11fb7' fill-opacity='0.25'/><path d='M68 76 A32 32 0 0 1 132 76' fill='none' stroke='%23ffea00' stroke-width='7' stroke-linecap='round'/><rect x='62' y='72' width='12' height='22' rx='6' fill='%23ffea00'/><rect x='126' y='72' width='12' height='22' rx='6' fill='%23ffea00'/></svg>" alt="Student DJ Selfie">
-            <div class="np-frame-bracket tl"></div>
-            <div class="np-frame-bracket tr"></div>
-            <div class="np-frame-bracket bl"></div>
-            <div class="np-frame-bracket br"></div>
-            <div class="np-selfie-scan"></div>
-        </div>
-        <div class="np-selfie-voter" id="npSelfieVoter">STUDENT DJ</div>
-        <div class="np-selfie-meta" id="npSelfieMeta">CAMPUS CROWD PICK</div>
-    </div>
-
     <div class="np-info-content">
         <div class="np-label">⚡ TECHNOVA LIVE TOP PICK</div>
         <div id="np-song">LOADING...</div>
@@ -4135,10 +4127,19 @@
         </div>
     </div>
 
-    <div class="np-qr-container">
-        <div style="color:#000; font-size:0.9rem; font-weight:bold; margin-bottom:5px;">VOTE FOR NEXT</div>
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://technova2027.github.io/vote_your_song.html" alt="Vote QR">
-        <div class="np-qr-label">SCAN ME</div>
+    <!-- VIP Student DJ Spotlight Card with Selfie (Replaces QR) -->
+    <div class="np-selfie-hero-container" id="npSelfieHero">
+        <div class="np-selfie-badge">🎧 REQUESTED BY</div>
+        <div class="np-selfie-frame">
+            <img id="npSelfieImg" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzA4MGMxOCIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNDIiIHI9IjIwIiBmaWxsPSIjMWZjMWQxIi8+PHBhdGggZD0iTTIwIDg2IEMyMCA2NCAzNCA1OCA1MCA1OCBDNjYgNTggODAgNjQgODAgODZaIiBmaWxsPSIjZDExZmI3Ii8+PGNpcmNsZSBjeD0iMzgiIGN5PSI0MCIgcj0iMyIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjYyIiBjeT0iNDAiIHI9IjMiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" alt="Student DJ Selfie">
+            <div class="np-frame-bracket tl"></div>
+            <div class="np-frame-bracket tr"></div>
+            <div class="np-frame-bracket bl"></div>
+            <div class="np-frame-bracket br"></div>
+            <div class="np-selfie-scan"></div>
+        </div>
+        <div class="np-selfie-voter" id="npSelfieVoter">STUDENT DJ</div>
+        <div class="np-selfie-meta" id="npSelfieMeta">CAMPUS CROWD PICK</div>
     </div>
 </div>
 
@@ -6011,6 +6012,57 @@ setInterval(syncVolumeWithSpotify, 5000);
             });
     }
 
+    function findStudentSelfie(targetName, targetBranch) {
+        if (!cachedData || !Array.isArray(cachedData.photos) || cachedData.photos.length === 0) return null;
+        const cleanTarget = (targetName || '').trim().toUpperCase();
+
+        function parseMeta(eventStr) {
+            let rawMeta = eventStr || "";
+            let sName = "STUDENT DJ", sSem = "", sDept = "";
+            if (rawMeta.includes('|')) {
+                const parts = rawMeta.split('|');
+                sName = parts[0]?.trim() || sName;
+                sSem = parts[1]?.trim() || sSem;
+                sDept = parts[2]?.trim() || sDept;
+            } else if (rawMeta.includes('(')) {
+                sName = rawMeta.split('(')[0].trim();
+                let insideBrackets = rawMeta.match(/\(([^)]+)\)/);
+                if (insideBrackets) {
+                    let details = insideBrackets[1].split(' ');
+                    sDept = details[0] || "";
+                    sSem = details[1] || "";
+                }
+            } else if (rawMeta) {
+                sName = rawMeta.trim();
+            }
+            return { name: sName, dept: sDept, sem: sSem };
+        }
+
+        // 1. Match by voter name
+        if (cleanTarget && cleanTarget !== "STUDENT DJ") {
+            for (let i = 0; i < cachedData.photos.length; i++) {
+                const p = cachedData.photos[i];
+                if (p.type === "MENTOR_SELFIE" && p.url) {
+                    const meta = parseMeta(p.event);
+                    if (meta.name.toUpperCase().includes(cleanTarget) || cleanTarget.includes(meta.name.toUpperCase())) {
+                        return { url: p.url, ...meta };
+                    }
+                }
+            }
+        }
+
+        // 2. Fallback to the latest MENTOR_SELFIE in cachedData.photos
+        for (let i = 0; i < cachedData.photos.length; i++) {
+            const p = cachedData.photos[i];
+            if (p.type === "MENTOR_SELFIE" && p.url) {
+                const meta = parseMeta(p.event);
+                return { url: p.url, ...meta };
+            }
+        }
+
+        return null;
+    }
+
     function triggerLiveSpotifyPlayback(data) {
         if (!data || !data.uri || data.uri === "none") return;
         const songUri = data.uri.trim();
@@ -6049,11 +6101,27 @@ setInterval(syncVolumeWithSpotify, 5000);
         const selfieVoterEl = document.getElementById('npSelfieVoter');
         const selfieMetaEl = document.getElementById('npSelfieMeta');
 
-        const voterName = (data.voterName || (voterInfo && voterInfo.name) || localStorage.getItem('latest_voter_name') || "STUDENT DJ").toUpperCase();
-        const voterBranch = data.voterBranch || (voterInfo && voterInfo.branch) || localStorage.getItem('latest_voter_branch') || "";
-        const voterSem = data.voterSem || (voterInfo && voterInfo.sem) || localStorage.getItem('latest_voter_sem') || "";
+        let voterName = (data.voterName || (voterInfo && voterInfo.name) || localStorage.getItem('latest_voter_name') || "").toUpperCase();
+        let voterBranch = data.voterBranch || (voterInfo && voterInfo.branch) || localStorage.getItem('latest_voter_branch') || "";
+        let voterSem = data.voterSem || (voterInfo && voterInfo.sem) || localStorage.getItem('latest_voter_sem') || "";
+        let voterSelfie = data.selfieData || data.selfie || (voterInfo && voterInfo.selfieData) || localStorage.getItem('latest_voter_selfie') || "";
+
+        // If local selfie is missing or default avatar, query cloud Drive photos from cachedData
+        if ((!voterSelfie || voterSelfie.startsWith('data:image/svg')) && typeof findStudentSelfie === 'function') {
+            const cloudMatch = findStudentSelfie(voterName, voterBranch);
+            if (cloudMatch) {
+                if (cloudMatch.url) voterSelfie = cloudMatch.url;
+                if (!voterName && cloudMatch.name) voterName = cloudMatch.name.toUpperCase();
+                if (!voterBranch && cloudMatch.dept) voterBranch = cloudMatch.dept;
+                if (!voterSem && cloudMatch.sem) voterSem = cloudMatch.sem;
+            }
+        }
+
+        if (!voterName) voterName = "STUDENT DJ";
         const voterMeta = (voterBranch || voterSem) ? `${voterBranch} • ${voterSem}`.trim() : "CAMPUS CROWD PICK";
-        const voterSelfie = data.selfieData || data.selfie || (voterInfo && voterInfo.selfieData) || localStorage.getItem('latest_voter_selfie') || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><defs><linearGradient id='bg' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%23080c18'/><stop offset='100%' stop-color='%2312192d'/></linearGradient><linearGradient id='neon' x1='0%' y1='0%' x2='100%' y2='0%'><stop offset='0%' stop-color='%231fc1d1'/><stop offset='100%' stop-color='%23d11fb7'/></linearGradient></defs><rect width='200' height='200' fill='url(%23bg)'/><circle cx='100' cy='82' r='42' fill='none' stroke='url(%23neon)' stroke-width='6'/><circle cx='100' cy='82' r='32' fill='%231fc1d1' fill-opacity='0.25'/><path d='M42 176 C42 134 68 122 100 122 C132 122 158 134 158 176 Z' fill='none' stroke='url(%23neon)' stroke-width='6'/><path d='M50 176 C50 142 72 132 100 132 C128 132 150 142 150 176 Z' fill='%23d11fb7' fill-opacity='0.25'/><path d='M68 76 A32 32 0 0 1 132 76' fill='none' stroke='%23ffea00' stroke-width='7' stroke-linecap='round'/><rect x='62' y='72' width='12' height='22' rx='6' fill='%23ffea00'/><rect x='126' y='72' width='12' height='22' rx='6' fill='%23ffea00'/></svg>";
+        if (!voterSelfie) {
+            voterSelfie = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzA4MGMxOCIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNDIiIHI9IjIwIiBmaWxsPSIjMWZjMWQxIi8+PHBhdGggZD0iTTIwIDg2IEMyMCA2NCAzNCA1OCA1MCA1OCBDNjYgNTggODAgNjQgODAgODZaIiBmaWxsPSIjZDExZmI3Ii8+PGNpcmNsZSBjeD0iMzgiIGN5PSI0MCIgcj0iMyIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjYyIiBjeT0iNDAiIHI9IjMiIGZpbGw9IiNmZmYiLz48L3N2Zz4=";
+        }
 
         if (selfieImgEl) selfieImgEl.src = voterSelfie;
         if (selfieVoterEl) selfieVoterEl.innerText = voterName;
