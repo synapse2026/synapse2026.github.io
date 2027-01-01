@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Display Master Control Hub | TECHNOVA 3.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- QRCode.js for instant QR generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        :root {
+            --neon-cyan: #00e5ff;
+            --neon-magenta: #ff007f;
+            --neon-green: #00ff88;
+            --neon-amber: #ffb700;
+            --neon-purple: #9d4edd;
+            --dark-bg: #050811;
+            --card-bg: rgba(10, 18, 32, 0.78);
+            --card-border: rgba(0, 229, 255, 0.22);
+            --card-hover-border: rgba(0, 229, 255, 0.65);
+            --text-main: #f0f6fc;
+            --text-dim: #8b949e;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--dark-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(255, 0, 127, 0.08) 0%, transparent 40%),
+                linear-gradient(rgba(5, 8, 17, 0.92), rgba(5, 8, 17, 0.92));
+        }
+
+        /* Cyber grid overlay */
+        .cyber-grid {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Ambient glowing dots */
+        .ambient-glow {
+            position: fixed;
+            width: 600px; height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.15;
+            animation: pulseGlow 12s infinite alternate ease-in-out;
+        }
+        .glow-1 { top: -100px; left: -100px; background: var(--neon-cyan); }
+        .glow-2 { bottom: -100px; right: -100px; background: var(--neon-magenta); animation-delay: -6s; }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(0.9); opacity: 0.12; }
+            100% { transform: scale(1.15); opacity: 0.22; }
+        }
+
+        /* Lock Screen Container */
+        #lockScreen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(4, 7, 14, 0.94);
+            backdrop-filter: blur(25px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        .lock-card {
+            background: rgba(13, 23, 41, 0.85);
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            border-radius: 20px;
+            padding: 45px 40px;
+            max-width: 440px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(0, 229, 255, 0.15), 0 20px 40px rgba(0,0,0,0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lock-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 200%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-magenta), transparent);
+            animation: cyberScan 3s infinite linear;
+        }
+
+        @keyframes cyberScan {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100%); }
+        }
+
+        .lock-icon-wrap {
+            width: 80px; height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid var(--neon-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--neon-cyan);
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.3);
+        }
+
+        .lock-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            color: #fff;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .lock-subtitle {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            letter-spacing: 1.5px;
+            margin-bottom: 28px;
+        }
+
+        .pass-input-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .pass-input-box input {
+            width: 100%;
+            padding: 14px 45px 14px 18px;
+            background: rgba(5, 10, 20, 0.85);
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            border-radius: 10px;
+            color: #fff;
+            font-family: 'Orbitron', monospace;
+            font-size: 1.05rem;
+            letter-spacing: 3px;
+            outline: none;
+            transition: 0.3s all ease;
+            text-align: center;
+        }
+
+        .pass-input-box input:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+        }
+
+        .toggle-pass-btn {
+            position: absolute;
+            right: 14px; top: 50%;
+            transform: translateY(-50%);
+            background: none; border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: 0.2s;
+        }
+        .toggle-pass-btn:hover { color: var(--neon-cyan); }
+
+        .btn-unlock {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 229, 255, 0.05));
+            border: 1px solid var(--neon-cyan);
+            border-radius: 10px;
+            color: var(--neon-cyan);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 2.5px;
+            cursor: pointer;
+            transition: 0.3s all ease;
+            text-transform: uppercase;
+        }
+
+        .btn-unlock:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 30px var(--neon-cyan);
+        }
+
+        .lock-error {
+            color: var(--neon-magenta);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 14px;
+            display: none;
+            letter-spacing: 1px;
+        }
+
+        /* Top Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(5, 8, 17, 0.88);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 229, 255, 0.15);
+            padding: 18px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand-block {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-badge {
+            background: rgba(0, 229, 255, 0.12);
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .brand-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #fff;
+        }
+        .brand-title span { color: var(--neon-cyan); }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .domain-selector-wrap {
+            display: flex;
+            align-items: center;
+            background: rgba(13, 23, 41, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 6px 12px;
+            gap: 8px;
+            font-size: 0.85rem;
+        }
+
+        .domain-selector-wrap label {
+            color: var(--text-dim);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .domain-selector-wrap select {
+            background: transparent;
+            border: none;
+            color: var(--neon-cyan);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            outline: none;
+            cursor: pointer;
+        }
+        .domain-selector-wrap select option {
+            background: #0d1729;
+            color: #fff;
+        }
+
+        .btn-header {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--text-main);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s all;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .btn-header:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            background: rgba(0, 229, 255, 0.08);
+        }
+
+        /* Main Container */
+        main {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 35px 25px 80px;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, rgba(13, 23, 41, 0.9), rgba(20, 10, 30, 0.8));
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            top: -50%; right: -20%; width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(0, 229, 255, 0.12), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-text h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        .hero-text h1 span { color: var(--neon-cyan); }
+
+        .hero-text p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            max-width: 700px;
+            line-height: 1.5;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-badge {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 12px 18px;
+            text-align: center;
+        }
+        .stat-badge .val {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+        }
+        .stat-badge .lbl {
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        /* Section Tabs / Filter Pills */
+        .section-nav {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 28px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-pill {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 30px;
+            padding: 10px 20px;
+            color: var(--text-dim);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: 0.25s all ease;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-pill:hover, .nav-pill.active {
+            background: rgba(0, 229, 255, 0.15);
+            border-color: var(--neon-cyan);
+            color: #fff;
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.25);
+        }
+
+        .nav-pill.upcoming {
+            border-style: dashed;
+            opacity: 0.65;
+        }
+        .nav-pill.upcoming:hover {
+            opacity: 1;
+            border-color: var(--neon-magenta);
+            background: rgba(255, 0, 127, 0.12);
+            color: var(--neon-magenta);
+        }
+
+        /* Category Header */
+        .category-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 30px 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .category-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cat-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px currentColor;
+        }
+        .dot-interactive { background: var(--neon-magenta); color: var(--neon-magenta); }
+        .dot-display { background: var(--neon-cyan); color: var(--neon-cyan); }
+        .dot-control { background: var(--neon-green); color: var(--neon-green); }
+        .dot-registration { background: var(--neon-amber); color: var(--neon-amber); }
+
+        .category-counter {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+        }
+
+        /* URL Card Grid */
+        .url-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+            gap: 22px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 500px) {
+            .url-grid { grid-template-columns: 1fr; }
+        }
+
+        .url-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(12px);
+            transition: 0.3s all cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .url-card:hover {
+            border-color: var(--card-hover-border);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 229, 255, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .url-card-badge {
+            position: absolute;
+            top: 20px; right: 20px;
+            font-size: 0.68rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .badge-stage { background: rgba(255, 0, 127, 0.15); border: 1px solid var(--neon-magenta); color: var(--neon-magenta); }
+        .badge-screen { background: rgba(0, 229, 255, 0.15); border: 1px solid var(--neon-cyan); color: var(--neon-cyan); }
+        .badge-op { background: rgba(0, 255, 136, 0.15); border: 1px solid var(--neon-green); color: var(--neon-green); }
+        .badge-desk { background: rgba(255, 183, 0, 0.15); border: 1px solid var(--neon-amber); color: var(--neon-amber); }
+
+        .card-icon-title {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 12px;
+            padding-right: 90px;
+        }
+
+        .card-icon {
+            width: 44px; height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        .icon-magenta { background: rgba(255, 0, 127, 0.15); color: var(--neon-magenta); border: 1px solid rgba(255, 0, 127, 0.3); }
+        .icon-cyan { background: rgba(0, 229, 255, 0.15); color: var(--neon-cyan); border: 1px solid rgba(0, 229, 255, 0.3); }
+        .icon-green { background: rgba(0, 255, 136, 0.15); color: var(--neon-green); border: 1px solid rgba(0, 255, 136, 0.3); }
+        .icon-amber { background: rgba(255, 183, 0, 0.15); color: var(--neon-amber); border: 1px solid rgba(255, 183, 0, 0.3); }
+
+        .card-title-text h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.05rem;
+            color: #fff;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .card-title-text .tagline {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: #b0bac5;
+            line-height: 1.45;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .url-field-wrap {
+            background: rgba(3, 6, 14, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .url-text {
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            color: var(--neon-cyan);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            user-select: all;
+        }
+
+        .card-action-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto auto;
+            gap: 8px;
+        }
+
+        .btn-card {
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.2s all;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+            border: 1px solid transparent;
+        }
+
+        .btn-copy {
+            background: rgba(0, 229, 255, 0.12);
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+        .btn-copy:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 18px var(--neon-cyan);
+        }
+        .btn-copy.copied {
+            background: var(--neon-green) !important;
+            border-color: var(--neon-green) !important;
+            color: #000 !important;
+            box-shadow: 0 0 20px var(--neon-green) !important;
+        }
+
+        .btn-open {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+            color: #fff;
+        }
+        .btn-open:hover {
+            border-color: #fff;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .btn-mini {
+            width: 38px;
+            padding: 9px 0;
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.12);
+            color: var(--text-dim);
+        }
+        .btn-mini:hover {
+            color: #fff;
+            border-color: var(--neon-cyan);
+        }
+
+        /* QR Code Modal */
+        #qrModal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(4, 7, 14, 0.88);
+            backdrop-filter: blur(15px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+
+        .qr-card {
+            background: #0d1729;
+            border: 1px solid var(--neon-cyan);
+            border-radius: 18px;
+            padding: 35px 30px;
+            max-width: 380px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(0, 229, 255, 0.25);
+            position: relative;
+        }
+
+        .qr-close-btn {
+            position: absolute;
+            top: 15px; right: 18px;
+            background: none; border: none;
+            color: var(--text-dim);
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+        .qr-close-btn:hover { color: var(--neon-magenta); }
+
+        .qr-canvas-box {
+            background: #fff;
+            padding: 16px;
+            border-radius: 12px;
+            display: inline-block;
+            margin: 20px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        /* Future Modules Placeholder */
+        .future-section {
+            background: rgba(13, 23, 41, 0.4);
+            border: 1px dashed rgba(0, 229, 255, 0.25);
+            border-radius: 18px;
+            padding: 35px 30px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .future-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: var(--neon-cyan);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .future-desc {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            max-width: 650px;
+            margin: 0 auto 25px;
+            line-height: 1.5;
+        }
+
+        .future-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .future-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: left;
+        }
+        .future-card h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.88rem;
+            color: #fff;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .future-card p {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            line-height: 1.4;
+        }
+
+        /* Toast notification */
+        #toast {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            background: var(--neon-green);
+            color: #000;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 12px 22px;
+            border-radius: 8px;
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.6);
+            display: none;
+            align-items: center;
+            gap: 10px;
+            z-index: 10000;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cyber-grid"></div>
+<div class="ambient-glow glow-1"></div>
+<div class="ambient-glow glow-2"></div>
+
+<!-- ========================================================================= -->
+<!-- 1. PASSWORD SECURITY GATEWAY (PASSKEY: cenzest@2026)                      -->
+<!-- ========================================================================= -->
+<div id="lockScreen">
+    <div class="lock-card">
+        <div class="lock-icon-wrap">
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="lock-title">TECHNOVA 3.0</div>
+        <div class="lock-subtitle">LIVE DISPLAY MASTER CONTROL HUB</div>
+
+        <div class="pass-input-box">
+            <input type="password" id="passInput" placeholder="ENTER ACCESS KEY" autocomplete="off" autofocus>
+            <button class="toggle-pass-btn" type="button" onclick="togglePassVisibility()">
+                <i class="fa-regular fa-eye" id="passEyeIcon"></i>
+            </button>
+        </div>
+
+        <button class="btn-unlock" onclick="verifyAccess()">
+            <i class="fa-solid fa-unlock-keyhole" style="margin-right: 8px;"></i> AUTHORIZE ACCESS
+        </button>
+
+        <p id="lockError" class="lock-error">
+            <i class="fa-solid fa-triangle-exclamation"></i> ACCESS DENIED: INVALID SECURITY PASSKEY
+        </p>
+    </div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- 2. MAIN APPLICATION (UNLOCKED AFTER PASSWORD VERIFICATION)                -->
+<!-- ========================================================================= -->
+<div id="mainApp" style="display: none;">
+
+    <header>
+        <div class="brand-block">
+            <span class="brand-badge"><i class="fa-solid fa-satellite-dish"></i> LIVE HUB</span>
+            <div class="brand-title">TECHNOVA <span>3.0</span></div>
+            <span style="color: var(--text-dim); font-size: 0.85rem; font-family: 'Orbitron';">| URL CONTROL CENTRE</span>
+        </div>
+
+        <div class="header-controls">
+            <!-- Domain Switcher for Easy Sharing -->
+            <div class="domain-selector-wrap">
+                <label><i class="fa-solid fa-globe"></i> Base Domain:</label>
+                <select id="domainSelector" onchange="updateAllUrls()">
+                    <option value="auto">Auto (Current Browser URL)</option>
+                    <option value="technova">technova2027.github.io</option>
+                    <option value="synapse">synapse2026.github.io</option>
+                </select>
+            </div>
+
+            <button class="btn-header" onclick="copyAllUrlsSummary()">
+                <i class="fa-solid fa-clipboard-list"></i> Copy All URLs
+            </button>
+
+            <button class="btn-header" onclick="lockConsole()">
+                <i class="fa-solid fa-lock"></i> Lock Hub
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero Status Banner -->
+        <section class="hero-banner">
+            <div class="hero-text">
+                <h1>Live Display <span>Master Control</span></h1>
+                <p>
+                    Universal operations hub governing all live auditorium projectors, crowd interaction booths, VIP cameras, and registration desks. Copy individual links to share with stage coordinators, mentors, and crowd volunteers.
+                </p>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-badge">
+                    <div class="val" id="statUrlCount">12</div>
+                    <div class="lbl">Active Controllers</div>
+                </div>
+                <div class="stat-badge">
+                    <div class="val" style="color: var(--neon-green);"><i class="fa-solid fa-signal"></i> ONLINE</div>
+                    <div class="lbl">Stage Uplink</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Navigation Tabs -->
+        <div class="section-nav">
+            <button class="nav-pill active" onclick="filterCategory('all', this)">
+                <i class="fa-solid fa-layer-group"></i> ALL CONTROLLERS
+            </button>
+            <button class="nav-pill" onclick="filterCategory('interactive', this)">
+                <i class="fa-solid fa-mobile-screen-button"></i> CROWD & SELFIE BOOTHS
+            </button>
+            <button class="nav-pill" onclick="filterCategory('stage-display', this)">
+                <i class="fa-solid fa-tv"></i> AUDITORIUM SCREENS
+            </button>
+            <button class="nav-pill" onclick="filterCategory('operations', this)">
+                <i class="fa-solid fa-sliders"></i> EVENT DESKS & REGISTRATION
+            </button>
+            <button class="nav-pill upcoming" onclick="scrollToFuture()">
+                <i class="fa-solid fa-circle-plus"></i> UPCOMING MODULES
+            </button>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- CATEGORY 1: AUDIENCE & INTERACTIVE FEEDS                          -->
+        <!-- ================================================================= -->
+        <div class="category-block" data-cat="interactive">
+            <div class="category-header">
+                <div class="category-title">
+                    <span class="cat-dot dot-interactive"></span>
+                    <span>1. CROWD INTERACTIVE & CAMERA CAPTURE FEEDS</span>
+                </div>
+                <div class="category-counter">4 DIRECT STAGE INPUTS</div>
+            </div>
+
+            <div class="url-grid">
+
+                <!-- 1.1 Crowd Song Voting & Student DJ Booth -->
+                <div class="url-card">
+                    <span class="url-card-badge badge-stage">STAGE INPUT</span>
+                    <div class="card-icon-title">
+                        <div class="card-icon icon-magenta"><i class="fa-brands fa-spotify"></i></div>
+                        <div class="card-title-text">
+                            <h3>Vote Your Song & DJ Booth</h3>
+                            <span class="tagline">Mobile Web App for Crowd Voting & 1:1 DJ Selfies</span>
+                        </div>
+                    </div>
+                    <p class="card-desc">
+                        Allows students to vote for top Spotify tracks across Malayalam, Tamil, Hindi, and English. Features real-time album previews and a 1:1 Student DJ selfie booth that beams the voter's face onto the main stage HUD when their song plays.
+                    </p>
+                    <div class="url-field-wrap">
+                        <span class="url-text" id="url_vote_your_song" data-file="vote_your_song.html">Loading...</span>
+                        <i class="fa-solid fa-link" style="color: var(--text-dim); font-size: 0.75rem;"></i>
+                    </div>
+                    <div class="card-action-bar">
+                        <button class="btn-card btn-copy" onclick="copyCardUrl('url_vote_your_song', this)">
+                            <i class="fa-regular fa-copy"></i> COPY URL
+                        </button>
+                        <a class="btn-card btn-open" href="vote_your_song.html" target="_blank">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> OPEN
+                        </a>
+                        <button class="btn-card btn-mini" title="Show QR Code" onclick="showQrModal('Vote Your Song & DJ Booth', 'url_vote_your_song')">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </button>
+                        <button class="btn-card btn-mini" title="Share Link" onclick="shareUrl('Vote Your Song & DJ Booth', 'url_vote_your_song')">
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 1.2 Mentor Cam (Portrait) -->
+                <div class="url-card">
+                    <span class="url-card-badge badge-stage">VIP FEED</span>
+                    <div class="card-icon-title">
+                        <div class="card-icon icon-magenta"><i class="fa-solid fa-camera-retro"></i></div>
+                        <div class="card-title-text">
+                            <h3>Mentor Cam (Portrait)</h3>
+                            <span class="tagline">Mobile Selfie Uplink for Faculty & Guests</span>
+                        </div>
+                    </div>
+                    <p class="card-desc">
+                        Dedicated vertical portrait camera for chief guests, faculty mentors, and judges. Captures name, department, and semester, uplinking their selfie straight into the stage's VIP carousel spotlight.
+                    </p>
+                    <div class="url-field-wrap">
+                        <span class="url-text" id="url_mentor_cam" data-file="mentor_cam.html">Loading...</span>
+                        <i class="fa-solid fa-link" style="color: var(--text-dim); font-size: 0.75rem;"></i>
+                    </div>
+                    <div class="card-action-bar">
+                        <button class="btn-card btn-copy" onclick="copyCardUrl('url_mentor_cam', this)">
+                            <i class="fa-regular fa-copy"></i> COPY URL
+                        </button>
+                        <a class="btn-card btn-open" href="mentor_cam.html" target="_blank">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> OPEN
+                        </a>
+                        <button class="btn-card btn-mini" title="Show QR Code" onclick="showQrModal('Mentor Cam (Portrait)', 'url_mentor_cam')">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </button>
+                        <button class="btn-card btn-mini" title="Share Link" onclick="shareUrl('Mentor Cam (Portrait)', 'url_mentor_cam')">
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 1.3 Mentor Cam (Landscape / Widescreen) -->
+                <div class="url-card">
+                    <span class="url-card-badge badge-stage">VIP FEED</span>
+                    <div class="card-icon-title">
+                        <div class="card-icon icon-magenta"><i class="fa-solid fa-panorama"></i></div>
+                        <div class="card-title-text">
+                            <h3>Mentor Cam (Landscape)</h3>
+                            <span class="tagline">Widescreen Group & Stage Camera Uplink</span>
+                        </div>
+                    </div>
+                    <p class="card-desc">
+                        Optimized landscape 16:9 camera feed for mentor panels, VIP groups, and podium selfies. Ensures optimal framing on wide auditorium screens without letterboxing.
+                    </p>
+                    <div class="url-field-wrap">
+                        <span class="url-text" id="url_mentorcam_landscape" data-file="mentorcam_landscape.html">Loading...</span>
+                        <i class="fa-solid fa-link" style="color: var(--text-dim); font-size: 0.75rem;"></i>
+                    </div>
+                    <div class="card-action-bar">
+                        <button class="btn-card btn-copy" onclick="copyCardUrl('url_mentorcam_landscape', this)">
+                            <i class="fa-regular fa-copy"></i> COPY URL
+                        </button>
+                        <a class="btn-card btn-open" href="mentorcam_landscape.html" target="_blank">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> OPEN
+                        </a>
+                        <button class="btn-card btn-mini" title="Show QR Code" onclick="showQrModal('Mentor Cam Landscape', 'url_mentorcam_landscape')">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </button>
+                        <button class="btn-card btn-mini" title="Share Link" onclick="shareUrl('Mentor Cam Landscape', 'url_mentorcam_landscape')">
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 1.4 Live Snaps & Asset Manager -->
+                <div class="url-card">
+                    <span class="url-card-badge badge-stage">MEDIA DESK</span>
+                    <div class="card-icon-title">
+                        <div class="card-icon icon-magenta"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                        <div class="card-title-text">
+                            <h3>Live Snaps & Asset Manager</h3>
+                            <span class="tagline">Upload Moments, Sponsor Reels & Placement Offers</span>
+                        </div>
+                    </div>
+                    <p class="card-desc">
+                        Media team uplink portal for broadcasting event snaps, student reels, sponsor brand videos, and placement offer letter celebrations directly to the Google Drive and stage broadcast pipeline.
+                    </p>
+                    <div class="url-field-wrap">
+                        <span class="url-text" id="url_asset_manager" data-file="ASSET_Maanager.html">Loading...</span>
+                        <i class="fa-solid fa-link" style="color: var(--text-dim); font-size: 0.75rem;"></i>
+                    </div>
+                    <div class="card-action-bar">
+                        <button class="btn-card btn-copy" onclick="copyCardUrl('url_asset_manager', this)">
+                            <i class="fa-regular fa-copy"></i> COPY URL
+                        </button>
+                        <a class="btn-card btn-open" href="ASSET_Maanager.html" target="_blank">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> OPEN
+                        </a>
+                        <button class="btn-card btn-mini" title="Show QR Code" onclick="showQrModal('Live Snaps & Asset Manager', 'url_asset_manager')">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </button>
+                        <button class="btn-card btn-mini" title="Share Link" onclick="shareUrl('Live Snaps & Asset Manager', 'url_asset_manager')">
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- CATEGORY 2: STAGE SCREENS & BROADCAST DISPLAYS                    -->
+        <!-- ================================================================= -->
+        <div class="category-block" data-cat="stage-display">
+            <div class="category-header">
+                <div class="category-title">
+                    <span class="cat-dot dot-display"></span>
+                    <span>2. AUDITORIUM STAGE SCREENS & PROJECTOR FEEDS</span>
+                </div>
+                <div class="category-counter">4 BROADCAST OUTPUTS</div>
+            </div>
+
+            <div class="url-grid">
+
+                <!-- 2.1 Main Stage Live Display -->
+                <div class="url-card">
+                    <span class="url-card-badge badge-screen">PROJECTOR #1</span>
+                    <div class="card-icon-title">
+                        <div class="card-icon icon-cyan"><i class="fa-solid fa-desktop"></i></div>
+                        <div class="card-title-text">
+                            <h3>Main Stage Live Display</h3>
+                            <span class="tagline">Primary 4K/1080p Auditorium Holographic HUD</span>
+                        </div>
+                    </div>
+                    <p class="card-desc">
+                        Full auditorium stage display featuring real-time Spotify top song HUD, animated visualizer, voter selfie spotlight, live attendee ticker, sponsor reels, and placement offer celebrations.
+                    </p>
+                    <div class="url-field-wrap">
+                        <span class="url-text" id="url_livepage_display" data-file="LIVEPAGE_display.html">Loading...</span>
+                        <i class="fa-solid fa-link" style="color: var(--text-dim); font-size: 0.75rem;"></i>
+                    </div>
+                    <div class="card-action-bar">
+                        <button class="btn-card btn-copy" onclick="copyCardUrl('url_livepage_display', this)">
+                            <i class="fa-regular fa-copy"></i> COPY URL
+                        </button>
+                        <a class="btn-card btn-open" href="LIVEPAGE_display.html" target="_blank">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> OPEN
+                        </a>
+                        <button class="btn-card btn-mini" title="Show QR Code" onclick="showQrModal('Main Stage Live Display', 'url_livepage_display')">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </button>
+                        <button class="btn-card btn-mini" title="Share Link" onclick="shareUrl('Main Stage Live Display', 'url_livepage_display')">
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2.2 Stage Display (Ad-Free / Sponsor Free) -->
+                <div class="url-card">
+                    <span class="url-card-badge badge-screen">PROJECTOR #2</span>
+                    <div class="card-icon-title">
+                        <div class="card-icon icon-cyan"><i class="fa-solid fa-shield-cat"></i></div>
+                        <div class="card-title-text">
+                            <h3>Stage Display (Ad-Free)</h3>
+                            <span class="tagline">Clean Academic & Competition Stage Mode</span>
+                        </div>
+                    </div>
+                    <p class="card-desc">
+                        Clean presentation version of the live stage display without commercial sponsor banners or promotional video loops. Perfect for formal inaugurations, keynotes, and project presentations.
+                    </p>
+                    <div class="url-field-wrap">
+                        <span class="url-text" id="url_livepage_adfree" data-file="LIVEPAGE_display_adfree.html">Loading...</span>
+                        <i class="fa-solid fa-link" style="color: var(--text-dim); font-size: 0.75rem;"></i>
+                    </div>
+                    <div class="card-action-bar">
+                        <button class="btn-card btn-copy" onclick="copyCardUrl('url_livepage_adfree', this)">
+                            <i class="fa-regular fa-copy"></i> COPY URL
+                        </button>
+                        <a class="btn-card btn-open" href="LIVEPAGE_display_adfree.html" target="_blank">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> OPEN
+                        </a>
+                        <button class="btn-card btn-mini" title="Show QR Code" onclick="showQrModal('Stage Display (Ad-Free)', 'url_livepage_adfree')">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </button>
+                        <button class="btn-card btn-mini" title="Share Link" onclick="shareUrl('Stage Display (Ad-Free)', 'url_livepage_adfree')">
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2.3 Live TV / Broadcast Overlay -->
+                <div class="url-card">
+                    <span class="url-card-badge badge-screen">STREAM FEED</span>
+                    <div class="card-icon-title">
+                        <div class="card-icon icon-cyan"><i class="fa-solid fa-tower-broadcast"></i></div>
+                        <div class="card-title-text">
+                            <h3>Live TV / Broadcast Overlay</h3>
+                            <span class="tagline">Lobby Monitors & YouTube / OBS Stream Overlay</span>
+                        </div>
+                    </div>
+                    <p class="card-desc">
+                        Broadcast-optimized layout designed for lobby TV monitors, YouTube live streams, and OBS studio browser sources. Displays live event statistics and announcement ticker with high readability.
+                    </p>
+                    <div class="url-field-wrap">
+                        <span class="url-text" id="url_livepage_tv" data-file="LIVEPAGE.html">Loading...</span>
+                        <i class="fa-solid fa-link" style="color: var(--text-dim); font-size: 0.75rem;"></i>
+                    </div>
+                    <div class="card-action-bar">
+                        <button class="btn-card btn-copy" onclick="copyCardUrl('url_livepage_tv', this)">
+                            <i class="fa-regular fa-copy"></i> COPY URL
+                        </button>
+                        <a class="btn-card btn-open" href="LIVEPAGE.html" target="_blank">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> OPEN
+                        </a>
+                        <button class="btn-card btn-mini" title="Show QR Code" onclick="showQrModal('Live TV Broadcast', 'url_livepage_tv')">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </button>
+                        <button class="btn-card btn-mini" title="Share Link" onclick="shareUrl('Live TV Broadcast', 'url_livepage_tv')">
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2.4 Event Status Board -->
+                <div class="url-card">
+                    <span class="url-card-badge badge-screen">INFO KIOSK</span>
+                    <div class="card-icon-title">
+                        <div class="card-icon icon-cyan"><i class="fa-solid fa-timeline"></i></div>
+                        <div class="card-title-text">
+                            <h3>Event Status Board</h3>
+                            <span class="tagline">Live Round-by-Round Progression Display</span>
+                        </div>
+                    </div>
+                    <p class="card-desc">
+                        Multi-venue status board displaying the ongoing stages of all 25+ events (e.g., Inauguration, Prelims, Final Round, Winner Judged). Updates live whenever event heads submit step changes.
+                    </p>
+                    <div class="url-field-wrap">
+                        <span class="url-text" id="url_event_status" data-file="event_status.html">Loading...</span>
+                        <i class="fa-solid fa-link" style="color: var(--text-dim); font-size: 0.75rem;"></i>
+                    </div>
+                    <div class="card-action-bar">
+                        <button class="btn-card btn-copy" onclick="copyCardUrl('url_event_status', this)">
+                            <i class="fa-regular fa-copy"></i> COPY URL
+                        </button>
+                        <a class="btn-card btn-open" href="event_status.html" target="_blank">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> OPEN
+                        </a>
+                        <button class="btn-card btn-mini" title="Show QR Code" onclick="showQrModal('Event Status Board', 'url_event_status')">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </button>
+                        <button class="btn-card btn-mini" title="Share Link" onclick="shareUrl('Event Status Board', 'url_event_status')">
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- CATEGORY 3: EVENT OPERATIONS, DESKS & REGISTRATION                -->
+        <!-- ================================================================= -->
+        <div class="category-block" data-cat="operations">
+            <div class="category-header">
+                <div class="category-title">
+                    <span class="cat-dot dot-control"></span>
+                    <span>3. EVENT OPERATORS, DESKS & ATTENDANCE GATEWAYS</span>
+                </div>
+                <div class="category-counter">4 OPERATIONS HUBS</div>
+            </div>
+
+            <div class="url-grid">
+
+                <!-- 3.1 Event Management & Step Updater -->
+                <div class="url-card">
+                    <span class="url-card-badge badge-op">COORDINATOR</span>
+                    <div class="card-icon-title">
+                        <div class="card-icon icon-green"><i class="fa-solid fa-clipboard-check"></i></div>
+                        <div class="card-title-text">
+                            <h3>Event Management & Step Updater</h3>
+                            <span class="tagline">Coordinator Portal for Round Status & Attendance</span>
+                        </div>
+                    </div>
+                    <p class="card-desc">
+                        Authorized interface for student coordinators and faculty judges to mark event rounds, record team attendance, and declare 1st/2nd/3rd place winners which broadcast immediately to live displays.
+                    </p>
+                    <div class="url-field-wrap">
+                        <span class="url-text" id="url_event_management" data-file="event_management.html">Loading...</span>
+                        <i class="fa-solid fa-link" style="color: var(--text-dim); font-size: 0.75rem;"></i>
+                    </div>
+                    <div class="card-action-bar">
+                        <button class="btn-card btn-copy" onclick="copyCardUrl('url_event_management', this)">
+                            <i class="fa-regular fa-copy"></i> COPY URL
+                        </button>
+                        <a class="btn-card btn-open" href="event_management.html" target="_blank">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> OPEN
+                        </a>
+                        <button class="btn-card btn-mini" title="Show QR Code" onclick="showQrModal('Event Management', 'url_event_management')">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </button>
+                        <button class="btn-card btn-mini" title="Share Link" onclick="shareUrl('Event Management', 'url_event_management')">
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3.2 Gate QR Scanner & Payment Verifier -->
+                <div class="url-card">
+                    <span class="url-card-badge badge-op">GATE DESK</span>
+                    <div class="card-icon-title">
+                        <div class="card-icon icon-green"><i class="fa-solid fa-qrcode"></i></div>
+                        <div class="card-title-text">
+                            <h3>Gate Scanner & Verification</h3>
+                            <span class="tagline">On-Site QR & Mobile Check-in Gateway</span>
+                        </div>
+                    </div>
+                    <p class="card-desc">
+                        Mobile camera scanner for registration desks at college entrance. Instantly verifies payment status, marks attendance, updates registered event list, and pushes participant details to stage stats.
+                    </p>
+                    <div class="url-field-wrap">
+                        <span class="url-text" id="url_scanner" data-file="scanner.html">Loading...</span>
+                        <i class="fa-solid fa-link" style="color: var(--text-dim); font-size: 0.75rem;"></i>
+                    </div>
+                    <div class="card-action-bar">
+                        <button class="btn-card btn-copy" onclick="copyCardUrl('url_scanner', this)">
+                            <i class="fa-regular fa-copy"></i> COPY URL
+                        </button>
+                        <a class="btn-card btn-open" href="scanner.html" target="_blank">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> OPEN
+                        </a>
+                        <button class="btn-card btn-mini" title="Show QR Code" onclick="showQrModal('Gate Scanner', 'url_scanner')">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </button>
+                        <button class="btn-card btn-mini" title="Share Link" onclick="shareUrl('Gate Scanner', 'url_scanner')">
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3.3 Spot Registration Desk -->
+                <div class="url-card">
+                    <span class="url-card-badge badge-desk">FRONT DESK</span>
+                    <div class="card-icon-title">
+                        <div class="card-icon icon-amber"><i class="fa-solid fa-user-plus"></i></div>
+                        <div class="card-title-text">
+                            <h3>Spot Registration Desk</h3>
+                            <span class="tagline">On-Site Counter for Walk-In Participants</span>
+                        </div>
+                    </div>
+                    <p class="card-desc">
+                        Rapid on-site entry portal for students registering at the registration desk on fest days. Generates payment status and auto-assigns event packages with instant sync to Google Sheets.
+                    </p>
+                    <div class="url-field-wrap">
+                        <span class="url-text" id="url_spot_registration" data-file="spot_registration.html">Loading...</span>
+                        <i class="fa-solid fa-link" style="color: var(--text-dim); font-size: 0.75rem;"></i>
+                    </div>
+                    <div class="card-action-bar">
+                        <button class="btn-card btn-copy" onclick="copyCardUrl('url_spot_registration', this)">
+                            <i class="fa-regular fa-copy"></i> COPY URL
+                        </button>
+                        <a class="btn-card btn-open" href="spot_registration.html" target="_blank">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> OPEN
+                        </a>
+                        <button class="btn-card btn-mini" title="Show QR Code" onclick="showQrModal('Spot Registration', 'url_spot_registration')">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </button>
+                        <button class="btn-card btn-mini" title="Share Link" onclick="shareUrl('Spot Registration', 'url_spot_registration')">
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3.4 Master Analytics Dashboard -->
+                <div class="url-card">
+                    <span class="url-card-badge badge-op">ADMIN</span>
+                    <div class="card-icon-title">
+                        <div class="card-icon icon-green"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="card-title-text">
+                            <h3>Master Command Dashboard</h3>
+                            <span class="tagline">Live Analytics, Revenue & Event Insights</span>
+                        </div>
+                    </div>
+                    <p class="card-desc">
+                        Executive analytics console showing real-time fest counts: Total Registrations, Payment Completed, Gate Present, and Event-wise turnout for convenors and department heads.
+                    </p>
+                    <div class="url-field-wrap">
+                        <span class="url-text" id="url_dashboard" data-file="dashboard.html">Loading...</span>
+                        <i class="fa-solid fa-link" style="color: var(--text-dim); font-size: 0.75rem;"></i>
+                    </div>
+                    <div class="card-action-bar">
+                        <button class="btn-card btn-copy" onclick="copyCardUrl('url_dashboard', this)">
+                            <i class="fa-regular fa-copy"></i> COPY URL
+                        </button>
+                        <a class="btn-card btn-open" href="dashboard.html" target="_blank">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> OPEN
+                        </a>
+                        <button class="btn-card btn-mini" title="Show QR Code" onclick="showQrModal('Master Dashboard', 'url_dashboard')">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </button>
+                        <button class="btn-card btn-mini" title="Share Link" onclick="shareUrl('Master Dashboard', 'url_dashboard')">
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 4. FUTURE EXPANSION SECTIONS PLACEHOLDER                          -->
+        <!-- ================================================================= -->
+        <section class="future-section" id="futureSection">
+            <div class="future-title"><i class="fa-solid fa-cubes-stacked"></i> FUTURE LIVE DISPLAY CONTROLLERS</div>
+            <p class="future-desc">
+                Modular architecture ready for next-phase additions. Whenever you need more controllers (such as Emergency Stage Broadcast, Intermission Swapper, or Live Trivia), they integrate directly into this centralized hub.
+            </p>
+            <div class="future-grid">
+                <div class="future-card">
+                    <h4><i class="fa-solid fa-triangle-exclamation" style="color: var(--neon-magenta);"></i> Stage Emergency Alert</h4>
+                    <p>Instant full-screen flash takeover for key announcements or schedule shifts.</p>
+                </div>
+                <div class="future-card">
+                    <h4><i class="fa-solid fa-music" style="color: var(--neon-cyan);"></i> Spotify DJ Automation</h4>
+                    <p>Python background bridge status and live audio ducking state controls.</p>
+                </div>
+                <div class="future-card">
+                    <h4><i class="fa-solid fa-square-poll-vertical" style="color: var(--neon-green);"></i> Live Crowd Polls</h4>
+                    <p>Instant audience QR voting with live animated 3D bar charts on stage.</p>
+                </div>
+                <div class="future-card">
+                    <h4><i class="fa-solid fa-trophy" style="color: var(--neon-amber);"></i> Valedictory Ceremony</h4>
+                    <p>Automated stage certificate showcase and winner trophy reveal animations.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- ========================================================================= -->
+<!-- 3. QR CODE MODAL                                                          -->
+<!-- ========================================================================= -->
+<div id="qrModal" onclick="closeQrModal(event)">
+    <div class="qr-card" onclick="event.stopPropagation()">
+        <button class="qr-close-btn" onclick="closeQrModal()">&times;</button>
+        <h3 id="qrModalTitle" style="font-family: 'Orbitron'; font-size: 1.05rem; color: #fff; margin-bottom: 5px;">QR Code</h3>
+        <p style="font-size: 0.78rem; color: var(--text-dim);">Scan with phone camera to open or share</p>
+        <div class="qr-canvas-box" id="qrContainer"></div>
+        <div style="font-family: monospace; font-size: 0.72rem; color: var(--neon-cyan); word-break: break-all; margin-bottom: 15px;" id="qrModalUrl"></div>
+        <button class="btn-card btn-copy" style="width: 100%;" id="qrCopyBtn" onclick="copyQrUrl()">
+            <i class="fa-regular fa-copy"></i> COPY LINK
+        </button>
+    </div>
+</div>
+
+<!-- Toast notification -->
+<div id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMsg">COPIED TO CLIPBOARD!</span>
+</div>
+
+<script>
+    // =========================================================================
+    // SECURITY CONFIGURATION
+    // =========================================================================
+    const MASTER_PASSKEY = "cenzest@2026";
+    const SESSION_KEY = "cenzest_control_hub_auth";
+
+    // Auto-login check on page load
+    window.addEventListener('DOMContentLoaded', () => {
+        if (sessionStorage.getItem(SESSION_KEY) === "authorized") {
+            unlockConsole();
+        } else {
+            document.getElementById('lockScreen').style.display = 'flex';
+            document.getElementById('passInput').focus();
+        }
+
+        // Handle Enter key inside password input
+        document.getElementById('passInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') verifyAccess();
+        });
+
+        // Initialize URLs
+        updateAllUrls();
+    });
+
+    function togglePassVisibility() {
+        const input = document.getElementById('passInput');
+        const icon = document.getElementById('passEyeIcon');
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    }
+
+    function verifyAccess() {
+        const input = document.getElementById('passInput');
+        const error = document.getElementById('lockError');
+        if (input.value.trim() === MASTER_PASSKEY) {
+            sessionStorage.setItem(SESSION_KEY, "authorized");
+            error.style.display = 'none';
+            unlockConsole();
+        } else {
+            error.style.display = 'block';
+            input.value = '';
+            input.focus();
+        }
+    }
+
+    function unlockConsole() {
+        document.getElementById('lockScreen').style.display = 'none';
+        document.getElementById('mainApp').style.display = 'block';
+        updateAllUrls();
+    }
+
+    function lockConsole() {
+        sessionStorage.removeItem(SESSION_KEY);
+        document.getElementById('mainApp').style.display = 'none';
+        document.getElementById('lockScreen').style.display = 'flex';
+        document.getElementById('passInput').value = '';
+        document.getElementById('passInput').focus();
+        showToast("Hub locked securely.");
+    }
+
+    // =========================================================================
+    // DYNAMIC URL CALCULATION (Auto-adapts to domain or Github Pages)
+    // =========================================================================
+    function getBaseUrl() {
+        const selector = document.getElementById('domainSelector').value;
+        if (selector === 'technova') {
+            return 'https://technova2027.github.io/';
+        } else if (selector === 'synapse') {
+            return 'https://synapse2026.github.io/';
+        }
+
+        // Auto: compute from current browser location
+        const origin = window.location.origin;
+        let pathname = window.location.pathname;
+        if (pathname.includes('/')) {
+            pathname = pathname.substring(0, pathname.lastIndexOf('/') + 1);
+        } else {
+            pathname = '/';
+        }
+        return origin + pathname;
+    }
+
+    function updateAllUrls() {
+        const base = getBaseUrl();
+        const urlElements = document.querySelectorAll('.url-text');
+        urlElements.forEach(el => {
+            const fileName = el.getAttribute('data-file');
+            if (fileName) {
+                const fullUrl = base.endsWith('/') ? (base + fileName) : (base + '/' + fileName);
+                el.innerText = fullUrl;
+                el.setAttribute('data-full-url', fullUrl);
+            }
+        });
+    }
+
+    // =========================================================================
+    // COPY & SHARE UTILITIES
+    // =========================================================================
+    async function copyCardUrl(elementId, btnElement) {
+        const el = document.getElementById(elementId);
+        const urlToCopy = el ? (el.getAttribute('data-full-url') || el.innerText) : '';
+        if (!urlToCopy) return;
+
+        try {
+            await navigator.clipboard.writeText(urlToCopy);
+            
+            // Button feedback
+            const originalHtml = btnElement.innerHTML;
+            btnElement.classList.add('copied');
+            btnElement.innerHTML = '<i class="fa-solid fa-check"></i> COPIED!';
+            showToast("Copied: " + urlToCopy);
+
+            setTimeout(() => {
+                btnElement.classList.remove('copied');
+                btnElement.innerHTML = originalHtml;
+            }, 2000);
+        } catch (err) {
+            fallbackCopyText(urlToCopy);
+            showToast("Copied to clipboard!");
+        }
+    }
+
+    function fallbackCopyText(text) {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-999999px";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        try {
+            document.execCommand('copy');
+        } catch (err) {}
+        document.body.removeChild(textArea);
+    }
+
+    function copyAllUrlsSummary() {
+        const base = getBaseUrl();
+        const cards = document.querySelectorAll('.url-card');
+        let text = `⚡ TECHNOVA 3.0 / SYNAPSE '26 - LIVE DISPLAY MASTER URLS ⚡\n`;
+        text += `Base: ${base}\n`;
+        text += `--------------------------------------------------\n`;
+
+        cards.forEach(card => {
+            const title = card.querySelector('h3') ? card.querySelector('h3').innerText : 'Link';
+            const url = card.querySelector('.url-text') ? card.querySelector('.url-text').innerText : '';
+            text += `• ${title}:\n  ${url}\n\n`;
+        });
+
+        navigator.clipboard.writeText(text).then(() => {
+            showToast("All 12 live URLs copied to clipboard!");
+        }).catch(() => {
+            fallbackCopyText(text);
+            showToast("All 12 live URLs copied to clipboard!");
+        });
+    }
+
+    async function shareUrl(title, elementId) {
+        const el = document.getElementById(elementId);
+        const url = el ? (el.getAttribute('data-full-url') || el.innerText) : '';
+        if (navigator.share) {
+            try {
+                await navigator.share({
+                    title: `TECHNOVA 3.0 - ${title}`,
+                    text: `Access ${title} for TECHNOVA 3.0:`,
+                    url: url
+                });
+            } catch (e) {}
+        } else {
+            copyCardUrl(elementId, document.getElementById(elementId));
+        }
+    }
+
+    // =========================================================================
+    // QR CODE MODAL LOGIC
+    // =========================================================================
+    let currentQrUrl = '';
+
+    function showQrModal(title, elementId) {
+        const el = document.getElementById(elementId);
+        currentQrUrl = el ? (el.getAttribute('data-full-url') || el.innerText) : '';
+        document.getElementById('qrModalTitle').innerText = title;
+        document.getElementById('qrModalUrl').innerText = currentQrUrl;
+
+        const container = document.getElementById('qrContainer');
+        container.innerHTML = '';
+        new QRCode(container, {
+            text: currentQrUrl,
+            width: 200,
+            height: 200,
+            colorDark: "#04070e",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
+        document.getElementById('qrModal').style.display = 'flex';
+    }
+
+    function closeQrModal(e) {
+        if (!e || e.target.id === 'qrModal' || e.target.classList.contains('qr-close-btn')) {
+            document.getElementById('qrModal').style.display = 'none';
+        }
+    }
+
+    function copyQrUrl() {
+        if (!currentQrUrl) return;
+        navigator.clipboard.writeText(currentQrUrl).then(() => {
+            showToast("Link copied from QR modal!");
+        });
+    }
+
+    // =========================================================================
+    // CATEGORY FILTERING & NAVIGATION
+    // =========================================================================
+    function filterCategory(cat, pillEl) {
+        document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+        if (pillEl) pillEl.classList.add('active');
+
+        const blocks = document.querySelectorAll('.category-block');
+        blocks.forEach(block => {
+            if (cat === 'all' || block.getAttribute('data-cat') === cat) {
+                block.style.display = 'block';
+            } else {
+                block.style.display = 'none';
+            }
+        });
+    }
+
+    function scrollToFuture() {
+        const target = document.getElementById('futureSection');
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMsg');
+        toastMsg.innerText = msg;
+        toast.style.display = 'flex';
+        setTimeout(() => {
+            toast.style.display = 'none';
+        }, 2500);
+    }
+</script>
+
+</body>
+</html>
