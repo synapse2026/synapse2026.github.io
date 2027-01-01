@@ -878,3 +878,89 @@ function triggerPermissions() {
   var folder = DriveApp.getFolderById(MASTER_FOLDER_ID);
   Logger.log("Master Folder verified: " + folder.getName());
 }
+
+
+// ----------------------------------------------------------------------------
+// ONE-CLICK BATCH POPULATOR: Run this function directly in Apps Script Editor!
+// ----------------------------------------------------------------------------
+function populateTrendingSongs50() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("SongPoll") || ss.insertSheet("SongPoll");
+  var existingData = sheet.getDataRange().getValues();
+  var existingUris = {};
+  for (var i = 1; i < existingData.length; i++) {
+    if (existingData[i][2]) {
+      existingUris[existingData[i][2].toString().trim()] = true;
+    }
+  }
+
+  var newSongs = [
+    ["Illuminati", "Sushin Shyam, Dabzee", "spotify:track:1kFNFsAZ4iZy4vjBEtT12I", 0],
+    ["Jaada", "Sushin Shyam", "spotify:track:3b38fvc4ky0er6WEBruHMf", 0],
+    ["Armadham", "Sushin Shyam, Pranavam Sasi", "spotify:track:18afrwnlrByAjhi3Ve0Ehn", 0],
+    ["Scene Mone", "Vishnu Vijay", "spotify:track:0OvNPwqO7vtruEZx88qUy3", 0],
+    ["Welcome to Hyderabad", "Vishnu Vijay", "spotify:track:48Vv4jxkXzJRZ9DNgPV7xv", 0],
+    ["Pala Pally Thirupally", "Jakes Bejoy", "spotify:track:22bYBTbMlfs95PWLLdrCRv", 0],
+    ["Mathaappoo", "Vishnu Vijay", "spotify:track:4S6fWZgeIaZdNgAscxC3WN", 0],
+    ["Ole Melody", "Haricharan, Benny Dayal", "spotify:track:4wMpv5KCDYSCQ0rWwKON0E", 0],
+    ["Angu Vaana Konilu", "Dhibu Ninan Thomas", "spotify:track:0xpeiTGSEchBhqrjDuIcSS", 0],
+    ["Manavalan Thug", "Dabzee, SA", "spotify:track:0MHiYjjcHNYM9KURa6NveF", 0],
+    ["Karthaave", "Sushin Shyam", "spotify:track:5aagBt06tk4l8RN3wFSNLL", 0],
+    ["Hukum", "Anirudh Ravichander", "spotify:track:1VhFZ2cCflcwp74w5Vzv7y", 0],
+    ["Badass", "Anirudh Ravichander", "spotify:track:18zQ8Buw6fuhoZFVHJ9D5n", 0],
+    ["Naa Ready", "Anirudh Ravichander, Vijay", "spotify:track:1LFZ8BPO0iW8oGk0Lcd5NV", 0],
+    ["Kaavaalaa", "Anirudh Ravichander, Shilpa Rao", "spotify:track:3M9G4jJAgDLB9ycinua8Wo", 0],
+    ["Arabic Kuthu", "Anirudh Ravichander, Jonita Gandhi", "spotify:track:6yvxu91deFKt3X1QoV6qMv", 0],
+    ["Katchi Sera", "Sai Abhyankkar", "spotify:track:1zzejMGRYKP5XOa3FmzXfa", 0],
+    ["Aasa Kooda", "Sai Abhyankkar", "spotify:track:0MTdYgTZ25sLCO6kVnDoje", 0],
+    ["Whistle Podu", "Yuvan Shankar Raja, Vijay", "spotify:track:3mWkJmVJdkcre98mKUKeVD", 0],
+    ["Spark", "Yuvan Shankar Raja", "spotify:track:5w25DMMte9qAJ0J9g6Q25Q", 0],
+    ["Matta", "Yuvan Shankar Raja", "spotify:track:4qd9iBgu7G9yCdbDtHfaWK", 0],
+    ["Vaathi Coming", "Anirudh Ravichander", "spotify:track:4dJrjWtAhEkW7VdPYSL1Ip", 0],
+    ["Jalabulanjangu", "Anirudh Ravichander", "spotify:track:4HdzYTQiouB9BVYX7JOrhh", 0],
+    ["Ranjithame", "Thaman S, Vijay", "spotify:track:1LbBOhicFmu7ktJqIHCELt", 0],
+    ["Tauba Tauba", "Karan Aujla", "spotify:track:1WaqQIJ0iENGWZ1QmYvYNK", 0],
+    ["Aaj Ki Raat", "Sachin-Jigar, Madhubanti Bagchi", "spotify:track:5AnWrUzsrFgBvhn6dUElnr", 0],
+    ["Aayi Nai", "Sachin-Jigar, Pawan Singh", "spotify:track:2TnmSSPkcPdHYYw2Lu84C1", 0],
+    ["Khoobsurat", "Vishal Mishra, Sachin-Jigar", "spotify:track:1o8YPl0hyGbpRcHplXNvsm", 0],
+    ["Chaleya", "Anirudh Ravichander, Arijit Singh", "spotify:track:4nc6XiUze2Yh7wFueGOPv7", 0],
+    ["Not Ramaiya Vastavaiya", "Anirudh Ravichander", "spotify:track:0bq1DsWLC4glKh9etnmalg", 0],
+    ["Jawan Title Track", "Anirudh Ravichander", "spotify:track:5ja7KEX82BcQ53oU0KuVpH", 0],
+    ["Arjan Vailly", "Bhupinder Babbal", "spotify:track:1YKPRycM3GzKbZUYDgLrmn", 0],
+    ["Kesariya", "Pritam, Arijit Singh", "spotify:track:6VBhH7CyP56BXjp8VsDFPZ", 0],
+    ["Apna Bana Le", "Sachin-Jigar, Arijit Singh", "spotify:track:5bQ6oDLqvw8tywmnSmwEyL", 0],
+    ["Jhoome Jo Pathaan", "Vishal-Shekhar, Arijit Singh", "spotify:track:6FAYpZ4jve8vpvTwUvjK6H", 0],
+    ["Ghungroo", "Vishal-Shekhar, Arijit Singh", "spotify:track:1Ef0TmgS1QrVO6tKHrMMmH", 0],
+    ["Espresso", "Sabrina Carpenter", "spotify:track:2HRqTpkrJO5ggZyyK6NPWz", 0],
+    ["Please Please Please", "Sabrina Carpenter", "spotify:track:5N3hjp1WNayUPZrA8kJmJP", 0],
+    ["Not Like Us", "Kendrick Lamar", "spotify:track:6AI3ezQ4o3HUoP6Dhudph3", 0],
+    ["Greedy", "Tate McRae", "spotify:track:3rUGC1vUpkDG9CZFHMur1t", 0],
+    ["Beautiful Things", "Benson Boone", "spotify:track:6tNQ70jh4OwmPGpYy6R2o9", 0],
+    ["Fortnight", "Taylor Swift, Post Malone", "spotify:track:6dODwocEuGzHAavXqTbwHv", 0],
+    ["Cruel Summer", "Taylor Swift", "spotify:track:1BxfuPKGuaTgP7aM0Bbdwr", 0],
+    ["As It Was", "Harry Styles", "spotify:track:4LRPiXqCikLlN15c3yImP7", 0],
+    ["Levitating", "Dua Lipa", "spotify:track:39LLxExYz6ewLAcYrzQQyP", 0],
+    ["Starboy", "The Weeknd, Daft Punk", "spotify:track:7MXVkk9YMctZqd1Srtv4MB", 0],
+    ["Flowers", "Miley Cyrus", "spotify:track:0yLdNVWF3Srea0uzk55zFn", 0],
+    ["Kuthanthram", "Sushin Shyam, Vedan", "spotify:track:11BKSlBxpkxrHvPi8uxXzV", 0],
+    ["Kudukku", "Shaan Rahman, Vineeth Sreenivasan", "spotify:track:1BSq1FKj2mJx9csa1Rf9TV", 0],
+    ["Shape of You", "Ed Sheeran", "spotify:track:7qiZfU4dY1lWllzX7mPBI3", 0]
+  ];
+
+  var rowsToAdd = [];
+  for (var j = 0; j < newSongs.length; j++) {
+    if (!existingUris[newSongs[j][2]]) {
+      rowsToAdd.push(newSongs[j]);
+    }
+  }
+
+  if (rowsToAdd.length > 0) {
+    sheet.getRange(sheet.getLastRow() + 1, 1, rowsToAdd.length, 4).setValues(rowsToAdd);
+    SpreadsheetApp.flush();
+    Logger.log("Successfully added " + rowsToAdd.length + " new trending tracks to SongPoll!");
+    return "Added " + rowsToAdd.length + " songs.";
+  } else {
+    Logger.log("All 50 tracks already exist in SongPoll.");
+    return "All 50 tracks already present.";
+  }
+}
