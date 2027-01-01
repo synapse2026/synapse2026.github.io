@@ -6012,12 +6012,26 @@ setInterval(syncVolumeWithSpotify, 5000);
             });
     }
 
+
+    // --- TECHNOVA 3.0 MEDIA PURGE FILTER (Excludes legacy photos from old events/tests) ---
+    const LEGACY_PHOTO_IDS = new Set(["13-P9D_5_jzsZ7gxTNk9cQ5ujG4yJa3bM", "1YpxVh1MjG7WQefvtFbWrccWPDkUgx3FP", "1A7eQRtirKzS2VexYUFCv8APGgaaWKMTd", "199s3DIdWx7YdlXYQP8aezFxjdwe0npBH", "12x4IsRizGhklMP-WtggowfkByumhzS3k", "1dPAFWlBI8g9-ZH3YoBK9iUoI2rFzUjGi", "1hWzpehptStZgumpns5uMQkV5DbFkMRS8", "1rCMJT06JXZHSVBvLQnBOcou4fuwNQzFO", "1RWi6_p3lPpwmq3YRkShBBAji1LjgPu66", "1lxU-VArlc-06AlJN3DKkjjbDzLWIrEeG", "1oUl22486hgRiYXWtLo2blwhikOhH_nPQ", "1sVxZ930ZtYmoXO4fSWsNRokMzDRnXE9v", "1PJrraiFDyNA_e65J9B2TPzWqa8uQ29m7", "1Ky2i4HxZwPNBIrRkGAywJiDIo1kUdgif", "1f0BH3vUsdSxFfYNsF0ys-1RP9l5mJU76", "14I7WZ-8O5WCNpkeHnZuERouJq8lzhnF0", "1l-NrokC_tfNJDpNj1d_hXZ3NIY9_6ILj", "1soF0O-WoqP2h0U4bmBtwbKcVrtQz3jzi", "195b5IVz3_z-yi76kNnXutEUaNAlZeIc0", "1NZ_MrUyT7Us9zSPTYxHcFS1sAc0LzzsR", "1-4n-s8vtEL-bG3CCH2sKHxOEJGUoUEyX", "1onJocVaq_lKlF5Gpu-Ky6ssw9yhsaMkK", "1swX6J7YpXTjL0zrYw6b03bTi7ypP-I-s", "1DX86hSwQp--vQ2zyiNSgQ6rxGarSyw1S", "1vG_EHXUHA4MRPvba_Zy6BToHti4DlazC", "1gA8_GhApY6fF_BKnSY3NwVdRCvSQ3ET2", "1nt01JfYXZspj14W4i0hklIhJElyM34cu", "1gvGbBmaMw0Tkoq8-Cnrca73jjUtcggt2", "1xgHP1MpavC2I3jkBSQr5UAi_SEMHjc9o", "1sA1QAYN9Rm9uNKEBR0af33LvMlSZhWJQ", "1ASiygfdN-D4TljDEUJjkNpkdidC5YQW8", "1Y5ESKaQtuCe9utNf-V_m0U2D9Hh0cR4j", "1lnQjZV9qiYzHYBpKf1a4PKe2ALAmghPe", "17iY8d06EFuY0OAeLP8aFTdA8xcTHszbQ", "167USptWFP940PwCC-_TEV0ZqFZmnEZ2i", "156TyMX-6M3WyeXgMw7PgCc5hIbDEAaeI", "1H5gRCzXWPsqpOrTQ_olG9yC_S81jb8IW", "1JC47ePnePQKV5bka9kEVKhUnZaTb3W6f", "1jMNZxZCGtE-7E1qOIVvLs5g-DHXbPYES", "1Oblr2kEWsXaekPw7ME-DnBTOyZElseps", "1jD3J54SF0n-BaS4hCHZMd36VB061uNQ2", "1MNXbsHMkpniUPetQrEHETH3ASuzFhYJ-", "1TijKt8JxR1p2NFqgBG8pVLyE14UZ-BmF", "1m-_eO9YSuEo5IW9pHM1VwuxfA8ysMaal", "1VBagvoe3V6S97l4m1P0kwI5YmhrAlGDF", "1teNRg1nyiJ2PmJloDphE3NU-dPx6EjO8", "1J1treS38MhqbF-UtxZ3emUpp0RKgYXr3", "1LGqOCw2xpyHgRZ-T4zfRd2tQ84hLvpyu", "12GLVf8z7gbIxyuFJEy-JMOfhtXtXQ6i9", "1WiXxFNv9iquCpUMrfpXVKhHLjJr8uTfq", "1pt_gJlaNq8GhCvthxYv2ie3PoH6vABwo", "1BoQCQ3w_2IiuryQWIRMv45TgJ3PDgXDx", "1GvQI6golriHXnDjypPdgU1NmCuROCUbp", "1X02mUpG0oUDKOGvMgMp2AwUwziWDLw3a", "1ke-TBNZ13hyA5fa201kAG3IdkZ9j_bBW", "1dBA1pi_8PrP8TAb9bouX76-qmYZKzyLe", "1SqUkHjz0Y4UW3-LNmh79KVulPZUU0sfq", "10ir1PZXHRngtAKziQKJvE8ZbHwSQq19y", "1eDnuoJr5lJlc8udDbI6eqtVF3beVLlI3", "1FD6C0zwI8D1r4pOZZplWY6GZ5m9Olry9", "1ymLogooSN4LpkgI1twjL3ZPUGl8WlHy1", "1pyE9TN4GDk4Hq0Nm5ynU6SjKkcbDY6zy", "14pbxO4XnE8bqnt3LHPR38kvCx1Tj8Ppe", "1Pz0JAyUcxkFicLUQXlbajMxMQCUNnUfL", "1_95MAmNzEPeSJNZZXczVhDGRdcqynFTJ", "18kqXA4bEJPtqMP-v22sExWct0eCgV-mB", "16alxSuII8ZlApd4_G7VM_R-KrVXT1v1d", "1sh8vbWDX6Z6PdsSs0EV_mf28e_npjFit", "1-A_ra2V3bS2HC1UfBCxIOU1Bn_SqLIbF", "131UzTt0fqGgO4LMptpTh3-5W1b0J_XpK", "13qICx1NERzGto7wETEOD3NqtzQ_qdmwp", "12U0lPWaQ2YO_Bz5Tmvm1DsWma6NKNLO3", "1M7ShnmrRcpJxZGNR_n5J-05JyRXmrWb1", "1mBu_XV9VYzMuSJ_mLzyLhO5CAST4b7Bo", "1bE4Cm7YZytquXEbnzhWKjj7wvg-CZAEn", "13W5qsxd0HuV9H2NVd66knhpOsnyEUsJA", "1T4EGUBckUuUkfQRdeYpbqTn9V_IC9s4z", "1AIv6gM0DRzzIZokpc67tagp910Sltl7v", "13xwJL4eD-jlUfD2gkAAk8IUQuMPfEPwJ", "1wP9QKUmP0e4OTQ_I4ohSrqSCAu41OOVg", "1BoYWaBdUVHS7r6uF-atuSEDPzJz1qZFc", "1HdqH2pMzn95uRozDzKIylqrUpPZ7rHEz", "1n1hE5JbNSEzUONz6RnFKrpGrX6DkqpMP", "1SOWghXEpj4XXEXOXIYamyaKyi4NC6kMV", "1GWXkLq0DsJvsmFwu88IOyj2eT-Y3nVbY", "19rvrOrWq3hTFXdhQZigABTVbhh7IuD2t", "11ySTB9bWXliAvUJpYoQvLnfqxiuui6nP", "1w0SuNgLiUSBh6oP2pqgTHkJ3P9201vwI", "16dj6dfGu7MDFw7BWr2OkBZRvUwr_ACJw", "15_DAl9KvM5UYsbDGXxVccwmSmzJK69s_", "1ZO8CgsDdLDgr-k06-AhpCiod0GnqOWgC", "1aqBcXL67QxvNOaMDb7ml_V8S6UULKmdS", "1wxSrNNJxEFd6wBA8D96pnZ7YWa0dP_lq", "1RRsewppjpomh-ksIqjTlElKYMEjR3MFx", "1-HXzNKPFZZ2lk9aFQDqLJ9hOVql9mB_l", "1vKk5O05jpuXCG7LwOHVR0yJ1clQLP61k", "1BHStUWUS0enQtE2fyf1vbduuH7uwjWw_", "1JNx86crwRcxtEzBS748BVGFtNSiS1N9t", "1UVRHVU14c1N9Q8eJBqEXwP0ZgXuNZPVh", "1Vdcr_e_l0xvK1a3AXkiZzUH_i3HXk2Gd", "1_VPi7dz_v_5s3u0aSJCq8xDm-N2D2fxT", "1z7K3fF8X_b4K-PNeGDlKcn1miw0ox4Yj", "1-UnDJmqJCkP5wotqKx2ONPfloYN-2Ot_", "1qzQReeAbFXHoUMPArm8AMpeufAsJp5BS", "1qYlBPtdhywHlO-7JlFii0_6z9HIohOp3", "1OJTREVtPrMpssdEWkFRZqZJCg5ghrUgb", "1IPgRwvAzegFC3PuoPm65k_Ctxon3sEv0", "19pkibkVs6R0uSvfXa8A2y9xVzSs6hVBA", "1zanpief_fEOPOj3vrWH440t5_a65a5Ds", "1HwRpoi-BUdrgyC6jtHSqAmSlw8dxrYx0", "11KoN_Xe5GimrddUCIEc_sTmyGSZHf_Ga", "19EU5aOi9IGJcpc2AQ08T2ASLSV5-SO4v", "1-P-Fo45m7WzDs7CeC9FxZIoegjbiL2F4", "1I1iW3W4oWHXCfw7LH6dwJEjVcenJ11sH", "14yHDRWur-MsD9wt8jGqmYVWy11a8OMOT", "10CtWEZSE9-UXtI70oltGRU57dvfMhAzf", "1hOk1DPRRrrMsOa6o_ados6fT31DbgVEx", "1ZVCOBbhU-CCbNSETWO0baICAPjck17Bw", "1z5Ns558VihqhgKjuxYPZKpOhaqosr0_n", "1ysM5jWihrQQwWfBHyfRVqjJwkJll5wx7", "14b1lRkT4_2H9JN1N7Jio4t_WqtGv8bUq", "1mfHRQyfm8FX_YMGps4hMYvepQDoIOLuq", "1LvlalbFzaBFQ1skUU1X8QQQSr-2bcKDv", "17kIBrxPjLlC3egnNzc5239vb5oWzl-13", "1WOvqUSTsKscLFID442Aqefia4RJN8PFJ", "1f6RsiXYzqENzCiZ5yfZVb-dICiQG5yVQ", "1w50hI3s31_AyMVSC_6yYFHYGzflsLvzq", "1je8eLGfrLmmls9O0509SXsmgTTGmIRBL", "18qfKL7hcRhSw0K19M_lLDz2MCEU7a5pN", "1tb2OsgkeoSQfOdS2iJaTYNiw0FyWY4vK"]);
+
+    function filterActivePhotos(photos) {
+        if (!Array.isArray(photos)) return [];
+        return photos.filter(p => {
+            if (!p || !p.url) return false;
+            const match = p.url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+            if (match && LEGACY_PHOTO_IDS.has(match[1])) return false;
+            return true;
+        });
+    }
+
     function findStudentSelfie(targetName, targetBranch) {
         if (!cachedData || !Array.isArray(cachedData.photos) || cachedData.photos.length === 0) return null;
         const cleanTarget = (targetName || '').trim().toUpperCase();
 
         function parseMeta(eventStr) {
-            let rawMeta = eventStr || "";
+            let rawMeta = (eventStr || "").replace(/\[SONG_VOTE\]/gi, '').replace(/\[SONG_SELFIE\]/gi, '').trim();
             let sName = "STUDENT DJ", sSem = "", sDept = "";
             if (rawMeta.includes('|')) {
                 const parts = rawMeta.split('|');
@@ -6038,28 +6052,24 @@ setInterval(syncVolumeWithSpotify, 5000);
             return { name: sName, dept: sDept, sem: sSem };
         }
 
-        // 1. Match by voter name
-        if (cleanTarget && cleanTarget !== "STUDENT DJ") {
-            for (let i = 0; i < cachedData.photos.length; i++) {
-                const p = cachedData.photos[i];
-                if (p.type === "MENTOR_SELFIE" && p.url) {
-                    const meta = parseMeta(p.event);
+        // 1. Search ONLY dedicated SONG_SELFIE or [SONG_VOTE] tagged photos
+        for (let i = 0; i < cachedData.photos.length; i++) {
+            const p = cachedData.photos[i];
+            if (!p || !p.url) continue;
+            const isSongSelfie = p.type === "SONG_SELFIE" || p.type === "SONG_VOTE" || (p.event && (p.event.includes("[SONG_VOTE]") || p.event.includes("[SONG_SELFIE]")));
+            if (isSongSelfie) {
+                const meta = parseMeta(p.event);
+                if (cleanTarget && cleanTarget !== "STUDENT DJ") {
                     if (meta.name.toUpperCase().includes(cleanTarget) || cleanTarget.includes(meta.name.toUpperCase())) {
                         return { url: p.url, ...meta };
                     }
+                } else {
+                    return { url: p.url, ...meta };
                 }
             }
         }
 
-        // 2. Fallback to the latest MENTOR_SELFIE in cachedData.photos
-        for (let i = 0; i < cachedData.photos.length; i++) {
-            const p = cachedData.photos[i];
-            if (p.type === "MENTOR_SELFIE" && p.url) {
-                const meta = parseMeta(p.event);
-                return { url: p.url, ...meta };
-            }
-        }
-
+        // STRICT: Never fall back to MENTOR_SELFIE, LIVE_MOMENT, or PHOTO
         return null;
     }
 
@@ -6595,6 +6605,9 @@ const eventsPerPage = 4;
 function fetchLiveData() {
     // 1. Fetch Global Stats & Recent Attendees
     fetch(`${scriptURL}?action=getLiveTVData`).then(res => res.json()).then(data => {
+        if (data && Array.isArray(data.photos)) {
+            data.photos = filterActivePhotos(data.photos);
+        }
         cachedData = data;
         document.getElementById('paidCount').innerText = data.stats.paid || 0;
         document.getElementById('winCount').innerText = data.stats.winners || 0;

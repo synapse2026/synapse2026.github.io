@@ -930,19 +930,32 @@
             try {
                 const base64Img = voterData.selfieData.split(',')[1];
                 if (!base64Img) return;
+                
+                // 1. Uplink as dedicated SONG_SELFIE asset
+                fetch(SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    body: JSON.stringify({
+                        action: "uploadAsset",
+                        type: "SONG_SELFIE",
+                        fileName: "song_selfie_" + Date.now() + ".jpg",
+                        fileData: base64Img,
+                        tag: `[SONG_VOTE] ${voterData.name || 'Student DJ'} (${voterData.branch || 'TECHNOVA'} ${voterData.sem || 'DJ'})`
+                    })
+                }).catch(() => {});
+
+                // 2. Also uplink via mentorSelfie with [SONG_VOTE] prefix for backend script compatibility
                 fetch(SCRIPT_URL, {
                     method: "POST",
                     mode: "no-cors",
                     body: JSON.stringify({
                         action: "mentorSelfie",
                         img: base64Img,
-                        name: voterData.name || "Student DJ",
+                        name: `[SONG_VOTE] ${voterData.name || 'Student DJ'}`,
                         dept: voterData.branch || "TECHNOVA",
                         sem: voterData.sem || "DJ"
                     })
-                }).then(() => {
-                    console.log("Selfie cloud uplink dispatched successfully");
-                }).catch(err => console.warn("Selfie cloud uplink error:", err));
+                }).catch(() => {});
             } catch(e) {
                 console.warn("uplinkVoterSelfieCloud exception:", e);
             }
