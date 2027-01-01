@@ -2193,6 +2193,11 @@
                 config: stageConfig
             });
         }
+
+        // Asynchronous cloud sync (works over the internet across any device)
+        const cloudScriptUrl = 'https://script.google.com/macros/s/AKfycbzb97bG3GTT1wMH7M9j8RDXkoqoFD_MWXFkUZS0przdUO51s-7Zyutn0FbRSRnjjH8X5A/exec';
+        fetch(`${cloudScriptUrl}?action=setStageSections&config=${encodeURIComponent(JSON.stringify(stageConfig))}`).catch(() => {});
+
         renderStageControls();
         updateConfiguredStageUrls();
     }

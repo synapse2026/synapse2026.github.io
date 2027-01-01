@@ -6719,6 +6719,13 @@ const eventsPerPage = 4;
 
 
 function fetchLiveData() {
+    // 0. Cloud Stage Sections Remote Control Sync
+    fetch(`${scriptURL}?action=getStageSections`).then(res => res.json()).then(cloudData => {
+        if (cloudData && cloudData.config && typeof cloudData.config === 'object') {
+            updateActiveSlidesFromConfig(cloudData.config);
+        }
+    }).catch(() => {});
+
     // 1. Fetch Global Stats & Recent Attendees
     fetch(`${scriptURL}?action=getLiveTVData`).then(res => res.json()).then(data => {
         if (data && Array.isArray(data.photos)) {

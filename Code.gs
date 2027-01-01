@@ -856,6 +856,27 @@ function doGet(e) {
     return ContentService.createTextOutput(JSON.stringify(events)).setMimeType(ContentService.MimeType.JSON);
   }
 
+  // --- 11. 🛰️ LIVE STAGE CONTROL REMOTE SECTIONS SYNC ---
+  else if (action === "setStageSections") {
+    var configStr = e.parameter.config || "{}";
+    var stageSheet = ss.getSheetByName("StageConfig") || ss.insertSheet("StageConfig");
+    stageSheet.getRange("A1").setValue(configStr);
+    stageSheet.getRange("B1").setValue(new Date().getTime());
+    return ContentService.createTextOutput(JSON.stringify({ status: "success", timestamp: new Date().getTime() })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  else if (action === "getStageSections") {
+    var stageSheet = ss.getSheetByName("StageConfig");
+    if (!stageSheet) {
+      return ContentService.createTextOutput(JSON.stringify({ config: null })).setMimeType(ContentService.MimeType.JSON);
+    }
+    var configStr = stageSheet.getRange("A1").getValue();
+    var ts = stageSheet.getRange("B1").getValue() || 0;
+    var parsed = null;
+    try { parsed = JSON.parse(configStr); } catch (err) {}
+    return ContentService.createTextOutput(JSON.stringify({ config: parsed, timestamp: ts })).setMimeType(ContentService.MimeType.JSON);
+  }
+
   return ContentService.createTextOutput("TECHNOVA 3.0 API LIVE").setMimeType(ContentService.MimeType.TEXT);
 }
 
