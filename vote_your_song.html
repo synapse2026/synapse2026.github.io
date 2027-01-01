@@ -183,7 +183,15 @@
             justify-content: center;
         }
 
-        .selfie-viewfinder video, 
+        .selfie-viewfinder video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 14px;
+            transform: scaleX(-1);
+            -webkit-transform: scaleX(-1);
+        }
+
         .selfie-viewfinder img {
             width: 100%;
             height: 100%;
@@ -653,7 +661,7 @@
 
                 <div class="selfie-frame-wrapper">
                     <!-- FIXED FRAME VIEWFINDER: 180x180px -->
-                    <div class="selfie-viewfinder" id="viewfinderBox">
+                    <div class="selfie-viewfinder" id="viewfinderBox" onclick="handleViewfinderClick()" style="cursor:pointer;" title="Tap to take selfie">
                         <div class="vf-corner tl"></div>
                         <div class="vf-corner tr"></div>
                         <div class="vf-corner bl"></div>
@@ -669,32 +677,50 @@
 
                         <!-- Placeholder Icon when idle -->
                         <div id="selfiePlaceholder" style="text-align:center; padding:10px;">
-                            <div style="font-size:2.4rem; margin-bottom:4px;">🎧</div>
-                            <div style="font-family:'Orbitron'; font-size:0.65rem; color:var(--poster-blue);">FRAME TARGET</div>
-                            <div style="font-size:0.6rem; color:rgba(255,255,255,0.5);">SQUARE 1:1 RATIO</div>
+                            <div style="font-size:2.8rem; margin-bottom:4px;">📸</div>
+                            <div style="font-family:'Orbitron'; font-size:0.72rem; color:var(--poster-blue); font-weight:700;">TAP TO TAKE PHOTO</div>
+                            <div style="font-size:0.6rem; color:rgba(255,255,255,0.6); margin-top:2px;">SQUARE 1:1 RATIO</div>
                         </div>
                     </div>
-                    <div class="vf-label" id="vfStatusLabel">KEEP FACE CENTERED INSIDE FRAME</div>
+                    <div class="vf-label" id="vfStatusLabel">TAP PHOTO BOX TO OPEN CAMERA</div>
                 </div>
 
-                <div class="cam-btn-group">
-                    <button type="button" class="btn-cam-action" id="btnStartCam" onclick="startCamera()">
-                        📷 OPEN CAMERA
-                    </button>
-                    <button type="button" class="btn-cam-action btn-snap" id="btnSnapPhoto" onclick="captureSelfie()" style="display:none;">
+                <!-- 1. Idle Controls (No separate camera button needed; box opens camera) -->
+                <div id="idleBtnGroup" style="display:flex; justify-content:center; gap:8px; margin-top:8px;">
+                    <label class="btn-cam-action" style="cursor:pointer; margin-bottom:0; background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.25);">
+                        📁 UPLOAD FROM GALLERY
+                        <input type="file" id="fileSelfieInput" accept="image/*" style="display:none;" onchange="handleSelfieUpload(event)">
+                    </label>
+                </div>
+
+                <!-- 2. Camera Active Controls -->
+                <div id="cameraActiveGroup" style="display:none; width:100%; margin-top:10px;">
+                    <button type="button" class="btn-cam-action btn-snap w-100" id="btnSnapPhoto" onclick="captureSelfie()">
                         ⚡ SNAP PHOTO
                     </button>
-                    <label class="btn-cam-action" style="cursor:pointer; margin-bottom:0;">
-                        📁 UPLOAD
-                        <input type="file" id="fileSelfieInput" accept="image/*" capture="user" style="display:none;" onchange="handleSelfieUpload(event)">
-                    </label>
-                    <button type="button" class="btn-cam-action" id="btnRetake" onclick="resetSelfieCamera()" style="display:none;">
-                        🔄 RETAKE
+                </div>
+
+                <!-- 3. Photo Taken Controls (Only 2 buttons: Retake and Upload & Continue to Vote) -->
+                <div id="photoTakenGroup" style="display:none; width:100%; margin-top:12px;">
+                    <div style="display:flex; gap:8px; margin-bottom:10px;">
+                        <button type="button" class="btn-cam-action flex-grow-1" id="btnRetake" onclick="resetSelfieCamera()">
+                            🔄 RETAKE
+                        </button>
+                        <button type="button" class="btn-cam-action" id="btnFlip" onclick="flipCapturedSelfie()" title="Flip Mirror Image">
+                            🪞 FLIP
+                        </button>
+                    </div>
+                    <button type="button" class="btn btn-vote w-100" id="btnUploadAndVote" onclick="startVoting()">
+                        UPLOAD & CONTINUE TO VOTE ⚡
                     </button>
                 </div>
             </div>
             
-            <button class="btn btn-vote w-100 mt-2" onclick="startVoting()">ENTER CROWD DJ & VOTE ⚡</button>
+            <div id="guestVoteOption" style="text-align:center; margin-top:6px;">
+                <button type="button" class="btn btn-outline-secondary btn-sm" style="font-size:0.75rem; border-color:rgba(255,255,255,0.2); color:rgba(255,255,255,0.6);" onclick="startVoting()">
+                    Skip Photo & Vote as Guest →
+                </button>
+            </div>
         </div>
 
         <!-- STEP 2: VOTING LIST UI -->
@@ -792,6 +818,12 @@
            CAMERA & FIXED FRAME SELFIE STUDIO
            ========================================================================== */
 
+        function handleViewfinderClick() {
+            if (!cameraStream && (!voterData.selfieData || voterData.selfieData === DEFAULT_AVATAR)) {
+                startCamera();
+            }
+        }
+
         async function startCamera() {
             try {
                 if (cameraStream) {
@@ -814,14 +846,24 @@
 
                 document.getElementById('selfiePreview').style.display = 'none';
                 document.getElementById('selfiePlaceholder').style.display = 'none';
-                document.getElementById('btnStartCam').style.display = 'none';
-                document.getElementById('btnSnapPhoto').style.display = 'inline-block';
-                document.getElementById('btnRetake').style.display = 'inline-block';
+                const idleEl = document.getElementById('idleBtnGroup');
+                if (idleEl) idleEl.style.display = 'none';
+                const camActEl = document.getElementById('cameraActiveGroup');
+                if (camActEl) camActEl.style.display = 'block';
+                const photoTakenEl = document.getElementById('photoTakenGroup');
+                if (photoTakenEl) photoTakenEl.style.display = 'none';
+                const guestOpt = document.getElementById('guestVoteOption');
+                if (guestOpt) guestOpt.style.display = 'none';
+
                 document.getElementById('vfStatusLabel').innerText = "LOOK AT CAMERA & CLICK SNAP PHOTO";
                 document.getElementById('vfStatusLabel').style.color = "#ffea00";
             } catch (err) {
                 console.warn("Camera access failed or denied:", err);
-                alert("Camera permission not available. You can click 'UPLOAD' to select a photo from your gallery!");
+                alert("Camera permission not available. Please click 'UPLOAD FROM GALLERY' to choose a photo!");
+                const idleEl = document.getElementById('idleBtnGroup');
+                if (idleEl) idleEl.style.display = 'flex';
+                const guestOpt = document.getElementById('guestVoteOption');
+                if (guestOpt) guestOpt.style.display = 'block';
             }
         }
 
@@ -832,9 +874,9 @@
             const canvas = document.getElementById('cropCanvas');
             const ctx = canvas.getContext('2d');
             
-            // Fixed square 200x200 crop
-            canvas.width = 200;
-            canvas.height = 200;
+            // Crisp square crop
+            canvas.width = 300;
+            canvas.height = 300;
 
             const vw = videoEl.videoWidth || 300;
             const vh = videoEl.videoHeight || 300;
@@ -842,9 +884,14 @@
             const sx = (vw - minSide) / 2;
             const sy = (vh - minSide) / 2;
 
-            ctx.drawImage(videoEl, sx, sy, minSide, minSide, 0, 0, 200, 200);
+            // Flip horizontally so the captured photo matches the mirror viewfinder and isn't backwards
+            ctx.save();
+            ctx.translate(canvas.width, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(videoEl, sx, sy, minSide, minSide, 0, 0, 300, 300);
+            ctx.restore();
 
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
             voterData.selfieData = dataUrl;
 
             // Stop camera hardware
@@ -857,11 +904,35 @@
             previewEl.src = dataUrl;
             previewEl.style.display = 'block';
 
-            document.getElementById('btnSnapPhoto').style.display = 'none';
-            document.getElementById('btnStartCam').style.display = 'none';
-            document.getElementById('btnRetake').style.display = 'inline-block';
-            document.getElementById('vfStatusLabel').innerText = "✅ SELFIE READY FOR STAGE TV!";
+            const camActEl = document.getElementById('cameraActiveGroup');
+            if (camActEl) camActEl.style.display = 'none';
+            const idleEl = document.getElementById('idleBtnGroup');
+            if (idleEl) idleEl.style.display = 'none';
+            const photoTakenEl = document.getElementById('photoTakenGroup');
+            if (photoTakenEl) photoTakenEl.style.display = 'block';
+            const guestOpt = document.getElementById('guestVoteOption');
+            if (guestOpt) guestOpt.style.display = 'none';
+
+            document.getElementById('vfStatusLabel').innerText = "✅ PHOTO READY FOR STAGE TV!";
             document.getElementById('vfStatusLabel').style.color = "#00ff88";
+        }
+
+        function flipCapturedSelfie() {
+            if (!voterData.selfieData || voterData.selfieData === DEFAULT_AVATAR) return;
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.getElementById('cropCanvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = 300;
+                canvas.height = 300;
+                ctx.translate(canvas.width, 0);
+                ctx.scale(-1, 1);
+                ctx.drawImage(img, 0, 0, 300, 300);
+                const flippedDataUrl = canvas.toDataURL('image/jpeg', 0.88);
+                voterData.selfieData = flippedDataUrl;
+                document.getElementById('selfiePreview').src = flippedDataUrl;
+            };
+            img.src = voterData.selfieData;
         }
 
         function handleSelfieUpload(e) {
@@ -874,15 +945,15 @@
                 img.onload = function() {
                     const canvas = document.getElementById('cropCanvas');
                     const ctx = canvas.getContext('2d');
-                    canvas.width = 200;
-                    canvas.height = 200;
+                    canvas.width = 300;
+                    canvas.height = 300;
 
                     const minSide = Math.min(img.width, img.height);
                     const sx = (img.width - minSide) / 2;
                     const sy = (img.height - minSide) / 2;
 
-                    ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, 200, 200);
-                    const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                    ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, 300, 300);
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
 
                     voterData.selfieData = dataUrl;
 
@@ -897,9 +968,15 @@
                     previewEl.src = dataUrl;
                     previewEl.style.display = 'block';
 
-                    document.getElementById('btnStartCam').style.display = 'none';
-                    document.getElementById('btnSnapPhoto').style.display = 'none';
-                    document.getElementById('btnRetake').style.display = 'inline-block';
+                    const idleEl = document.getElementById('idleBtnGroup');
+                    if (idleEl) idleEl.style.display = 'none';
+                    const camActEl = document.getElementById('cameraActiveGroup');
+                    if (camActEl) camActEl.style.display = 'none';
+                    const photoTakenEl = document.getElementById('photoTakenGroup');
+                    if (photoTakenEl) photoTakenEl.style.display = 'block';
+                    const guestOpt = document.getElementById('guestVoteOption');
+                    if (guestOpt) guestOpt.style.display = 'none';
+
                     document.getElementById('vfStatusLabel').innerText = "✅ PHOTO READY FOR STAGE TV!";
                     document.getElementById('vfStatusLabel').style.color = "#00ff88";
                 };
@@ -917,10 +994,17 @@
             document.getElementById('selfieVideo').style.display = 'none';
             document.getElementById('selfiePreview').style.display = 'none';
             document.getElementById('selfiePlaceholder').style.display = 'block';
-            document.getElementById('btnStartCam').style.display = 'inline-block';
-            document.getElementById('btnSnapPhoto').style.display = 'none';
-            document.getElementById('btnRetake').style.display = 'none';
-            document.getElementById('vfStatusLabel').innerText = "KEEP FACE CENTERED INSIDE FRAME";
+            
+            const idleEl = document.getElementById('idleBtnGroup');
+            if (idleEl) idleEl.style.display = 'flex';
+            const camActEl = document.getElementById('cameraActiveGroup');
+            if (camActEl) camActEl.style.display = 'none';
+            const photoTakenEl = document.getElementById('photoTakenGroup');
+            if (photoTakenEl) photoTakenEl.style.display = 'none';
+            const guestOpt = document.getElementById('guestVoteOption');
+            if (guestOpt) guestOpt.style.display = 'block';
+
+            document.getElementById('vfStatusLabel').innerText = "TAP PHOTO BOX TO OPEN CAMERA";
             document.getElementById('vfStatusLabel').style.color = "var(--poster-blue)";
         }
 
@@ -931,7 +1015,7 @@
                 const base64Img = voterData.selfieData.split(',')[1];
                 if (!base64Img) return;
                 
-                // 1. Uplink as dedicated SONG_SELFIE asset
+                // Uplink as dedicated SONG_SELFIE asset (Single entry only in Google Sheet)
                 fetch(SCRIPT_URL, {
                     method: "POST",
                     mode: "no-cors",
@@ -941,19 +1025,6 @@
                         fileName: "song_selfie_" + Date.now() + ".jpg",
                         fileData: base64Img,
                         tag: `[SONG_VOTE] ${voterData.name || 'Student DJ'} (${voterData.branch || 'TECHNOVA'} ${voterData.sem || 'DJ'})`
-                    })
-                }).catch(() => {});
-
-                // 2. Also uplink via mentorSelfie with [SONG_VOTE] prefix for backend script compatibility
-                fetch(SCRIPT_URL, {
-                    method: "POST",
-                    mode: "no-cors",
-                    body: JSON.stringify({
-                        action: "mentorSelfie",
-                        img: base64Img,
-                        name: `[SONG_VOTE] ${voterData.name || 'Student DJ'}`,
-                        dept: voterData.branch || "TECHNOVA",
-                        sem: voterData.sem || "DJ"
                     })
                 }).catch(() => {});
             } catch(e) {
