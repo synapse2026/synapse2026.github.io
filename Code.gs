@@ -1,415 +1,777 @@
 /**
  * ============================================================================
- * TECHNOVA 3.0 / SYNAPSE: COMPLETE ALL-IN-ONE BACKEND SCRIPT (Code.gs)
+ * TECHNOVA 3.0 / SYNAPSE: COMPLETE MASTER GOOGLE APPS SCRIPT (Code.gs)
  * 
- * Features Included:
- *  1. Multi-Folder Google Drive Router (Song Selfies, Mentor Cam, Live Snaps, Winners)
- *  2. Live TV HUD Data Feeds (Photo stream, Paid counts, Winners count, Attendee ticker)
- *  3. Spotify DJ & Crowd Voting System (getAllSongs, getTopSong, voteSong, resetVotes)
- *  4. Music State & Signal Real-Time Sync (setMusicState, checkMusicSignal)
- *  5. Event Status Board & Master Registrations
+ * Includes:
+ *  1. Multi-Folder Google Drive Router (Song Selfies, Mentor Selfies, Live Snaps, Winners, Placements)
+ *  2. Registration System & Attendance Scanning (search, updatePayment, markEventAttendance, bulk)
+ *  3. Event Management & Winner Marking (markWinner, markTeamWinner, updateEventStep)
+ *  4. Spotify DJ & Crowd Song Voting System (getAllSongs, getTopSong, voteSong, resetVotes, musicSignal)
+ *  5. Stage Live TV HUD Data Feeds (getLiveTVData, getStats, getEventStatusBoard, getMasterData)
+ *  6. Audio State Control (getMusicState, setMusicState)
  * ============================================================================
  */
 
-// ----------------------------------------------------------------------------
-// 1. GOOGLE DRIVE FOLDER CONFIGURATION
-// ----------------------------------------------------------------------------
-// Paste your specific Google Drive Folder IDs below, OR leave them as "" 
-// to let the script automatically create and manage them in your Google Drive!
-const FOLDERS = {
-  SONG_SELFIE:    "", // 🎵 Folder for Student Song Voter Selfies
-  MENTOR_SELFIE:  "", // 📸 Folder for Mentor / Teacher Selfies
-  LIVE_MOMENT:    "", // ⚡ Folder for Stage & Live Event Moments
-  WINNER_PHOTO:   "", // 🏆 Folder for Winner Photos & Certificates
-  GENERAL_ASSET:  ""  // 🎨 Folder for Sponsor Logos, Videos & General Assets
+// --- 1. GOOGLE DRIVE MASTER & SUBFOLDER CONFIGURATION ---
+// Base root folder ID (from your existing configuration):
+var MASTER_FOLDER_ID = "1MyCBxgjfApUFruH_UQLi3_DteRpuPbWT";
+
+// Optional: If you want to use existing folder IDs for specific categories, paste them here.
+// Leave as "" and the script will automatically create & manage subfolders inside your Master Folder!
+var FOLDERS = {
+  SONG_SELFIE:    "", // 🎵 Student Song Voter Selfies (vote_your_song.html)
+  MENTOR_SELFIE:  "", // 📸 Mentor / Faculty Selfies (mentor_cam.html)
+  LIVE_MOMENT:    "", // ⚡ Live Stage & Event Moments (ASSET_Maanager.html)
+  WINNER_PHOTO:   "", // 🏆 Winner Photos & Certificates
+  PLACEMENT:      "", // 📄 Placement Offers & Documents
+  GENERAL_ASSET:  ""  // 🎨 Sponsor Logos, Banners & Other Media
 };
 
 /**
- * Resolves destination folder for a given category.
- * If no folder ID is provided or lookup fails, auto-creates/locates a subfolder
- * inside a master "TECHNOVA_3.0_MEDIA" folder in your Google Drive.
+ * Resolves the destination folder for an upload category.
+ * Automatically locates or creates a clean subfolder inside your Master Google Drive folder.
  */
 function getTargetFolder(category) {
-  const folderId = FOLDERS[category];
-  if (folderId && folderId.trim().length > 10 && !folderId.startsWith("PASTE_")) {
+  var specificId = FOLDERS[category];
+  if (specificId && specificId.trim().length > 10 && !specificId.startsWith("PASTE_")) {
     try {
-      return DriveApp.getFolderById(folderId.trim());
-    } catch (err) {
-      Logger.log("Folder lookup failed for ID " + folderId + ": " + err.message);
+      return DriveApp.getFolderById(specificId.trim());
+    } catch (e) {
+      Logger.log("Specific folder ID lookup failed: " + e.message);
     }
   }
 
-  // Auto-creation under master "TECHNOVA_3.0_MEDIA" folder
-  let masterFolder;
-  const masterItr = DriveApp.getFoldersByName("TECHNOVA_3.0_MEDIA");
-  if (masterItr.hasNext()) {
-    masterFolder = masterItr.next();
-  } else {
-    masterFolder = DriveApp.createFolder("TECHNOVA_3.0_MEDIA");
+  // Get or fallback to Master Folder
+  var masterFolder;
+  try {
+    masterFolder = DriveApp.getFolderById(MASTER_FOLDER_ID);
+  } catch (e) {
+    var masterItr = DriveApp.getFoldersByName("TECHNOVA_3.0_MEDIA");
+    masterFolder = masterItr.hasNext() ? masterItr.next() : DriveApp.createFolder("TECHNOVA_3.0_MEDIA");
   }
 
-  const categoryFolderName = "Technova_" + category;
-  const subItr = masterFolder.getFoldersByName(categoryFolderName);
+  var folderNames = {
+    SONG_SELFIE:   "Technova_Song_Selfies",
+    MENTOR_SELFIE: "Technova_Mentor_Selfies",
+    LIVE_MOMENT:   "Technova_Live_Snaps",
+    WINNER_PHOTO:  "Technova_Winners",
+    PLACEMENT:     "Technova_Placements",
+    GENERAL_ASSET: "Technova_General_Assets"
+  };
+
+  var targetName = folderNames[category] || ("Technova_" + category);
+  var subItr = masterFolder.getFoldersByName(targetName);
   if (subItr.hasNext()) {
     return subItr.next();
   }
-  return masterFolder.createFolder(categoryFolderName);
+  return masterFolder.createFolder(targetName);
 }
 
 /**
- * Saves base64 image data to Google Drive, sets public view permissions,
- * and returns direct high-resolution URLs compatible with the Live TV HUD.
+ * Helper to save Base64 file into a specific Google Drive folder, make public,
+ * and return high-res direct CDN links for the stage display.
  */
 function saveBase64ToDrive(base64Data, fileName, mimeType, folder) {
-  if (!base64Data) throw new Error("Empty image payload");
+  if (!base64Data) throw new Error("Empty file payload");
+  var cleanData = base64Data.replace(/^data:[a-zA-Z0-9_/+-]+;base64,/, '').trim();
+  var decoded = Utilities.base64Decode(cleanData);
+  var blob = Utilities.newBlob(decoded, mimeType || "image/jpeg", fileName || ("file_" + Date.now()));
   
-  // Strip data URL prefixes if present
-  const cleanBase64 = base64Data.replace(/^data:image\/[a-zA-Z0-9_-]+;base64,/, '').trim();
-  const decoded = Utilities.base64Decode(cleanBase64);
-  const blob = Utilities.newBlob(decoded, mimeType || "image/jpeg", fileName || ("img_" + Date.now() + ".jpg"));
-  
-  const file = folder.createFile(blob);
+  var file = folder.createFile(blob);
   file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
   
-  const directUrl = "https://lh3.googleusercontent.com/d/" + file.getId() + "=s2000";
-  return { id: file.getId(), url: directUrl, viewUrl: file.getUrl() };
+  var isVideo = (fileName || "").toLowerCase().endsWith(".mp4");
+  var fileUrl = "";
+  if (!isVideo && (mimeType || "").indexOf("pdf") === -1) {
+    fileUrl = "https://lh3.googleusercontent.com/d/" + file.getId() + "=s2000";
+  } else {
+    fileUrl = "https://drive.google.com/uc?export=view&id=" + file.getId();
+  }
+  return { id: file.getId(), url: fileUrl };
 }
 
 // ----------------------------------------------------------------------------
 // 2. HTTP POST HANDLER (Uploads, Selfies, Registrations)
 // ----------------------------------------------------------------------------
 function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+
   try {
     if (!e || !e.postData || !e.postData.contents) {
-      return responseJson({ status: "error", message: "No post data received" });
+      return ContentService.createTextOutput(JSON.stringify({"status": "error", "message": "No data received"}))
+        .setMimeType(ContentService.MimeType.JSON);
     }
 
-    const data = JSON.parse(e.postData.contents);
-    const action = data.action;
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    var data = JSON.parse(e.postData.contents);
+    var action = data.action;
 
-    // --- A. 🎵 SONG VOTER SELFIE (Dedicated category) ---
-    const isSongVoteSelfie = (action === "uploadAsset" && data.type === "SONG_SELFIE") ||
-                             (data.tag && data.tag.includes("[SONG_VOTE]")) ||
-                             (data.name && data.name.includes("[SONG_VOTE]"));
+    // --- A. 📄 PLACEMENT OFFER UPLOADS ---
+    if (action === "uploadPlacementOffer") {
+      var folder = getTargetFolder("PLACEMENT");
+      var fileInfo = saveBase64ToDrive(data.fileData, data.fileName || "placement.pdf", "application/pdf", folder);
+      
+      var assetSheet = ss.getSheetByName("Assets") || ss.insertSheet("Assets");
+      assetSheet.appendRow(["PLACEMENT_OFFER", fileInfo.url, data.tag, new Date()]);
+      SpreadsheetApp.flush();
+
+      return ContentService.createTextOutput(JSON.stringify({
+        "status": "success",
+        "url": fileInfo.url
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // --- B. 🎵 SONG VOTER SELFIE UPLOADS ---
+    var isSongVoteSelfie = (action === "uploadAsset" && data.type === "SONG_SELFIE") ||
+                           (data.tag && data.tag.indexOf("[SONG_VOTE]") !== -1) ||
+                           (data.name && data.name.indexOf("[SONG_VOTE]") !== -1);
 
     if (isSongVoteSelfie) {
-      const folder = getTargetFolder("SONG_SELFIE");
-      const imgPayload = data.fileData || data.img;
-      const fName = data.fileName || ("song_selfie_" + Date.now() + ".jpg");
-      const fileInfo = saveBase64ToDrive(imgPayload, fName, "image/jpeg", folder);
+      var folder = getTargetFolder("SONG_SELFIE");
+      var rawPayload = data.fileData || data.img;
+      var fName = data.fileName || ("song_selfie_" + Date.now() + ".jpg");
+      var fileInfo = saveBase64ToDrive(rawPayload, fName, "image/jpeg", folder);
 
-      const photoSheet = ss.getSheetByName("Photos") || ss.insertSheet("Photos");
-      const tag = data.tag || data.name || "[SONG_VOTE] Student DJ";
-      photoSheet.appendRow([new Date(), fileInfo.url, tag, "SONG_SELFIE", folder.getName()]);
+      var assetSheet = ss.getSheetByName("Assets") || ss.insertSheet("Assets");
+      var tag = data.tag || data.name || "[SONG_VOTE] Student DJ";
+      assetSheet.appendRow(["SONG_SELFIE", fileInfo.url, tag, new Date()]);
+      SpreadsheetApp.flush();
 
-      return responseJson({ status: "success", type: "SONG_SELFIE", url: fileInfo.url, folder: folder.getName() });
+      return ContentService.createTextOutput(JSON.stringify({
+        "status": "success",
+        "url": fileInfo.url,
+        "category": "SONG_SELFIE"
+      })).setMimeType(ContentService.MimeType.JSON);
     }
 
-    // --- B. 📸 MENTOR SELFIE (Standard Mentor Cam) ---
+    // --- C. 📸 MENTOR SELFIE (Mentor Cam) ---
     if (action === "mentorSelfie") {
-      const folder = getTargetFolder("MENTOR_SELFIE");
-      const fName = "mentor_" + Date.now() + ".jpg";
-      const fileInfo = saveBase64ToDrive(data.img, fName, "image/jpeg", folder);
+      var folder = getTargetFolder("MENTOR_SELFIE");
+      var cleanName = (data.name || "Mentor").toString().replace(/[^a-z0-9]/gi, '_');
+      var fName = "MENTOR_" + cleanName + "_" + Date.now() + ".jpg";
+      var fileInfo = saveBase64ToDrive(data.img, fName, "image/jpeg", folder);
 
-      const photoSheet = ss.getSheetByName("Photos") || ss.insertSheet("Photos");
-      const metaStr = (data.name || "Mentor") + " | " + (data.dept || "Faculty") + " | " + (data.sem || "Technova");
-      photoSheet.appendRow([new Date(), fileInfo.url, metaStr, "MENTOR_SELFIE", folder.getName()]);
+      var assetSheet = ss.getSheetByName("Assets") || ss.insertSheet("Assets");
+      var metaStr = (data.name || "Mentor") + " (" + (data.dept || "Technova") + " " + (data.sem || "") + ")";
+      assetSheet.appendRow(["MENTOR_SELFIE", fileInfo.url, metaStr, new Date()]);
+      SpreadsheetApp.flush();
 
-      return responseJson({ status: "success", type: "MENTOR_SELFIE", url: fileInfo.url, folder: folder.getName() });
+      return ContentService.createTextOutput("Success").setMimeType(ContentService.MimeType.TEXT);
     }
 
-    // --- C. ⚡ LIVE EVENT MOMENTS & GENERAL ASSETS ---
+    // --- D. ⚡ ASSET UPLOADS (Live Moments, Sponsors, Achievements) ---
     if (action === "uploadAsset") {
-      const isLiveMoment = (data.type === "LIVE_MOMENT");
-      const category = isLiveMoment ? "LIVE_MOMENT" : "GENERAL_ASSET";
-      const folder = getTargetFolder(category);
-      const fName = data.fileName || ("asset_" + Date.now() + ".jpg");
-      const fileInfo = saveBase64ToDrive(data.fileData, fName, "image/jpeg", folder);
+      var isVideo = (data.fileName || "").toLowerCase().endsWith(".mp4");
+      var mime = isVideo ? "video/mp4" : "image/jpeg";
+      var isLiveMoment = (data.type === "LIVE_MOMENT");
+      var folder = getTargetFolder(isLiveMoment ? "LIVE_MOMENT" : "GENERAL_ASSET");
 
-      const photoSheet = ss.getSheetByName("Photos") || ss.insertSheet("Photos");
-      photoSheet.appendRow([new Date(), fileInfo.url, data.tag || "Live Event Moment", data.type || "LIVE_MOMENT", folder.getName()]);
+      var fileInfo = saveBase64ToDrive(data.fileData, data.fileName, mime, folder);
 
-      return responseJson({ status: "success", type: data.type || "LIVE_MOMENT", url: fileInfo.url, folder: folder.getName() });
+      var assetSheet = ss.getSheetByName("Assets") || ss.insertSheet("Assets");
+      if (assetSheet.getLastRow() === 0) {
+        assetSheet.appendRow(["Type", "URL", "Tag/Event", "Timestamp"]);
+      }
+      assetSheet.appendRow([data.type, fileInfo.url, data.tag || "General Moment", new Date()]);
+      SpreadsheetApp.flush();
+
+      return ContentService.createTextOutput("Success").setMimeType(ContentService.MimeType.TEXT);
     }
 
-    // --- D. 🏆 WINNER PHOTO UPLOAD ---
+    // --- E. 🏆 WINNER PHOTO UPLOADS ---
     if (action === "uploadWinnerPhoto") {
-      const folder = getTargetFolder("WINNER_PHOTO");
-      const fName = "winner_" + Date.now() + ".jpg";
-      const fileInfo = saveBase64ToDrive(data.image, fName, "image/jpeg", folder);
+      var folder = getTargetFolder("WINNER_PHOTO");
+      var fName = "WINNER_" + (data.event || "Event") + "_" + (data.position || "Pos") + "_" + Date.now() + ".jpg";
+      var fileInfo = saveBase64ToDrive(data.image, fName, "image/jpeg", folder);
 
-      const photoSheet = ss.getSheetByName("Photos") || ss.insertSheet("Photos");
-      const tag = (data.event || "Event") + " - " + (data.position || "Winner");
-      photoSheet.appendRow([new Date(), fileInfo.url, tag, "WINNER_PHOTO", folder.getName()]);
+      var assetSheet = ss.getSheetByName("Assets") || ss.insertSheet("Assets");
+      if (assetSheet.getLastRow() === 0) {
+        assetSheet.appendRow(["Type", "URL", "Event", "Timestamp"]);
+      }
+      assetSheet.appendRow(["PHOTO", fileInfo.url, data.event, new Date()]);
+      updateEventStatusToCompleted(ss, data.event);
+      SpreadsheetApp.flush();
 
-      return responseJson({ status: "success", type: "WINNER_PHOTO", url: fileInfo.url, folder: folder.getName() });
+      return ContentService.createTextOutput("PhotoUploaded").setMimeType(ContentService.MimeType.TEXT);
     }
 
-    // --- E. 📝 USER REGISTRATION ---
-    if (action === "register") {
-      let regSheet = ss.getSheetByName("Registrations") || ss.getSheetByName("Master") || ss.insertSheet("Registrations");
-      regSheet.appendRow([
-        new Date(),
-        data.name || "",
-        data.mobile || "",
-        data.college || "",
-        data.dept || "",
-        data.sem || "",
-        data.events || "",
-        data.payment || "PENDING",
-        data.attendance || "",
-        data.winner || "",
-        data.team || ""
-      ]);
-      return responseJson({ status: "success", message: "Registered successfully" });
-    }
+    // --- F. 📝 STANDARD REGISTRATIONS ---
+    var sheet = ss.getSheets()[0];
+    var eventList = Array.isArray(data.events) ? data.events.join(", ") : (data.events || "");
+    sheet.appendRow([
+      new Date(),
+      data.name || "",
+      "'" + (data.mobile || ""),
+      data.email || "",
+      data.college || "",
+      data.department || data.dept || "",
+      data.semester || data.sem || "",
+      eventList
+    ]);
+    SpreadsheetApp.flush();
 
-    return responseJson({ status: "error", message: "Unknown action: " + action });
+    return ContentService.createTextOutput(JSON.stringify({"result": "success"})).setMimeType(ContentService.MimeType.JSON);
+
   } catch (err) {
-    Logger.log("doPost Error: " + err.toString());
-    return responseJson({ status: "error", error: err.toString() });
+    var logSheet = ss.getSheetByName("Logs") || ss.insertSheet("Logs");
+    logSheet.appendRow([new Date(), "doPost Error: " + err.toString()]);
+    return ContentService.createTextOutput(JSON.stringify({"result": "error", "error": err.toString()})).setMimeType(ContentService.MimeType.JSON);
   }
 }
 
 // ----------------------------------------------------------------------------
-// 3. HTTP GET HANDLER (Live TV HUD, Spotify DJ, Voting, Event Board)
+// 3. HTTP GET HANDLER (All Live TV, DJ Voting, Attendance & Admin APIs)
 // ----------------------------------------------------------------------------
 function doGet(e) {
-  try {
-    const p = (e && e.parameter) ? e.parameter : {};
-    const action = p.action || "getLiveTVData";
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const props = PropertiesService.getScriptProperties();
+  if (!e || !e.parameter) {
+    return ContentService.createTextOutput("Manual run detected. Please use the Web App URL.").setMimeType(ContentService.MimeType.TEXT);
+  }
 
-    // ==========================================
-    // 🎵 SPOTIFY DJ & CROWD VOTING SYSTEM
-    // ==========================================
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheets()[0];
+  var data = sheet.getDataRange().getValues();
+  var action = e.parameter.action;
 
-    // 1. Get All Songs with Vote Counts
-    if (action === "getAllSongs") {
-      const songSheet = ss.getSheetByName("Songs");
-      let songs = [];
-      if (songSheet) {
-        const rows = songSheet.getDataRange().getValues();
-        for (let i = 1; i < rows.length; i++) {
-          const r = rows[i];
-          if (r[0]) {
-            songs.push({
-              name: String(r[0] || ""),
-              artist: String(r[1] || ""),
-              uri: String(r[2] || ""),
-              votes: Number(r[3] || 0),
-              lastVoter: String(r[4] || "")
-            });
-          }
-        }
-      }
-      return responseJson({ songs: songs });
-    }
-
-    // 2. Cast a Vote for a Song
-    if (action === "voteSong") {
-      const songUri = p.songUri;
-      const voterName = p.voterName || "Student DJ";
-      const voterBranch = p.voterBranch || "";
-      const voterSem = p.voterSem || "";
-      const voterTag = voterName + (voterBranch ? ` (${voterBranch} ${voterSem})` : '');
-
-      const songSheet = ss.getSheetByName("Songs");
-      if (songSheet && songUri) {
-        const data = songSheet.getDataRange().getValues();
-        for (let i = 1; i < data.length; i++) {
-          if (String(data[i][2]).trim() === String(songUri).trim()) {
-            const currentVotes = Number(data[i][3] || 0);
-            songSheet.getRange(i + 1, 4).setValue(currentVotes + 1);
-
-            // Append voter to history
-            const existingVoters = String(data[i][4] || '');
-            const updatedVoters = existingVoters ? (existingVoters + " | " + voterTag) : voterTag;
-            songSheet.getRange(i + 1, 5).setValue(updatedVoters);
-            break;
-          }
-        }
-      }
-      // Signal live stage to refresh votes
-      props.setProperty("musicSignal", Date.now().toString());
-      return ContentService.createTextOutput("Vote Recorded").setMimeType(ContentService.MimeType.TEXT);
-    }
-
-    // 3. Get Top Voted Song
-    if (action === "getTopSong") {
-      const songSheet = ss.getSheetByName("Songs");
-      let topSong = { votes: 0, uri: "none", name: "None", artist: "", voter: "" };
-      if (songSheet) {
-        const rows = songSheet.getDataRange().getValues();
-        for (let i = 1; i < rows.length; i++) {
-          const r = rows[i];
-          const votes = Number(r[3] || 0);
-          if (votes > topSong.votes) {
-            topSong = {
-              name: String(r[0] || ""),
-              artist: String(r[1] || ""),
-              uri: String(r[2] || ""),
-              votes: votes,
-              voter: String(r[4] || "")
-            };
-          }
-        }
-      }
-      return responseJson(topSong);
-    }
-
-    // 4. Reset Votes for a Played Song
-    if (action === "resetVotes") {
-      const songUri = p.uri;
-      const songSheet = ss.getSheetByName("Songs");
-      if (songSheet && songUri) {
-        const data = songSheet.getDataRange().getValues();
-        for (let i = 1; i < data.length; i++) {
-          if (String(data[i][2]).trim() === String(songUri).trim()) {
-            songSheet.getRange(i + 1, 4).setValue(0);
-            songSheet.getRange(i + 1, 5).setValue("");
-            break;
-          }
-        }
-      }
-      props.setProperty("musicSignal", Date.now().toString());
-      return responseJson({ status: "reset", uri: songUri });
-    }
-
-    // 5. Real-Time Music Signal Trigger
-    if (action === "setMusicSignal") {
-      props.setProperty("musicSignal", Date.now().toString());
-      return responseJson({ status: "signal_set", time: Date.now() });
-    }
-
-    // 6. Check Music Signal
-    if (action === "checkMusicSignal") {
-      const sig = props.getProperty("musicSignal") || "0";
-      return responseJson({ signalTime: Number(sig) });
-    }
-
-    // 7. Get / Set Music Playback State
-    if (action === "getMusicState") {
-      const state = props.getProperty("musicState") || "idle";
-      return ContentService.createTextOutput(state).setMimeType(ContentService.MimeType.TEXT);
-    }
-    if (action === "setMusicState") {
-      const state = p.state || "idle";
-      props.setProperty("musicState", state);
-      return responseJson({ status: "updated", state: state });
-    }
-
-    // ==========================================
-    // 📺 LIVE TV HUD & STATS FEED
-    // ==========================================
-    if (action === "getLiveTVData") {
-      const photoSheet = ss.getSheetByName("Photos");
-      let photos = [];
-      if (photoSheet) {
-        const rows = photoSheet.getDataRange().getValues();
-        for (let i = 1; i < rows.length; i++) {
-          const r = rows[i];
-          if (r[1]) {
-            photos.push({
-              url: String(r[1]),
-              event: String(r[2] || "Technova 3.0"),
-              type: String(r[3] || "PHOTO")
-            });
-          }
-        }
-      }
-
-      let regSheet = ss.getSheetByName("Registrations") || ss.getSheetByName("Master");
-      let paidCount = 0, winCount = 0, recent = [];
-      if (regSheet) {
-        const regRows = regSheet.getDataRange().getValues();
-        for (let j = 1; j < regRows.length; j++) {
-          const row = regRows[j];
-          const payStatus = String(row[7] || "").toUpperCase();
-          if (payStatus === "PAID" || payStatus === "SUCCESS") {
-            paidCount++;
-          }
-          if (row[9]) winCount++;
-          if (j >= regRows.length - 10 && row[1]) {
-            recent.push({
-              name: String(row[1]),
-              dept: String(row[4] || ""),
-              sem: String(row[5] || "")
-            });
-          }
-        }
-      }
-
-      return responseJson({
-        stats: { paid: paidCount, winners: winCount },
-        photos: photos,
-        recentAttendees: recent
+  // --- 1. GET UNIQUE EVENTS ---
+  if (action === "getUniqueEvents") {
+    var eventsSet = new Set();
+    for (var i = 1; i < data.length; i++) {
+      var rowEvents = (data[i][7] || "").toString().split(",");
+      rowEvents.forEach(function(evt) {
+        var trimmed = evt.trim();
+        if (trimmed) eventsSet.add(trimmed);
       });
     }
+    return ContentService.createTextOutput(JSON.stringify(Array.from(eventsSet).sort())).setMimeType(ContentService.MimeType.JSON);
+  }
 
-    // ==========================================
-    // 📋 EVENT STATUS BOARD
-    // ==========================================
-    if (action === "getEventStatusBoard") {
-      let eventSheet = ss.getSheetByName("Events") || ss.getSheetByName("EventStatus");
-      let events = [];
-      if (eventSheet) {
-        const rows = eventSheet.getDataRange().getValues();
-        for (let i = 1; i < rows.length; i++) {
-          const r = rows[i];
-          if (r[0]) {
-            events.push({
-              name: String(r[0]),
-              entry: Boolean(r[1]),
-              started: Boolean(r[2]),
-              completed: Boolean(r[3]),
-              attendees: []
+  // --- 2. SEARCH REGISTRATION BY MOBILE ---
+  else if (action === "search" && e.parameter.mobile) {
+    var mobile = e.parameter.mobile;
+    for (var i = 1; i < data.length; i++) {
+      if ((data[i][2] || "").toString() === mobile) {
+        return ContentService.createTextOutput(JSON.stringify({
+          name: data[i][1],
+          mobile: data[i][2],
+          college: data[i][4],
+          dept: data[i][5],
+          events: data[i][7],
+          payment: data[i][8] || "NOT COMPLETED",
+          status: data[i][9] || "ABSENT"
+        })).setMimeType(ContentService.MimeType.JSON);
+      }
+    }
+    return ContentService.createTextOutput("NotFound").setMimeType(ContentService.MimeType.TEXT);
+  }
+
+  // --- 3. GET PARTICIPANTS LIST FOR AN EVENT ---
+  else if (action === "getEventList" && e.parameter.event) {
+    var eventName = e.parameter.event;
+    var participantList = [];
+    for (var i = 1; i < data.length; i++) {
+      if ((data[i][7] || "").toString().indexOf(eventName) !== -1 && data[i][8] === "COMPLETED") {
+        var allTeamsStr = data[i][12] ? data[i][12].toString() : "";
+        var specificTeam = "";
+        if (allTeamsStr) {
+          var teamParts = allTeamsStr.split('|');
+          for (var j = 0; j < teamParts.length; j++) {
+            var part = teamParts[j].trim();
+            if (part.startsWith(eventName + ":")) {
+              specificTeam = part.replace(eventName + ":", "").trim();
+              break;
+            }
+          }
+        }
+        participantList.push({
+          name: data[i][1],
+          mobile: data[i][2],
+          college: data[i][4],
+          dept: data[i][5],
+          semester: data[i][6],
+          eventStatus: (data[i][10] && typeof data[i][10] === 'string') ? data[i][10] : "ABSENT",
+          winnerStatus: data[i][11] || "",
+          teamName: specificTeam
+        });
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify(participantList)).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // --- 4. UPDATE PAYMENT & SCANNER STATUS ---
+  else if (action === "updatePayment") {
+    var mobile = e.parameter.mobile;
+    var newEventsStr = e.parameter.newEvents;
+    var lock = LockService.getScriptLock();
+    try {
+      lock.waitLock(10000);
+    } catch (e) {
+      return ContentService.createTextOutput("Error: Server Busy. Try again.").setMimeType(ContentService.MimeType.TEXT);
+    }
+
+    var freshData = sheet.getDataRange().getValues();
+    var found = false;
+
+    for (var i = 1; i < freshData.length; i++) {
+      if ((freshData[i][2] || "").toString() === mobile) {
+        sheet.getRange(i + 1, 9).setValue("COMPLETED");
+        sheet.getRange(i + 1, 10).setValue("PRESENT");
+
+        if (newEventsStr && newEventsStr !== "undefined" && newEventsStr !== "") {
+          var existingEvents = freshData[i][7] ? freshData[i][7].toString() : "";
+          var currentEventsArray = existingEvents.split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+          var eventsToAdd = newEventsStr.split(',');
+
+          eventsToAdd.forEach(function(evt) {
+            var trimmedEvt = evt.trim();
+            var alreadyHas = currentEventsArray.some(function(item) {
+              return item.toLowerCase() === trimmedEvt.toLowerCase();
             });
+            if (trimmedEvt !== "" && !alreadyHas) {
+              currentEventsArray.push(trimmedEvt);
+            }
+          });
+          sheet.getRange(i + 1, 8).setValue(currentEventsArray.join(", "));
+        }
+
+        SpreadsheetApp.flush();
+        lock.releaseLock();
+        found = true;
+        return ContentService.createTextOutput("Success").setMimeType(ContentService.MimeType.TEXT);
+      }
+    }
+
+    lock.releaseLock();
+    if (!found) {
+      return ContentService.createTextOutput("Error: Mobile Not Found").setMimeType(ContentService.MimeType.TEXT);
+    }
+  }
+
+  // --- 5. ATTENDANCE & WINNER ACTIONS ---
+  else if (action === "markEventAttendance") {
+    var mobile = e.parameter.mobile;
+    var eventName = e.parameter.event;
+    var teamName = e.parameter.team || "";
+    for (var i = 1; i < data.length; i++) {
+      if ((data[i][2] || "").toString() === mobile && data[i][8] === "COMPLETED") {
+        var existing = data[i][10] ? data[i][10].toString() : "";
+        if (existing.indexOf(eventName + ": PRESENT") === -1) {
+          var newValue = (existing === "" || existing === "ABSENT") ? eventName + ": PRESENT" : existing + " | " + eventName + ": PRESENT";
+          sheet.getRange(i + 1, 11).setValue(newValue);
+          if (teamName !== "") {
+            var existingTeams = data[i][12] ? data[i][12].toString() : "";
+            var teamEntry = eventName + ": " + teamName;
+            if (existingTeams.indexOf(teamEntry) === -1) {
+              var newTeamValue = (existingTeams === "" || existingTeams === "N/A") ? teamEntry : existingTeams + " | " + teamEntry;
+              sheet.getRange(i + 1, 13).setValue(newTeamValue);
+            }
+          }
+        }
+        return ContentService.createTextOutput("Success").setMimeType(ContentService.MimeType.TEXT);
+      }
+    }
+  }
+
+  else if (action === "bulkMarkAttendanceWithTeam") {
+    var mobileList = (e.parameter.mobiles || "").split(",");
+    var eventName = e.parameter.event;
+    var teamName = e.parameter.team || "";
+    for (var i = 1; i < data.length; i++) {
+      if (mobileList.indexOf((data[i][2] || "").toString()) !== -1) {
+        var existingAtt = data[i][10] ? data[i][10].toString() : "";
+        if (existingAtt.indexOf(eventName + ": PRESENT") === -1) {
+          var newAtt = (existingAtt === "" || existingAtt === "ABSENT") ? eventName + ": PRESENT" : existingAtt + " | " + eventName + ": PRESENT";
+          sheet.getRange(i + 1, 11).setValue(newAtt);
+        }
+        if (teamName !== "") {
+          var existingTeams = data[i][12] ? data[i][12].toString() : "";
+          var teamEntry = eventName + ": " + teamName;
+          if (existingTeams.indexOf(teamEntry) === -1) {
+            var newTeamValue = (existingTeams === "" || existingTeams === "N/A") ? teamEntry : existingTeams + " | " + teamEntry;
+            sheet.getRange(i + 1, 13).setValue(newTeamValue);
           }
         }
       }
-      return responseJson(events);
     }
-
-    // ==========================================
-    // 📝 MASTER REGISTRATIONS ROSTER
-    // ==========================================
-    if (action === "getMasterData") {
-      let regSheet = ss.getSheetByName("Registrations") || ss.getSheetByName("Master");
-      if (!regSheet) return responseJson([]);
-      const data = regSheet.getDataRange().getValues();
-      let result = [];
-      for (let k = 1; k < data.length; k++) {
-        const r = data[k];
-        result.push({
-          name: r[1],
-          mobile: r[2],
-          college: r[3],
-          dept: r[4],
-          sem: r[5],
-          events: r[6],
-          payment: r[7],
-          attendance: r[8],
-          winner: r[9],
-          team: r[10]
-        });
-      }
-      return responseJson(result);
-    }
-
-    return responseJson({ status: "active", message: "TECHNOVA 3.0 API LIVE" });
-  } catch (err) {
-    Logger.log("doGet Error: " + err.toString());
-    return responseJson({ status: "error", error: err.toString() });
+    return ContentService.createTextOutput("Success").setMimeType(ContentService.MimeType.TEXT);
   }
+
+  else if (action === "markWinner") {
+    var mobile = e.parameter.mobile;
+    var pos = e.parameter.position;
+    var eventName = e.parameter.event;
+    for (var i = 1; i < data.length; i++) {
+      if ((data[i][2] || "").toString() === mobile && data[i][8] === "COMPLETED") {
+        var existing = data[i][11] ? data[i][11].toString() : "";
+        var prefix = (existing === "" || existing === "ABSENT") ? "" : " | ";
+        var newValue = existing + prefix + eventName + ": " + pos;
+        sheet.getRange(i + 1, 12).setValue(newValue);
+        return ContentService.createTextOutput("Success: " + newValue).setMimeType(ContentService.MimeType.TEXT);
+      }
+    }
+  }
+
+  else if (action === "markTeamWinner") {
+    var teamName = e.parameter.team;
+    var pos = e.parameter.position;
+    var eventName = e.parameter.event;
+    var count = 0;
+    var teamMatchStr = eventName + ": " + teamName;
+    for (var i = 1; i < data.length; i++) {
+      if (data[i][12] && data[i][12].toString().indexOf(teamMatchStr) !== -1) {
+        var existingWins = data[i][11] ? data[i][11].toString() : "";
+        if (existingWins.indexOf(eventName + ": " + pos) === -1) {
+           var prefix = (existingWins === "" || existingWins === "ABSENT") ? "" : " | ";
+           var newValue = existingWins + prefix + eventName + ": " + pos + " (" + teamName + ")";
+           sheet.getRange(i + 1, 12).setValue(newValue);
+           count++;
+        }
+      }
+    }
+    return ContentService.createTextOutput("Success: Marked " + count + " members.").setMimeType(ContentService.MimeType.TEXT);
+  }
+
+  else if (action === "bulkAttendance") {
+    var eventName = e.parameter.event;
+    var count = 0;
+    for (var i = 1; i < data.length; i++) {
+      if ((data[i][7] || "").toString().indexOf(eventName) !== -1 && data[i][8] === "COMPLETED") {
+        var existing = data[i][10] ? data[i][10].toString() : "";
+        if (existing.indexOf(eventName + ": PRESENT") === -1) {
+          var newValue = (existing === "" || existing === "ABSENT") ? eventName + ": PRESENT" : existing + " | " + eventName + ": PRESENT";
+          sheet.getRange(i + 1, 11).setValue(newValue);
+          count++;
+        }
+      }
+    }
+    return ContentService.createTextOutput("Successfully marked " + count + " present.").setMimeType(ContentService.MimeType.TEXT);
+  }
+
+  else if (action === "getStats") {
+    var stats = { total: data.length - 1, paid: 0, unpaid: 0, present: 0, winners: 0 };
+    for (var i = 1; i < data.length; i++) {
+      if (data[i][8] === "COMPLETED") stats.paid++; else stats.unpaid++;
+      if (data[i][10] && data[i][10].toString().trim() !== "" && data[i][10] !== "ABSENT") {
+        var attendances = data[i][10].toString().split("|");
+        stats.present += attendances.length;
+      }
+      if (data[i][11] && data[i][11].toString().trim() !== "") {
+        var wins = data[i][11].toString().split("|");
+        stats.winners += wins.length;
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify(stats)).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // --- 6. LIVE TV HUD DATA (Standardized Assets, Photos, Ticker) ---
+  else if (action === "getLiveTVData") {
+    var stats = { paid: 0, winners: 0 };
+    var winnerDetails = [];
+    var recentAttendees = [];
+
+    for (var i = 1; i < data.length; i++) {
+      var name = data[i][1];
+      var college = data[i][4];
+      var payment = data[i][8];
+      var presence = data[i][10];
+      var winnerField = data[i][11];
+
+      if (payment === "COMPLETED") stats.paid++;
+
+      if (presence && presence.toString().trim() !== "" && presence.toString().trim() !== "ABSENT") {
+        recentAttendees.push(name + " (" + college + ")");
+      }
+
+      if (winnerField && winnerField.toString().trim() !== "") {
+        stats.winners++;
+        winnerDetails.push(name + " (" + college + ") | " + winnerField);
+      }
+    }
+
+    var photos = [];
+    var sponsors = [];
+    var assetSheet = ss.getSheetByName("Assets");
+
+    if (assetSheet) {
+      var assetData = assetSheet.getDataRange().getValues();
+      for (var j = 1; j < assetData.length; j++) {
+        var type = assetData[j][0] ? assetData[j][0].toString().trim() : "";
+        var rawUrl = assetData[j][1] ? assetData[j][1].toString().trim() : "";
+        var tagOrEvent = assetData[j][2] ? assetData[j][2].toString().trim() : "";
+
+        if (!rawUrl) continue;
+
+        var finalUrl = rawUrl;
+        if (rawUrl.indexOf("drive.google.com") > -1) {
+          var fileId = "";
+          if (rawUrl.indexOf("id=") > -1) {
+            fileId = rawUrl.split("id=")[1].split("&")[0];
+          } else if (rawUrl.indexOf("/d/") > -1) {
+            fileId = rawUrl.split("/d/")[1].split("/")[0];
+          }
+          if (fileId) {
+            finalUrl = "https://lh3.googleusercontent.com/d/" + fileId + "=s2000";
+          }
+        }
+
+        var mediaTypes = ["PHOTO", "LIVE_MOMENT", "ACHIEVEMENT", "STUDENT_REEL", "SPONSOR_VIDEO", "MENTOR_SELFIE", "SONG_SELFIE"];
+        if (mediaTypes.indexOf(type) !== -1) {
+          photos.push({
+            url: finalUrl,
+            event: tagOrEvent,
+            type: type
+          });
+        } else if (type === "SPONSOR" || type === "SPONSOR_LOGO") {
+          sponsors.push(finalUrl);
+        }
+      }
+    }
+
+    return ContentService.createTextOutput(JSON.stringify({
+      stats: stats,
+      photos: photos,
+      sponsors: sponsors,
+      winnerDetails: winnerDetails,
+      recentAttendees: recentAttendees
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // --- 7. MASTER REGISTRATIONS DATA ---
+  else if (action === "getMasterData") {
+    var masterList = [];
+    for (var i = 1; i < data.length; i++) {
+      masterList.push({
+        name: data[i][1] || "Unknown",
+        mobile: data[i][2] || "",
+        college: data[i][4] || "",
+        dept: data[i][5] || "",
+        sem: data[i][6] || "",
+        events: data[i][7] ? data[i][7].toString() : "",
+        payment: data[i][8] || "PENDING",
+        attendance: data[i][10] || "",
+        winner: data[i][11] || "",
+        team: data[i][12] || ""
+      });
+    }
+    return ContentService.createTextOutput(JSON.stringify(masterList)).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // --- 8. 🎵 SPOTIFY DJ & CROWD SONG VOTING ---
+  else if (action === "voteSong") {
+    var songSheet = ss.getSheetByName("SongPoll") || ss.insertSheet("SongPoll");
+    var uri = e.parameter.songUri;
+    var vName = e.parameter.voterName || "Guest";
+    var vBranch = e.parameter.voterBranch || "";
+    var vSem = e.parameter.voterSem || "";
+    var newVoter = vName + (vBranch ? (" (" + vBranch + " " + vSem + ")") : "");
+
+    var pollData = songSheet.getDataRange().getValues();
+    for (var i = 1; i < pollData.length; i++) {
+      if (pollData[i][2] == uri) {
+        // Increment votes
+        songSheet.getRange(i + 1, 4).setValue((Number(pollData[i][3]) || 0) + 1);
+
+        // Update last 5 voters for this song (Col F)
+        var currentList = pollData[i][5] ? pollData[i][5].toString().split(" | ") : [];
+        currentList.unshift(newVoter);
+        songSheet.getRange(i + 1, 6).setValue(currentList.slice(0, 5).join(" | "));
+
+        // Update global last 5 voters (Cell G1)
+        var globalCell = songSheet.getRange("G1").getValue();
+        var globalList = globalCell ? globalCell.toString().split(" | ") : [];
+        globalList.unshift(newVoter);
+        songSheet.getRange("G1").setValue(globalList.slice(0, 5).join(" | "));
+
+        // Fire signal in E1
+        songSheet.getRange("E1").setValue(new Date().getTime());
+
+        return ContentService.createTextOutput("Vote Recorded").setMimeType(ContentService.MimeType.TEXT);
+      }
+    }
+    return ContentService.createTextOutput("Song Not Found").setMimeType(ContentService.MimeType.TEXT);
+  }
+
+  else if (action === "getTopSong") {
+    var songSheet = ss.getSheetByName("SongPoll");
+    if (!songSheet) return ContentService.createTextOutput(JSON.stringify({ votes: 0, uri: "none", name: "None" })).setMimeType(ContentService.MimeType.JSON);
+    var pollData = songSheet.getDataRange().getValues();
+    var topSong = { votes: 0, uri: "none", name: "None" };
+
+    for (var i = 1; i < pollData.length; i++) {
+      var v = Number(pollData[i][3]) || 0;
+      if (v > topSong.votes) {
+        topSong = { name: pollData[i][0], artist: pollData[i][1], uri: pollData[i][2], votes: v };
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify(topSong)).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  else if (action === "getAllSongs") {
+    var songSheet = ss.getSheetByName("SongPoll");
+    if (!songSheet) return ContentService.createTextOutput(JSON.stringify({ songs: [] })).setMimeType(ContentService.MimeType.JSON);
+    var pollData = songSheet.getDataRange().getValues();
+    var songList = [];
+    var globalRecentVoter = songSheet.getRange("G1").getValue();
+
+    for (var i = 1; i < pollData.length; i++) {
+      songList.push({
+        name: pollData[i][0],
+        artist: pollData[i][1],
+        uri: pollData[i][2],
+        votes: pollData[i][3],
+        lastVoter: pollData[i][5] || ""
+      });
+    }
+    return ContentService.createTextOutput(JSON.stringify({
+      songs: songList,
+      recentVoter: globalRecentVoter
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  else if (action === "resetVotes") {
+    var songSheet = ss.getSheetByName("SongPoll");
+    var uri = e.parameter.uri;
+    if (songSheet) {
+      var pollData = songSheet.getDataRange().getValues();
+      for (var i = 1; i < pollData.length; i++) {
+        if (pollData[i][2] == uri) {
+          songSheet.getRange(i + 1, 4).setValue(0);
+          songSheet.getRange("E1").setValue(new Date().getTime());
+          return ContentService.createTextOutput("Reset Complete").setMimeType(ContentService.MimeType.TEXT);
+        }
+      }
+    }
+    return ContentService.createTextOutput("URI Not Found").setMimeType(ContentService.MimeType.TEXT);
+  }
+
+  else if (action === "setMusicSignal") {
+    var songSheet = ss.getSheetByName("SongPoll") || ss.insertSheet("SongPoll");
+    songSheet.getRange("E1").setValue(new Date().getTime());
+    return ContentService.createTextOutput("Signal Sent").setMimeType(ContentService.MimeType.TEXT);
+  }
+
+  else if (action === "checkMusicSignal") {
+    var songSheet = ss.getSheetByName("SongPoll");
+    var signalTime = songSheet ? songSheet.getRange("E1").getValue() : 0;
+    return ContentService.createTextOutput(JSON.stringify({ signalTime: signalTime })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // --- 9. AUDIO PLAYBACK STATE ---
+  else if (action === "setMusicState") {
+    var state = e.parameter.state || "idle";
+    var audioSheet = ss.getSheetByName("AudioStatus") || ss.insertSheet("AudioStatus");
+    audioSheet.getRange("A1").setValue(state);
+    audioSheet.getRange("B1").setValue(new Date().getTime());
+    return ContentService.createTextOutput("State Updated").setMimeType(ContentService.MimeType.TEXT);
+  }
+
+  else if (action === "getMusicState") {
+    var audioSheet = ss.getSheetByName("AudioStatus");
+    if (!audioSheet) return ContentService.createTextOutput("idle").setMimeType(ContentService.MimeType.TEXT);
+    return ContentService.createTextOutput(audioSheet.getRange("A1").getValue() || "idle").setMimeType(ContentService.MimeType.TEXT);
+  }
+
+  // --- 10. EVENT PROGRESS & STATUS BOARD ---
+  else if (action === "getEventStatus") {
+    var eventName = e.parameter.event;
+    var statusSheet = ss.getSheetByName("EventStatus") || ss.insertSheet("EventStatus");
+    if (statusSheet.getLastRow() === 0) {
+      statusSheet.appendRow(["Event Name", "Entry Started", "Event Started", "Event Completed"]);
+    }
+    var statusData = statusSheet.getDataRange().getValues();
+    var result = { entry: false, started: false, completed: false };
+
+    for (var i = 1; i < statusData.length; i++) {
+      if (statusData[i][0] === eventName) {
+        result = {
+          entry: statusData[i][1] === true,
+          started: statusData[i][2] === true,
+          completed: statusData[i][3] === true
+        };
+        break;
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  else if (action === "updateEventStep") {
+    var eventName = e.parameter.event;
+    var step = e.parameter.step;
+    var val = (e.parameter.value === "true");
+    var statusSheet = ss.getSheetByName("EventStatus") || ss.insertSheet("EventStatus");
+    var statusData = statusSheet.getDataRange().getValues();
+    var col = (step === "entry") ? 2 : (step === "start") ? 3 : 4;
+    var found = false;
+
+    for (var i = 1; i < statusData.length; i++) {
+      if (statusData[i][0] === eventName) {
+        statusSheet.getRange(i + 1, col).setValue(val);
+        found = true;
+        break;
+      }
+    }
+    if (!found) {
+      var newRow = [eventName, false, false, false];
+      newRow[col - 1] = val;
+      statusSheet.appendRow(newRow);
+    }
+    return ContentService.createTextOutput("Success").setMimeType(ContentService.MimeType.TEXT);
+  }
+
+  else if (action === "getEventStatusBoard") {
+    var statusSheet = ss.getSheetByName("EventStatus") || ss.insertSheet("EventStatus");
+    if (statusSheet.getLastRow() === 0) {
+      statusSheet.appendRow(["Event Name", "Entry Started", "Event Started", "Event Completed"]);
+      return ContentService.createTextOutput(JSON.stringify([])).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    var statusData = statusSheet.getDataRange().getValues();
+    var masterData = ss.getSheets()[0].getDataRange().getValues();
+    var events = [];
+
+    for (var i = 1; i < statusData.length; i++) {
+      var eventName = statusData[i][0];
+      var isEntry = statusData[i][1] === true;
+      var isStarted = statusData[i][2] === true;
+      var participantsForThisEvent = [];
+
+      if (isEntry || isStarted) {
+        for (var j = 1; j < masterData.length; j++) {
+          var attendanceStr = masterData[j][10] ? masterData[j][10].toString() : "";
+          if (attendanceStr.indexOf(eventName + ": PRESENT") !== -1) {
+            participantsForThisEvent.push(masterData[j][1] + " (" + masterData[j][4] + ")");
+          }
+        }
+      }
+
+      events.push({
+        name: eventName,
+        entry: isEntry,
+        started: isStarted,
+        completed: statusData[i][3] === true,
+        attendees: participantsForThisEvent
+      });
+    }
+    return ContentService.createTextOutput(JSON.stringify(events)).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  return ContentService.createTextOutput("TECHNOVA 3.0 API LIVE").setMimeType(ContentService.MimeType.TEXT);
 }
 
-/**
- * Helper to return standard JSON HTTP response
- */
-function responseJson(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
+// ----------------------------------------------------------------------------
+// 4. HELPER FUNCTIONS
+// ----------------------------------------------------------------------------
+function updateEventStatusToCompleted(ss, eventName) {
+  var statusSheet = ss.getSheetByName("EventStatus") || ss.insertSheet("EventStatus");
+  var data = statusSheet.getDataRange().getValues();
+  for (var i = 1; i < data.length; i++) {
+    if (data[i][0] === eventName) {
+      statusSheet.getRange(i + 1, 4).setValue(true);
+      return;
+    }
+  }
+  statusSheet.appendRow([eventName, false, false, true]);
+}
+
+function triggerPermissions() {
+  var folder = DriveApp.getFolderById(MASTER_FOLDER_ID);
+  Logger.log("Master Folder verified: " + folder.getName());
 }
