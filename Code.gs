@@ -125,6 +125,33 @@ function doPost(e) {
                            (data.tag && data.tag.indexOf("[SONG_VOTE]") !== -1) ||
                            (data.name && data.name.indexOf("[SONG_VOTE]") !== -1);
 
+    // --- B.1 🎶 ADD SONG(S) TO POLL ---
+    if (action === "addSong" || action === "addSongsBatch") {
+      var songSheet = ss.getSheetByName("SongPoll") || ss.insertSheet("SongPoll");
+      var songsToAdd = data.songs || (data.name && data.uri ? [data] : []);
+      var existingUris = new Set();
+      var pollData = songSheet.getDataRange().getValues();
+      for (var i = 1; i < pollData.length; i++) {
+        existingUris.add(pollData[i][2]);
+      }
+      var addedCount = 0;
+      for (var j = 0; j < songsToAdd.length; j++) {
+        var s = songsToAdd[j];
+        var sUri = s.uri || "";
+        if (sUri.indexOf("open.spotify.com/track/") !== -1) {
+          sUri = "spotify:track:" + sUri.split("/track/")[1].split("?")[0];
+        }
+        if (s.name && sUri && !existingUris.has(sUri)) {
+          songSheet.appendRow([s.name, s.artist || "", sUri, 0, "", ""]);
+          existingUris.add(sUri);
+          addedCount++;
+        }
+      }
+      SpreadsheetApp.flush();
+      return ContentService.createTextOutput(JSON.stringify({ status: "success", added: addedCount }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
     if (isSongVoteSelfie) {
       var folder = getTargetFolder("SONG_SELFIE");
       var rawPayload = data.fileData || data.img;
@@ -677,6 +704,29 @@ function doGet(e) {
       songs: songList,
       recentVoter: globalRecentVoter
     })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  else if (action === "addSong") {
+    var songSheet = ss.getSheetByName("SongPoll") || ss.insertSheet("SongPoll");
+    var name = e.parameter.name || e.parameter.title;
+    var artist = e.parameter.artist || "";
+    var uri = e.parameter.uri || e.parameter.songUri || "";
+    if (uri && uri.indexOf("open.spotify.com/track/") !== -1) {
+      var trackId = uri.split("/track/")[1].split("?")[0];
+      uri = "spotify:track:" + trackId;
+    }
+    if (name && uri) {
+      var pollData = songSheet.getDataRange().getValues();
+      for (var i = 1; i < pollData.length; i++) {
+        if (pollData[i][2] === uri) {
+          return ContentService.createTextOutput("Song Already Exists").setMimeType(ContentService.MimeType.TEXT);
+        }
+      }
+      songSheet.appendRow([name, artist, uri, 0, "", ""]);
+      SpreadsheetApp.flush();
+      return ContentService.createTextOutput("Song Added Successfully").setMimeType(ContentService.MimeType.TEXT);
+    }
+    return ContentService.createTextOutput("Missing name or uri").setMimeType(ContentService.MimeType.TEXT);
   }
 
   else if (action === "resetVotes") {
