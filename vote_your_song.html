@@ -1095,7 +1095,7 @@
 
             <!-- Category Filter Chips (Dynamic Filter Pills) -->
             <div class="filter-chips-wrapper" id="categoryChips">
-                <button type="button" class="filter-chip active" onclick="setCategoryFilter('all', this)">⚡ ALL TRACKS (94)</button>
+                <button type="button" class="filter-chip active" onclick="setCategoryFilter('all', this)">⚡ ALL TRACKS (144)</button>
                 <button type="button" class="filter-chip" onclick="setCategoryFilter('top', this)">🔥 TOP HYPED</button>
                 <button type="button" class="filter-chip" onclick="setCategoryFilter('malayalam', this)">🌴 MALAYALAM</button>
                 <button type="button" class="filter-chip" onclick="setCategoryFilter('tamil', this)">🎸 TAMIL</button>
@@ -1912,6 +1912,9 @@
 
         checkPhoneNowPlaying();
         setInterval(checkPhoneNowPlaying, 8000);
+
+        // Preload all 144+ live songs immediately in background on page load
+        loadSongs();
 
         const boxEl = document.getElementById('viewfinderBox');
         if (boxEl) {
